@@ -278,7 +278,7 @@ footer .logo{color:var(--pine-ink);font-size:20px}
       <div class="mini"><img src="/christmas/img/packshot.jpg" alt="" width="84" height="84" loading="lazy"><div><b>Châle chauffant USB</b><span>Gris anthracite · taille unique</span></div></div>
       <div class="gift">
         <label for="isGift"><input type="checkbox" id="isGift"> C'est un cadeau</label>
-        <p id="giftMsg" hidden>Aucun prix dans le colis. Tu pourras ajouter un petit mot à l'étape suivante.</p>
+        <p id="giftMsg" hidden>Aucun prix dans le colis.</p>
       </div>
       <div class="tot" id="tot"></div>
       <button class="cta" id="pay">Commander</button>
@@ -322,10 +322,12 @@ footer .logo{color:var(--pine-ink);font-size:20px}
 // --- Réglages de la boutique ---
 const DEADLINE = new Date("2026-12-01T23:59:00+01:00"); // dernière commande livrée avant Noël (délai maxi 23 jours)
 // Liens de paiement Stripe, un par offre. Tant qu'un lien est vide, « Commander » affiche « ouvre bientôt ».
-// Liens RÉELS (compte Stripe MyHostKit) : un paiement ici est un vrai paiement.
-// Liens de test équivalents : test_7sYcMXbrLcgr9hTebx2B200 (1 châle) et test_9B68wH3Zj0xJ1Pr6J52B201 (2 châles).
+// Liens RÉELS : un paiement ici est un vrai paiement.
+// 1 châle  → caisse Shopify (boutique 5hrwti-ks) : la commande part toute seule chez CJdropshipping.
+// 2 châles → lien Stripe à 79,90 € (commande à repasser à la main chez CJ, tant que la remise lot n'existe pas dans Shopify).
+// Ancien lien Stripe 1 châle : buy.stripe.com/9B68wH3Zj0xJ1Pr6J52B201
 const PAY_LINKS = {
-  1:"https://buy.stripe.com/9B68wH3Zj0xJ1Pr6J52B201",
+  1:"https://5hrwti-ks.myshopify.com/cart/57027904504194:1",
   2:"https://buy.stripe.com/14A14fcvPa8jalXaZl2B202"
 };
 const PACKS = [
@@ -375,7 +377,8 @@ $("#pay").onclick = () => {
   const link = PAY_LINKS[st.q];
   if(!link){ $("#payNote").hidden=false; return; }
   const ref = "chale"+st.q+"_"+(st.gift?"cadeau":"simple");
-  window.location.href = link + (link.includes("?")?"&":"?") + "client_reference_id=" + encodeURIComponent(ref) + "&locale=fr";
+  const extra = link.includes("myshopify.com") ? "note=" + encodeURIComponent(st.gift?"Cadeau : aucun prix dans le colis":"") : "client_reference_id=" + encodeURIComponent(ref) + "&locale=fr";
+  window.location.href = link + (link.includes("?")?"&":"?") + extra;
 };
 
 // Compte à rebours (vraie date limite, pas de fausse urgence)
