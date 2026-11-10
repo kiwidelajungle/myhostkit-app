@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le cadeau qui tient chaud : un châle chauffant USB en polaire, 3 niveaux de chaleur. Livraison offerte.">
+<meta name="theme-color" content="#103a2b">
+<meta property="og:title" content="MyHostKit Christmas · le cadeau qui tient chaud">
+<meta property="og:image" content="https://www.myhostkit.com/christmas/img/hero.jpg">
+<meta property="og:description" content="Le cadeau qui tient chaud : un châle chauffant USB en polaire, 3 niveaux de chaleur. Livraison offerte.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.myhostkit.com/christmas">
+<link rel="icon" href="/favicon.ico">
+<title>MyHostKit Christmas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Mise en page : un Noël au coin du feu. Vert sapin profond pour les temps forts (premier écran,
+   commande, pied de page), crème pour lire, rouge houx réservé aux boutons d'achat, or pour les
+   détails. Les idées cadeaux sont des étiquettes à accrocher au paquet. Look unique, clair. */
+:root{
+  color-scheme:light;
+  --cream:#fbf3e3; --paper:#fffaf0; --line:#e8dcc3;
+  --pine:#103a2b; --pine-2:#1a5240; --pine-ink:#f7efdc; --pine-muted:#b9cfc2;
+  --berry:#c8242c; --berry-d:#a51a22; --gold:#e3b04b;
+  --ink:#1b2620; --muted:#5c6b62;
+  --glow:#ff6a3d; --heat:.6;                    /* lueur de la photo, suit le niveau de chauffe */
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --r:20px;
+}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--berry)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+.num{font-variant-numeric:tabular-nums}
+.cta{display:inline-block;background:var(--berry);color:#fff;font-weight:700;font-size:18px;border-radius:999px;padding:15px 28px;text-decoration:none;box-shadow:0 6px 0 var(--berry-d);transition:transform .1s,box-shadow .1s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--berry-d)}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--berry-d)}
+
+/* Bandeau */
+.strip{background:var(--berry);color:#fff;font-weight:600;font-size:14px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding-block:9px;text-align:center}
+.clock{display:inline-flex;gap:6px;align-items:center}
+.clock b{background:#fff;color:var(--berry-d);border-radius:8px;padding:2px 8px;font-variant-numeric:tabular-nums;font-weight:700}
+
+/* En-tête */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:color-mix(in srgb,var(--cream) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--pine)}
+.logo img{width:34px;height:34px;border-radius:9px}
+.logo em{font-family:var(--hand);font-style:normal;font-weight:700;color:var(--berry);font-size:1.15em;letter-spacing:0;transform:rotate(-4deg);display:inline-block;margin-left:-2px}
+footer .logo em{color:var(--gold)}
+header.top .cta{font-size:15px;padding:9px 18px;box-shadow:0 4px 0 var(--berry-d)}
+
+/* Premier écran */
+.hero{background:var(--pine);color:var(--pine-ink);position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
+.hero .wrap{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;padding-block:52px 60px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--hand);font-size:24px;color:var(--pine);background:var(--gold);border-radius:6px 999px 999px 6px;padding:2px 18px 2px 12px;transform:rotate(-3deg);margin-bottom:20px}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pine)}
+.hero h1{font-size:clamp(40px,6.4vw,78px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.lead{color:var(--pine-muted);font-size:18px;max-width:42ch;margin-top:18px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:28px}
+.buy .price{font-family:var(--display);font-weight:800;font-size:44px;line-height:1}
+.buy small{color:var(--pine-muted);display:block;font-size:14px;margin-top:4px}
+.ticks{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--pine-ink);font-weight:600;font-size:14px}
+.ticks li{display:flex;align-items:center;gap:7px}
+.ticks li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.3 8.3l2.4 2.4 5-5.2' fill='none' stroke='%23103a2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover}
+.shot{min-width:0;display:grid;gap:12px}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1;background:var(--pine-2);border:6px solid var(--pine-ink);box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--heat);transition:opacity .5s,background .5s;
+  background:radial-gradient(circle at 46% 62%,var(--glow) 0,color-mix(in srgb,var(--glow) 55%,transparent) 38%,transparent 72%)}
+.dial{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--pine) 88%,transparent);backdrop-filter:blur(8px);border-radius:999px;padding:8px 18px 8px 8px;color:var(--pine-ink)}
+.power{width:54px;height:54px;border-radius:50%;background:var(--glow);color:var(--pine);display:grid;place-items:center;transition:background .4s,box-shadow .4s;box-shadow:0 0 0 6px color-mix(in srgb,var(--glow) 32%,transparent)}
+.power svg{width:26px;height:26px}
+.dial b{font-family:var(--display);font-size:24px;line-height:1;display:block}
+.dial small{color:var(--pine-muted);font-size:13px}
+.hint{color:var(--pine-muted);font-size:14px;text-align:center}
+
+/* Garanties */
+.trust{border-bottom:1px solid var(--line);background:var(--paper)}
+.trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-block:18px}
+.trust div{display:flex;gap:12px;align-items:center;min-width:0}
+.trust svg{width:30px;height:30px;flex:none;color:var(--pine-2)}
+.trust b{display:block;line-height:1.2}
+.trust span{color:var(--muted);font-size:14px}
+
+section{padding-block:52px}
+.head{margin-bottom:26px}
+.head h2{font-size:clamp(30px,4.6vw,50px);color:var(--pine)}
+.head p{color:var(--muted);margin-top:8px;max-width:60ch}
+
+/* Étiquettes cadeau */
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.gift-tag{background:var(--paper);border:1.5px solid var(--line);border-radius:14px 14px 14px 14px;padding:44px 20px 22px;position:relative;min-width:0}
+.gift-tag::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line)}
+.gift-tag::after{content:"";position:absolute;top:-16px;left:50%;width:2px;height:32px;background:var(--berry);transform:rotate(14deg);transform-origin:bottom}
+.gift-tag .for{font-family:var(--hand);font-size:30px;line-height:1.05;color:var(--berry);display:block;margin-bottom:10px}
+.gift-tag p{color:var(--muted)}
+.gift-tag:nth-child(odd){transform:rotate(-1.2deg)}
+.gift-tag:nth-child(even){transform:rotate(1deg)}
+
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.three h3{font-size:24px;margin-bottom:8px;color:var(--pine)}
+.three p{color:var(--muted)}
+
+/* Galerie */
+.gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.gallery figure{margin:0;border-radius:var(--r);overflow:hidden;background:#fff;position:relative;min-width:0;border:1.5px solid var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:var(--pine);color:var(--pine-ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+
+/* Mode d'emploi */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;counter-increment:s}
+.step::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:22px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--pine);color:var(--gold);margin-bottom:14px}
+.step h3{font-size:22px;margin-bottom:6px;color:var(--pine)}
+.step p{color:var(--muted)}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 32px;margin:0}
+.specs div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-block:12px}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0;font-weight:600;text-align:right}
+
+/* Commande */
+.order{background:var(--pine);color:var(--pine-ink);border-radius:32px;padding:32px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;position:relative}
+.order h2{font-size:clamp(28px,4.2vw,46px);margin-bottom:6px}
+.order .sub{color:var(--pine-muted);margin-bottom:20px}
+.packs{display:grid;gap:10px}
+.pack{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;border:2px solid color-mix(in srgb,var(--pine-ink) 22%,transparent);border-radius:18px;padding:15px 16px;background:var(--pine-2)}
+.pack[aria-checked="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--pine-2))}
+.pack .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--pine-muted)}
+.pack[aria-checked="true"] .radio{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 45%,transparent 50%)}
+.pack b{display:block;font-size:17px}
+.pack small{color:var(--pine-muted)}
+.pack .p{font-family:var(--display);font-weight:800;font-size:24px;text-align:right}
+.pack .save{display:block;color:var(--gold);font-family:var(--body);font-size:13px;font-weight:700}
+.side{display:grid;gap:14px;align-content:start;min-width:0;background:var(--paper);color:var(--ink);border-radius:22px;padding:20px}
+.mini{display:flex;gap:14px;align-items:center}
+.mini img{width:84px;height:84px;border-radius:14px;object-fit:cover;background:#fff;border:1.5px solid var(--line)}
+.mini b{display:block;font-size:17px}
+.mini span{color:var(--muted);font-size:14px}
+.gift{background:var(--cream);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.gift label{display:flex;gap:10px;align-items:center;font-weight:600}
+.gift input[type=checkbox]{width:20px;height:20px;accent-color:var(--berry)}
+.gift p{color:var(--muted);font-size:14px}
+.tot{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.row{display:flex;justify-content:space-between;gap:10px}
+.row.big{font-family:var(--display);font-weight:800;font-size:28px;color:var(--pine)}
+.side .cta{text-align:center;width:100%}
+.fine{color:var(--muted);font-size:13px;text-align:center}
+.note{background:var(--cream);border-radius:14px;padding:12px 14px;font-size:14px}
+
+details{border-bottom:1px solid var(--line);padding-block:15px}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:var(--muted);margin-top:8px;max-width:65ch}
+
+footer{background:var(--pine);color:var(--pine-muted);font-size:14px}
+footer a{color:inherit}
+footer .wrap{padding-block:28px 92px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .logo{color:var(--pine-ink);font-size:20px}
+.dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(16,58,43,.12);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  align-items:center;justify-content:space-between;gap:12px}
+.dock b{font-family:var(--display);font-size:24px;display:block;line-height:1.1;color:var(--pine)}
+.dock small{color:var(--muted)}
+.dock .cta{font-size:16px;padding:11px 20px;box-shadow:0 4px 0 var(--berry-d)}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:26px 36px;gap:26px}
+  .shot{order:-1}
+  .trust .wrap{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery figure:first-child{grid-column:1/-1}
+  .gallery figure:first-child img{aspect-ratio:1.4}
+  .order{grid-template-columns:1fr;padding:20px}
+  .dock{display:flex}
+  section{padding-block:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <span id="stripText">Sous le sapin à temps si tu commandes dans</span>
+  <span class="clock" id="clock"><b id="cd">--</b>j <b id="ch">--</b>h <b id="cm">--</b>min <b id="cs">--</b>s</span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <div class="logo"><img src="/christmas/img/logo.png" alt="" width="34" height="34">MyHostKit <em>Christmas</em></div>
+  <a class="cta" href="#commande">Commander</a>
+</div></header>
+
+<main>
+<div class="hero"><canvas id="snow" aria-hidden="true"></canvas><div class="wrap">
+  <div>
+    <span class="tag">Idée cadeau de Noël</span>
+    <h1>Le cadeau qui <em>tient chaud.</em></h1>
+    <p class="lead">Un grand châle en polaire toute douce, qui chauffe pour de vrai. On le branche en USB, on appuie sur le bouton, et on choisit sa chaleur : 40, 50 ou 60&nbsp;°C.</p>
+    <div class="buy">
+      <div><span class="price num">44,90&nbsp;€</span><small>79,90&nbsp;€ les deux</small></div>
+      <a class="cta" href="#commande">Je l'offre</a>
+    </div>
+    <ul class="ticks"><li>Livraison offerte</li><li>Retour sous 14 jours</li><li>Taille unique</li></ul>
+  </div>
+  <div class="shot">
+    <div class="photo">
+      <img src="/christmas/img/hero.jpg" alt="Une jeune femme souriante enveloppée dans le châle chauffant gris, assise sur son lit" width="789" height="789">
+      <div class="dial">
+        <button class="power" id="power" aria-label="Changer le niveau de chauffe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+        </button>
+        <span><b class="num" id="temp">60 °C</b><small id="mode">Chaleur max</small></span>
+      </div>
+    </div>
+    <p class="hint">Appuie sur le bouton : c'est le même que sur le châle.</p>
+  </div>
+</div></div>
+
+<div class="trust"><div class="wrap">
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10z"/><circle cx="9" cy="23.5" r="2.5"/><circle cx="23" cy="23.5" r="2.5"/></svg><span><b>Livraison suivie offerte</b>En 2 à 3 semaines, avec numéro de suivi</span></div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13a11 11 0 1 1 1 9"/><path d="M5 6v7h7"/></svg><span><b>14 jours pour changer d'avis</b>Tu le renvoies, on te rembourse</span></div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10 14v-4a6 6 0 0 1 12 0v4"/></svg><span><b>Paiement sécurisé</b>Par carte, sur une page chiffrée</span></div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="head"><h2>À glisser sous le sapin de…</h2><p>Tout le monde connaît quelqu'un qui a toujours froid. C'est le cadeau qu'on utilise dès le soir du 25.</p></div>
+  <div class="gifts">
+    <div class="gift-tag"><span class="for">Pour celle qui gèle au bureau</span><p>Branché sur l'ordinateur, il tient chaud sous la clim comme en plein hiver.</p></div>
+    <div class="gift-tag"><span class="for">Pour Mamie et son fauteuil</span><p>Un seul bouton, pas de réglage compliqué. Elle le pose sur ses épaules et c'est tout.</p></div>
+    <div class="gift-tag"><span class="for">Pour l'étudiant qui coupe le chauffage</span><p>Il révise au chaud sans faire grimper la facture du studio.</p></div>
+    <div class="gift-tag"><span class="for">Pour celui du bord du terrain</span><p>Avec une batterie externe, il réchauffe aussi dans les gradins un dimanche matin.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="gallery">
+    <figure><img src="/christmas/img/duo.jpg" alt="Un couple assis sur un lit, enveloppé à deux dans le châle chauffant" width="790" height="790" loading="lazy"><figcaption>150 × 85 cm : assez grand pour deux</figcaption></figure>
+    <figure><img src="/christmas/img/packshot.jpg" alt="Le châle chauffant porté debout, fermé par ses boutons" width="800" height="800" loading="lazy"><figcaption>Se ferme comme une cape</figcaption></figure>
+    <figure><img src="/christmas/img/portrait.jpg" alt="Le châle chauffant porté sur les épaules près d'une fenêtre" width="421" height="433" loading="lazy"><figcaption>Polaire corail, gris anthracite</figcaption></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="three">
+    <div><h3>Moins d'un centime de l'heure</h3><p>Il se contente d'une prise USB. On reste au chaud devant sa série sans monter le chauffage de tout le logement.</p></div>
+    <div><h3>Chaud en quelques minutes</h3><p>Les fils chauffants en fibre de carbone sont répartis dans le dos et sur le devant. La chaleur arrive vite et reste régulière.</p></div>
+    <div><h3>Il suit partout</h3><p>Sur le canapé, au bureau, en voiture ou dehors : il marche partout où il y a une prise USB ou une batterie externe.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Trois gestes, et on a chaud</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Branche</h3><p>Sur une batterie externe, un chargeur de téléphone ou le port USB d'un ordinateur.</p></div>
+    <div class="step"><h3>Appuie</h3><p>Un seul bouton, cousu sur le devant. Il s'allume dès que le châle chauffe.</p></div>
+    <div class="step"><h3>Choisis</h3><p>Rouge 60&nbsp;°C, blanc 50&nbsp;°C, bleu 40&nbsp;°C. On change d'un appui.</p></div>
+  </div>
+</div></section>
+
+<section id="commande" style="padding-top:0"><div class="wrap">
+  <div class="order">
+    <div>
+      <h2>Un pour toi, un à offrir ?</h2>
+      <p class="sub">Livraison offerte dans les deux cas.</p>
+      <div class="packs" id="packs" role="radiogroup" aria-label="Nombre de châles"></div>
+    </div>
+    <div class="side">
+      <div class="mini"><img src="/christmas/img/packshot.jpg" alt="" width="84" height="84" loading="lazy"><div><b>Châle chauffant USB</b><span>Gris anthracite · taille unique</span></div></div>
+      <div class="gift">
+        <label for="isGift"><input type="checkbox" id="isGift"> C'est un cadeau</label>
+        <p id="giftMsg" hidden>Aucun prix dans le colis. Tu pourras ajouter un petit mot à l'étape suivante.</p>
+      </div>
+      <div class="tot" id="tot"></div>
+      <button class="cta" id="pay">Commander</button>
+      <p class="fine">Livraison suivie en 2 à 3 semaines · Retour sous 14 jours</p>
+      <div class="note" id="payNote" hidden>La boutique ouvre très bientôt : le paiement n'est pas encore actif. Ton choix reste enregistré sur cet appareil.</div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Dans le détail</h2></div>
+  <dl class="specs">
+    <div><dt>Taille</dt><dd>Environ 150 × 85 cm</dd></div>
+    <div><dt>Matière</dt><dd>Polaire corail</dd></div>
+    <div><dt>Chauffe</dt><dd>Fibre de carbone, 3 niveaux</dd></div>
+    <div><dt>Températures</dt><dd>40, 50 et 60 °C</dd></div>
+    <div><dt>Alimentation</dt><dd>Câble USB intégré</dd></div>
+    <div><dt>Batterie</dt><dd>Non fournie</dd></div>
+    <div><dt>Couleur</dt><dd>Gris anthracite</dd></div>
+    <div><dt>Sécurité</dt><dd>Protection contre la surchauffe</dd></div>
+  </dl>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Questions rapides</h2></div>
+  <details><summary>La batterie est fournie ?</summary><p>Non. Le châle se branche sur n'importe quelle prise USB : batterie externe, chargeur de téléphone, ordinateur. La personne à qui tu l'offres en a sûrement déjà une.</p></details>
+  <details><summary>Il tient combien de temps sur batterie ?</summary><p>Avec une batterie externe de 10&nbsp;000&nbsp;mAh, compte environ 3 heures à pleine chaleur, et plus longtemps aux niveaux inférieurs. Sur une prise, il chauffe aussi longtemps qu'on veut.</p></details>
+  <details><summary>Ça chauffe vraiment ?</summary><p>Oui. Au niveau le plus fort, les zones chauffantes montent à 60&nbsp;°C. La plupart des gens restent sur 50&nbsp;°C une fois réchauffés.</p></details>
+  <details><summary>Il arrivera à temps pour Noël ?</summary><p>La livraison est suivie et prend 2 à 3 semaines. Tant que le compte à rebours en haut de page tourne, ta commande arrive avant le 25.</p></details>
+  <details><summary>Comment on le nettoie ?</summary><p>On le débranche, puis on passe un chiffon humide sur la polaire. Il ne va ni en machine ni au sèche-linge.</p></details>
+  <details><summary>Et s'il ne plaît pas ?</summary><p>Tu as 14 jours après réception pour le renvoyer et être remboursé.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="logo">MyHostKit <em>Christmas</em></span><span>Prix TTC · Retour sous 14 jours · Paiement sécurisé · contact@myhostkit.com</span>
+  <span><a href="/christmas/informations#mentions">Mentions légales</a> · <a href="/christmas/informations#cgv">Conditions de vente</a> · <a href="/christmas/informations#retours">Retours</a> · <a href="/christmas/informations#donnees">Données personnelles</a></span></div></footer>
+
+<div class="dock"><div><b class="num" id="dockPrice"></b><small id="dockSub"></small></div><a class="cta" href="#commande">Commander</a></div>
+
+<script>
+// --- Réglages de la boutique ---
+const DEADLINE = new Date("2026-12-01T23:59:00+01:00"); // dernière commande livrée avant Noël (délai maxi 23 jours)
+// Liens de paiement Stripe, un par offre. Tant qu'un lien est vide, « Commander » affiche « ouvre bientôt ».
+// Liens RÉELS (compte Stripe MyHostKit) : un paiement ici est un vrai paiement.
+// Liens de test équivalents : test_7sYcMXbrLcgr9hTebx2B200 (1 châle) et test_9B68wH3Zj0xJ1Pr6J52B201 (2 châles).
+const PAY_LINKS = {
+  1:"https://buy.stripe.com/9B68wH3Zj0xJ1Pr6J52B201",
+  2:"https://buy.stripe.com/14A14fcvPa8jalXaZl2B202"
+};
+const PACKS = [
+  {q:1, price:44.9, name:"1 châle", sub:"Pour toi ou à offrir"},
+  {q:2, price:79.9, name:"2 châles", sub:"Un pour toi, un sous le sapin"}
+];
+const LEVELS = [
+  {t:"60 °C", m:"Chaleur max", c:"#ff6a3d", h:.6},
+  {t:"50 °C", m:"Chaleur douce", c:"#ffd08a", h:.42},
+  {t:"40 °C", m:"Juste tiède", c:"#8fc8ff", h:.28}
+];
+const $ = s => document.querySelector(s);
+const eur = n => n.toFixed(2).replace(".",",")+" €";
+
+let st = {q:1, gift:false}, lvl = 0;
+try{ const s = JSON.parse(localStorage.getItem("mp-chale")||"null"); if(s && PACKS.some(p=>p.q===s.q)) st = {q:s.q, gift:!!s.gift}; }catch(e){}
+const save = () => { try{ localStorage.setItem("mp-chale",JSON.stringify(st)); }catch(e){} };
+
+// Le bouton de chauffe : un appui, un cran
+function setLevel(i){
+  lvl = i; const L = LEVELS[i], r = document.documentElement.style;
+  r.setProperty("--glow",L.c); r.setProperty("--heat",L.h);
+  $("#temp").textContent = L.t; $("#mode").textContent = L.m;
+}
+$("#power").onclick = () => setLevel((lvl+1)%LEVELS.length);
+
+// Commande
+function order(){
+  const pack = PACKS.find(p=>p.q===st.q);
+  $("#packs").innerHTML = PACKS.map(p=>{ const off = p.q*PACKS[0].price - p.price;
+    return `<button class="pack" role="radio" aria-checked="${p.q===st.q}" data-q="${p.q}">
+      <span class="radio"></span><span><b>${p.name}</b><small>${p.sub}</small></span>
+      <span class="p num">${eur(p.price)}${off>0?`<span class="save">Tu économises ${eur(off)}</span>`:""}</span></button>`; }).join("");
+  $("#tot").innerHTML = `
+    <div class="row"><span>${pack.name}</span><span class="num">${eur(pack.price)}</span></div>
+    <div class="row"><span>Livraison</span><span class="num">Offerte</span></div>
+    <div class="row big"><span>Total</span><span class="num">${eur(pack.price)}</span></div>`;
+  $("#dockPrice").textContent = eur(pack.price);
+  $("#dockSub").textContent = pack.name + ", livraison offerte";
+  save();
+}
+$("#packs").addEventListener("click",e=>{ const b=e.target.closest("[data-q]"); if(b){ st.q=+b.dataset.q; order(); } });
+$("#isGift").checked = st.gift; $("#giftMsg").hidden = !st.gift;
+$("#isGift").onchange = e => { st.gift=e.target.checked; $("#giftMsg").hidden=!st.gift; save(); };
+// La commande part avec une référence lisible dans Stripe, ex. chale2_cadeau
+$("#pay").onclick = () => {
+  const link = PAY_LINKS[st.q];
+  if(!link){ $("#payNote").hidden=false; return; }
+  const ref = "chale"+st.q+"_"+(st.gift?"cadeau":"simple");
+  window.location.href = link + (link.includes("?")?"&":"?") + "client_reference_id=" + encodeURIComponent(ref) + "&locale=fr";
+};
+
+// Compte à rebours (vraie date limite, pas de fausse urgence)
+function tick(){
+  const ms = DEADLINE - Date.now();
+  if(ms<=0){ $("#stripText").textContent="Les commandes passées maintenant arrivent après Noël."; $("#clock").hidden=true; return; }
+  const s=Math.floor(ms/1000), pad=n=>String(n).padStart(2,"0");
+  $("#cd").textContent=Math.floor(s/86400); $("#ch").textContent=pad(Math.floor(s%86400/3600)); $("#cm").textContent=pad(Math.floor(s%3600/60)); $("#cs").textContent=pad(s%60);
+}
+
+// Neige du premier écran : discrète, figée si l'appareil demande moins d'animations
+(function snow(){
+  const c = $("#snow"), x = c.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let w, h, flakes = [];
+  function size(){ const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio||1,2); w = r.width; h = r.height; c.width = w*d; c.height = h*d; x.setTransform(d,0,0,d,0,0);
+    flakes = Array.from({length:Math.round(w/22)},()=>({x:Math.random()*w, y:Math.random()*h, r:1+Math.random()*2.2, v:.25+Math.random()*.6, s:Math.random()*6.28})); draw(); }
+  function draw(){ x.clearRect(0,0,w,h); x.fillStyle = "#f7efdc";
+    for(const f of flakes){ x.globalAlpha = .25 + f.r/5; x.beginPath(); x.arc(f.x + Math.sin(f.s)*6, f.y, f.r, 0, 6.3); x.fill(); } }
+  function step(){ for(const f of flakes){ f.y += f.v; f.s += .01; if(f.y > h+4){ f.y = -4; f.x = Math.random()*w; } } draw(); requestAnimationFrame(step); }
+  size(); addEventListener("resize", size);
+  if(!still) requestAnimationFrame(step);
+})();
+
+setLevel(0); order(); tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
