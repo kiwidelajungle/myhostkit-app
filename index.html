@@ -934,8 +934,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
   <div class="wrap">
     <div class="sec-head rv">
       <p class="eyebrow">Contact</p>
-      <h2>Une démo en visio, avec vos logements.</h2>
-      <p class="lede">Vingt minutes, sans engagement. Dites-nous qui vous êtes et combien de logements vous gérez : la démo se prépare avec vos biens, pas avec un compte d'exemple.</p>
+      <h2>On installe vos logements pour vous, sous 24&nbsp;h.</h2>
+      <p class="lede">Sans engagement. Dites-nous qui vous êtes, combien de logements vous gérez, et collez les liens de vos annonces : on prépare votre compte avec vos biens, pas avec un compte d'exemple.</p>
     </div>
     <div class="contact-grid">
       <form class="form rv" id="leadForm" novalidate>
@@ -979,18 +979,18 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
           <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
         <div class="f-msg" id="fMsg" role="status"></div>
-        <button class="btn btn-full" id="fBtn" type="submit">Demander une démo</button>
+        <button class="btn btn-full" id="fBtn" type="submit">Faire installer mes logements</button>
         <p class="f-note">Réponse personnelle sous 24&nbsp;h ouvrées. Pas de séquence d'emails automatique, pas de relance insistante.<br>Ou directement : <a href="mailto:contact@myhostkit.com?subject=D%C3%A9mo%20MyHostKit">contact@myhostkit.com</a></p>
       </form>
       <div class="rv" style="--i:1">
         <ul class="after">
           <li><span class="n" aria-hidden="true">01</span>Vous décrivez votre activité en deux minutes.</li>
-          <li><span class="n" aria-hidden="true">02</span>Réponse personnelle, puis une visio de vingt minutes avec vos logements dans le logiciel.</li>
+          <li><span class="n" aria-hidden="true">02</span>Réponse personnelle par mail sous 24&nbsp;h, avec vos logements déjà préparés dans le logiciel.</li>
           <li><span class="n" aria-hidden="true">03</span>Vous testez 14 jours gratuitement (et si vous voulez, on installe vos logements pour vous sous 24 h), puis vous activez si vous continuez, sans engagement.</li>
         </ul>
         <div class="aside-sig">
           <div class="monogram" aria-hidden="true">RM</div>
-          <p>C'est moi qui lis chaque message et qui réponds personnellement.<br>— Rayane</p>
+          <p>Chaque message est lu par une personne de l'équipe, pas par un robot, et reçoit une vraie réponse.<br>— L'équipe MyHostKit</p>
         </div>
       </div>
     </div>
@@ -1163,12 +1163,12 @@ document.documentElement.classList.add('js');
       } else if (r.status === 429) {
         showMsg('ko', 'Trop de demandes envoyées. Réessayez dans une heure ou écrivez à contact@myhostkit.com.');
         btn.disabled = false;
-        btn.textContent = 'Demander une démo';
+        btn.textContent = 'Faire installer mes logements';
       } else { throw new Error('http ' + r.status); }
     }).catch(function(){
       showMsg('ko', 'L’envoi a échoué. Écrivez-nous directement : contact@myhostkit.com');
       btn.disabled = false;
-      btn.textContent = 'Demander une démo';
+      btn.textContent = 'Faire installer mes logements';
     });
   });
 })();
