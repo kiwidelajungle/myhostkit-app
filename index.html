@@ -969,6 +969,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
           <label class="f-lbl" for="lf-message">Votre situation en quelques mots</label>
           <textarea class="f-in" id="lf-message" name="message" placeholder="Ex. : nous gérons douze villas dans le Var, sur Airbnb et Abritel, avec deux femmes de ménage."></textarea>
         </div>
+        <div class="f-field">
+          <label class="f-lbl" for="lf-links">Liens de vos annonces <span class="lbl-optional">(Airbnb, Booking, Abritel, votre site…)</span></label>
+          <textarea class="f-in" id="lf-links" name="links" rows="3" placeholder="https://www.airbnb.fr/rooms/…&#10;https://www.booking.com/hotel/…"></textarea>
+          <p class="f-note" style="margin:6px 0 0;text-align:left">Pour trouver un lien : ouvrez votre annonce, touchez « Partager », puis « Copier le lien ». Un lien par ligne. Avec ces liens, on prépare vos logements sans rien vous redemander.</p>
+        </div>
         <div class="f-hp" aria-hidden="true">
           <label for="lf-website">Site web</label>
           <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -1146,6 +1151,7 @@ document.documentElement.classList.add('js');
         phone: document.getElementById('lf-phone').value.trim(),
         profile: sel.value,
         message: document.getElementById('lf-message').value.trim(),
+        links: document.getElementById('lf-links').value.trim(),
         website: document.getElementById('lf-website').value
       })
     }).then(function(r){
