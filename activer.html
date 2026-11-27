@@ -172,6 +172,11 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
   document.getElementById('qtyMinus').addEventListener('click', function(){ qtyIn.value = qtyVal() - 1; updTotal(); });
   document.getElementById('qtyPlus').addEventListener('click', function(){ qtyIn.value = qtyVal() + 1; updTotal(); });
   qtyIn.addEventListener('input', updTotal);
+  // Lien des mails de fin d'essai : /activer?n=2 arrive avec le bon nombre.
+  try {
+    var nUrl = Math.round(Number(new URLSearchParams(location.search).get('n')));
+    if (nUrl >= 1 && nUrl <= 200) qtyIn.value = nUrl;
+  } catch (e) {}
   updTotal();
 
   var form = document.getElementById('payForm');
@@ -192,7 +197,19 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
       body: JSON.stringify({ email: email, plan: plan, quantity: qtyVal(), website: document.getElementById('website').value })
     }).then(function(r){ return r.json().then(function(d){ return { s: r.status, d: d }; }); })
     .then(function(res){
-      if (res.s === 200 && res.d && res.d.url) { window.location.href = res.d.url; return; }
+      if (res.s === 200 && res.d && res.d.url) {
+        // Le compte tient plus de logements que le nombre choisi : on le dit
+        // avant le paiement, au lieu de laisser découvrir le montant chez Stripe.
+        if (res.d.ajuste && res.d.quantity) {
+          qtyIn.value = res.d.quantity; updTotal();
+          payBtn.disabled = false;
+          payBtn.textContent = 'Procéder au paiement sécurisé';
+          msg.innerHTML = 'Votre compte compte <b>' + res.d.quantity + ' logements</b> (une annonce liée à un logement compte comme un logement), soit <b>' + totalPour(res.d.quantity).toFixed(2).replace('.', ',') + ' € par mois</b>. <a href="' + res.d.url + '">Continuer vers le paiement</a>';
+          msg.classList.add('show');
+          return;
+        }
+        window.location.href = res.d.url; return;
+      }
       payBtn.disabled = false;
       payBtn.textContent = 'Procéder au paiement sécurisé';
       if (res.s === 429) { showErr('Trop de tentatives — réessayez dans une heure.'); return; }
