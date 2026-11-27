@@ -200,6 +200,13 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
       if (res.s === 200 && res.d && res.d.url) {
         // Le compte tient plus de logements que le nombre choisi : on le dit
         // avant le paiement, au lieu de laisser découvrir le montant chez Stripe.
+        if (res.d.inconnu) {
+          payBtn.disabled = false;
+          payBtn.textContent = 'Procéder au paiement sécurisé';
+          msg.innerHTML = 'Aucun compte MyHostKit n\'utilise encore l\'adresse <b>' + email.replace(/[<>&"]/g, '') + '</b>. Si vous avez déjà un compte, indiquez exactement son adresse de connexion (elle est affichée dans l\'application, sur l\'écran d\'activation) : sinon votre espace ne s\'ouvrira pas. Pas encore de compte ? <a href="' + res.d.url + '">Continuer vers le paiement</a>, puis créez-le avec cette même adresse.';
+          msg.classList.add('show');
+          return;
+        }
         if (res.d.ajuste && res.d.quantity) {
           qtyIn.value = res.d.quantity; updTotal();
           payBtn.disabled = false;
