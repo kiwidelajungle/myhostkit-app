@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Affiche voyageurs | MyHostKit</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{--marine:#0B1B33;--nuit:#0B111E;--or:#C7A468;--or-fonce:#9A7B3F;--perle:#F6F2EA;--encre:#16202E;--gris:#6B7686;
+    --serif:'Fraunces',Georgia,serif;--sans:'DM Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#E9E4DA;color:var(--encre);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  /* ── Barre d'outils (jamais imprimée) ── */
+  .outils{position:sticky;top:0;z-index:5;background:var(--nuit);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center}
+  .outils .marque{font-family:var(--serif);font-size:19px;margin-right:auto}
+  .outils .marque em{color:var(--or);font-weight:300}
+  .champ{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#AEB7C6}
+  .champ input{font:400 14px var(--sans);padding:8px 10px;border-radius:8px;border:1px solid #2A3550;background:#131C30;color:#fff;min-width:210px}
+  .choix{display:inline-flex;border:1px solid #2A3550;border-radius:10px;overflow:hidden}
+  .choix button{font:500 13px var(--sans);padding:9px 14px;background:transparent;color:#C9D1DE;border:0;cursor:pointer}
+  .choix button[aria-pressed="true"]{background:var(--or);color:var(--nuit)}
+  .imprimer{font:600 14px var(--sans);padding:11px 20px;border-radius:10px;border:0;background:var(--or);color:var(--nuit);cursor:pointer}
+  .aide{max-width:640px;margin:14px auto 0;padding:0 18px;font-size:13px;line-height:1.55;color:#5A6472;text-align:center}
+  .scene{display:flex;justify-content:center;padding:22px 14px 60px}
+
+  /* ── L'affiche : A5 portrait, 148 × 210 mm ── */
+  .affiche{width:148mm;height:210mm;position:relative;overflow:hidden;background:var(--perle);color:var(--encre);
+    box-shadow:0 18px 50px rgba(11,17,30,.28);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .affiche.a4{width:210mm;height:297mm}
+  .cadre{position:absolute;inset:6.5mm;border:.35mm solid var(--or);border-radius:3mm;pointer-events:none}
+  .cadre::after{content:"";position:absolute;inset:1.4mm;border:.15mm solid rgba(199,164,104,.55);border-radius:2mm}
+  .fond{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:15mm 15mm 12.5mm}
+  .logo{font-family:var(--serif);font-size:5.4mm;font-weight:500;letter-spacing:-.01em;color:var(--marine)}
+  .logo em{font-style:italic;font-weight:300;color:var(--or-fonce)}
+  .filet{width:11mm;height:.3mm;background:var(--or);margin:5.2mm 0 6mm}
+  .sur{font-size:2.5mm;letter-spacing:.42em;text-transform:uppercase;color:var(--or-fonce);font-weight:500;padding-left:.42em}
+  .nom{font-family:var(--serif);font-weight:340;font-variation-settings:'opsz' 110;font-size:8.6mm;line-height:1.1;letter-spacing:-.015em;margin-top:3.2mm;max-width:108mm;text-wrap:balance;color:var(--marine)}
+  .nom.long{font-size:6.8mm}
+  .accroche{font-family:var(--serif);font-style:italic;font-weight:300;font-size:4.1mm;color:var(--gris);margin-top:2.6mm}
+  .qr-zone{margin-top:auto;position:relative;padding:3.2mm;background:#fff;border-radius:4mm;box-shadow:0 0 0 .3mm rgba(199,164,104,.7),0 2mm 7mm rgba(11,27,51,.10)}
+  .qr-zone svg{display:block;width:54mm;height:54mm}
+  .coin{position:absolute;width:6mm;height:6mm;border:.45mm solid var(--or);border-radius:1.2mm}
+  .coin.hg{top:-2.6mm;left:-2.6mm;border-right:0;border-bottom:0;border-radius:2.2mm 0 0 0}
+  .coin.hd{top:-2.6mm;right:-2.6mm;border-left:0;border-bottom:0;border-radius:0 2.2mm 0 0}
+  .coin.bg{bottom:-2.6mm;left:-2.6mm;border-right:0;border-top:0;border-radius:0 0 0 2.2mm}
+  .coin.bd{bottom:-2.6mm;right:-2.6mm;border-left:0;border-top:0;border-radius:0 0 2.2mm 0}
+  .scan{margin-top:6.4mm;font-size:3.5mm;font-weight:500;color:var(--marine)}
+  .scan small{display:block;font-size:2.7mm;font-weight:400;color:var(--gris);margin-top:.9mm;font-style:italic}
+  .atouts{margin-top:auto;display:flex;align-items:stretch;justify-content:center;width:100%}
+  .atout{flex:1;padding:0 2.4mm}
+  .atout+.atout{border-left:.2mm solid rgba(199,164,104,.6)}
+  .atout b{display:block;font-family:var(--serif);font-weight:400;font-size:3.5mm;color:var(--marine)}
+  .atout span{display:block;font-size:2.35mm;color:var(--gris);margin-top:.7mm;font-style:italic}
+  .code-bloc{margin-top:6mm;width:100%;padding-top:4.6mm;border-top:.2mm solid rgba(199,164,104,.6)}
+  .code-lbl{font-size:2.25mm;letter-spacing:.3em;text-transform:uppercase;color:var(--or-fonce);font-weight:500;padding-left:.3em}
+  .code{font-family:var(--mono);font-weight:500;font-size:6.6mm;letter-spacing:.34em;padding-left:.34em;margin-top:1.6mm;color:var(--marine)}
+  .code-aide{font-size:2.45mm;color:var(--gris);margin-top:1.5mm;line-height:1.45}
+  .pied{margin-top:4.2mm;font-size:2.2mm;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+  .pied b{color:var(--or-fonce);font-weight:500}
+
+  /* Style « Nuit » : marine profond, or, pour la plaque. Le QR reste sur blanc. */
+  .affiche.nuit{background:radial-gradient(120% 80% at 50% 0%,#14233F 0%,var(--nuit) 62%);color:#E8ECF2}
+  .nuit .logo,.nuit .nom,.nuit .scan,.nuit .atout b,.nuit .code{color:#fff}
+  .nuit .logo em,.nuit .sur,.nuit .code-lbl,.nuit .pied b{color:var(--or)}
+  .nuit .accroche,.nuit .scan small,.nuit .atout span,.nuit .code-aide,.nuit .pied{color:#A9B4C6}
+
+  /* A4 : mêmes proportions, tout est agrandi d'un cran */
+  .affiche.a4 .fond{padding:22mm 22mm 18mm}
+  .affiche.a4 .cadre{inset:9mm}
+  .affiche.a4{font-size:141%}
+  .a4 .logo{font-size:7.6mm}.a4 .filet{width:16mm;margin:7.4mm 0 8.4mm}.a4 .sur{font-size:3.5mm}
+  .a4 .nom{font-size:12.2mm;max-width:152mm}.a4 .nom.long{font-size:9.6mm}.a4 .accroche{font-size:5.8mm;margin-top:3.6mm}
+  .a4 .qr-zone{padding:4.5mm;border-radius:5.6mm}.a4 .qr-zone svg{width:76mm;height:76mm}
+  .a4 .coin{width:8.5mm;height:8.5mm;border-width:.6mm}
+  .a4 .coin.hg,.a4 .coin.hd{top:-3.6mm}.a4 .coin.bg,.a4 .coin.bd{bottom:-3.6mm}.a4 .coin.hg,.a4 .coin.bg{left:-3.6mm}.a4 .coin.hd,.a4 .coin.bd{right:-3.6mm}
+  .a4 .scan{font-size:4.9mm;margin-top:9mm}.a4 .scan small{font-size:3.8mm}
+  .a4 .atout b{font-size:4.9mm}.a4 .atout span{font-size:3.3mm}
+  .a4 .code-bloc{margin-top:8.4mm;padding-top:6.4mm}.a4 .code-lbl{font-size:3.2mm}.a4 .code{font-size:9.3mm}.a4 .code-aide{font-size:3.45mm}
+  .a4 .pied{font-size:3.1mm;margin-top:6mm}
+
+  .vide{max-width:520px;margin:60px auto;padding:28px;background:#fff;border-radius:16px;text-align:center;line-height:1.6}
+  .vide h1{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:10px;color:var(--marine)}
+
+  @media screen and (max-width:640px){.scene{padding:16px 0 50px}.affiche{transform:scale(.62);transform-origin:top center;margin-bottom:-80mm}.affiche.a4{transform:scale(.44);margin-bottom:-166mm}.outils .marque{width:100%;text-align:center;margin:0}}
+  @media print{
+    html,body{background:#fff}
+    .outils,.aide{display:none!important}
+    .scene{padding:0;display:block}
+    .affiche{box-shadow:none;transform:none!important;margin:0!important;page-break-inside:avoid}
+  }
+</style>
+<style id="page">@page{size:A5 portrait;margin:0}</style>
+</head>
+<body>
+<div class="outils" id="outils" hidden>
+  <span class="marque">MyHost<em>Kit</em></span>
+  <label class="champ">Nom affiché<input id="nomIn" maxlength="60" autocomplete="off"></label>
+  <div class="choix" role="group" aria-label="Style">
+    <button type="button" data-style="clair" aria-pressed="true">Clair</button>
+    <button type="button" data-style="nuit" aria-pressed="false">Nuit</button>
+  </div>
+  <div class="choix" role="group" aria-label="Format">
+    <button type="button" data-format="a5" aria-pressed="true">A5</button>
+    <button type="button" data-format="a4" aria-pressed="false">A4</button>
+  </div>
+  <button type="button" class="imprimer" id="imprimer">Imprimer ou enregistrer en PDF</button>
+</div>
+<p class="aide" id="aide" hidden>À poser dans l'entrée ou sur la table du salon, dans un cadre. À l'impression, choisissez « Taille réelle » et cochez « Graphiques d'arrière-plan » pour garder les couleurs. Le style Clair consomme peu d'encre.</p>
+
+<div class="scene">
+  <div class="affiche" id="affiche" hidden>
+    <div class="cadre"></div>
+    <div class="fond">
+      <div class="logo">MyHost<em>Kit</em></div>
+      <div class="filet"></div>
+      <div class="sur">Bienvenue · Welcome</div>
+      <div class="nom" id="nom"></div>
+      <div class="accroche">Votre séjour, dans votre poche.</div>
+
+      <div class="qr-zone"><span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span><div id="qr"></div></div>
+      <div class="scan">Scannez avec l'appareil photo de votre téléphone<small>Scan with your phone camera. No download needed.</small></div>
+
+      <div class="atouts">
+        <div class="atout"><b>Wi-Fi et accès</b><span>Wi-Fi &amp; access</span></div>
+        <div class="atout"><b>Guide du logement</b><span>House guide</span></div>
+        <div class="atout"><b>Assistant 24&nbsp;h/24</b><span>24/7 assistant</span></div>
+      </div>
+
+      <div class="code-bloc">
+        <div class="code-lbl">Code du logement · Property code</div>
+        <div class="code" id="code"></div>
+        <div class="code-aide">À saisir sur app.myhostkit.com, ou dans l'application Concierge&nbsp;IA sur l'App Store.</div>
+      </div>
+      <div class="pied">Un logement géré avec <b>MyHostKit</b> · myhostkit.com</div>
+    </div>
+  </div>
+
+  <div class="vide" id="vide" hidden>
+    <h1>Affiche voyageurs</h1>
+    <p>Ouvrez cette page depuis la fiche d'un logement, dans MyHostKit : bouton « Affiche QR ». L'affiche se remplit toute seule avec le nom et le code du logement.</p>
+  </div>
+</div>
+
+<script src="/qr.js"></script>
+<script>
+(function () {
+  // Le nom et le code arrivent dans le fragment (#c=…&n=…) : il ne part jamais
+  // vers le serveur, donc le code du logement ne finit dans aucun journal.
+  var p = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var code = String(p.get('c') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+  var nom = String(p.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 60);
+  var $ = function (id) { return document.getElementById(id); };
+  if (code.length < 4) { $('vide').hidden = false; return; }
+
+  var lien = 'https://app.myhostkit.com/?code=' + encodeURIComponent(code);
+  var qr = qrcode(0, 'Q');
+  qr.addData(lien);
+  qr.make();
+  $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }).replace(/fill="black"/g, 'fill="#0B1B33"');
+
+  function poserNom(v) {
+    var n = (v || '').trim() || 'Votre logement';
+    $('nom').textContent = n;
+    $('nom').className = 'nom' + (n.length > 30 ? ' long' : '');
+  }
+  $('code').textContent = code;
+  $('nomIn').value = nom;
+  poserNom(nom);
+  $('nomIn').addEventListener('input', function () { poserNom(this.value); });
+
+  var affiche = $('affiche');
+  document.querySelectorAll('[data-style]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      affiche.classList.toggle('nuit', b.dataset.style === 'nuit');
+      document.querySelectorAll('[data-style]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+  document.querySelectorAll('[data-format]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a4 = b.dataset.format === 'a4';
+      affiche.classList.toggle('a4', a4);
+      $('page').textContent = '@page{size:' + (a4 ? 'A4' : 'A5') + ' portrait;margin:0}';
+      document.querySelectorAll('[data-format]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+  $('imprimer').addEventListener('click', function () {
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
+  });
+  document.title = 'Affiche ' + (nom || code) + ' | MyHostKit';
+  $('outils').hidden = false; $('aide').hidden = false; affiche.hidden = false;
+})();
+</script>
+</body>
+</html>
