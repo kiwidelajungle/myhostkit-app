@@ -82,10 +82,50 @@
   .a4 .code-bloc{margin-top:8.4mm;padding-top:6.4mm}.a4 .code-lbl{font-size:3.2mm}.a4 .code{font-size:9.3mm}.a4 .code-aide{font-size:3.45mm}
   .a4 .pied{font-size:3.1mm;margin-top:6mm}
 
+  /* Plaque murale : carré 150 × 150 mm. Le QR code au centre, une puce sans
+     contact (NFC) collée derrière le pictogramme de gauche. */
+  .gestes{display:none}
+  .affiche.plaque{width:150mm;height:150mm;border-radius:5mm}
+  .plaque .cadre{inset:4.5mm;border-radius:3.6mm}
+  .plaque .cadre::after{border-radius:2.6mm}
+  .plaque .fond{padding:10.5mm 11mm 8.5mm}
+  .plaque .logo{font-size:4.2mm}
+  .plaque .filet{width:8mm;margin:2.6mm 0 3mm}
+  .plaque .sur{font-family:var(--sans);font-size:5.4mm;letter-spacing:.46em;padding-left:.46em;font-weight:400;color:var(--marine)}
+  .plaque.nuit .sur{color:#fff}
+  .plaque .nom{font-family:var(--serif);font-style:italic;font-weight:300;font-size:3.5mm;margin-top:1.8mm;color:var(--gris);letter-spacing:0}
+  .plaque .nom.long{font-size:3.1mm}
+  .plaque.nuit .nom{color:#A9B4C6}
+  .plaque .accroche{display:none}
+  .plaque .qr-zone{margin-top:4.6mm;padding:2.4mm;border-radius:3mm}
+  .plaque .qr-zone svg{width:41mm;height:41mm}
+  .plaque .coin{width:4.6mm;height:4.6mm;border-width:.38mm}
+  .plaque .coin.hg,.plaque .coin.hd{top:-2mm}.plaque .coin.bg,.plaque .coin.bd{bottom:-2mm}
+  .plaque .coin.hg,.plaque .coin.bg{left:-2mm}.plaque .coin.hd,.plaque .coin.bd{right:-2mm}
+  .plaque .scan{display:none}
+  .plaque .gestes{display:flex;justify-content:center;gap:17mm;margin-top:5mm;width:100%}
+  .geste{display:flex;flex-direction:column;align-items:center}
+  .geste svg{width:6.4mm;height:6.4mm;stroke:var(--or-fonce);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .nuit .geste svg{stroke:var(--or)}
+  .geste b{font-size:2.35mm;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;font-weight:500;margin-top:1.3mm;color:var(--marine)}
+  .nuit .geste b{color:#fff}
+  .geste span{font-size:2.1mm;color:var(--gris);margin-top:.5mm;font-style:italic}
+  .nuit .geste span{color:#A9B4C6}
+  .plaque .atouts{margin-top:auto;gap:2.2mm;align-items:center}
+  .plaque .atout{flex:0 0 auto;padding:1.25mm 3.6mm;border:.25mm solid rgba(199,164,104,.75);border-radius:5mm}
+  .plaque .atout+.atout{border-left:.25mm solid rgba(199,164,104,.75)}
+  .plaque .atout b{font-family:var(--sans);font-size:2.15mm;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;font-weight:500}
+  .plaque .atout span{display:none}
+  .plaque .code-bloc{margin-top:3.4mm;padding-top:0;border-top:0}
+  .plaque .code-lbl{display:inline;font-size:1.95mm}
+  .plaque .code{display:inline;font-size:3.1mm;letter-spacing:.24em;margin-left:1.6mm}
+  .plaque .code-aide{display:none}
+  .plaque .pied{margin-top:1.8mm;font-size:1.8mm}
+
   .vide{max-width:520px;margin:60px auto;padding:28px;background:#fff;border-radius:16px;text-align:center;line-height:1.6}
   .vide h1{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:10px;color:var(--marine)}
 
-  @media screen and (max-width:640px){.scene{padding:16px 0 50px}.affiche{transform:scale(.62);transform-origin:top center;margin-bottom:-80mm}.affiche.a4{transform:scale(.44);margin-bottom:-166mm}.outils .marque{width:100%;text-align:center;margin:0}}
+  @media screen and (max-width:640px){.scene{padding:16px 0 50px}.affiche{transform:scale(.62);transform-origin:top center;margin-bottom:-80mm}.affiche.a4{transform:scale(.44);margin-bottom:-166mm}.affiche.plaque{transform:scale(.62);margin-bottom:-57mm}.outils .marque{width:100%;text-align:center;margin:0}}
   @media print{
     html,body{background:#fff}
     .outils,.aide{display:none!important}
@@ -106,9 +146,11 @@
   <div class="choix" role="group" aria-label="Format">
     <button type="button" data-format="a5" aria-pressed="true">A5</button>
     <button type="button" data-format="a4" aria-pressed="false">A4</button>
+    <button type="button" data-format="plaque" aria-pressed="false">Plaque 15 cm</button>
   </div>
   <button type="button" class="imprimer" id="imprimer">Imprimer ou enregistrer en PDF</button>
 </div>
+<p class="aide" id="aidePlaque" hidden>Format carré de 15 cm pour une plaque murale. Le QR code suffit ; pour le « sans contact », une puce NFC programmée avec le même lien se colle au dos, derrière le pictogramme de gauche.</p>
 <p class="aide" id="aide" hidden>À poser dans l'entrée ou sur la table du salon, dans un cadre. À l'impression, choisissez « Taille réelle » et cochez « Graphiques d'arrière-plan » pour garder les couleurs. Le style Clair consomme peu d'encre.</p>
 
 <div class="scene">
@@ -123,6 +165,10 @@
 
       <div class="qr-zone"><span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span><div id="qr"></div></div>
       <div class="scan">Scannez avec l'appareil photo de votre téléphone<small>Scan with your phone camera. No download needed.</small></div>
+      <div class="gestes">
+        <div class="geste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 7-7"/><path d="M8.5 12A3.5 3.5 0 0 1 12 8.5"/><circle cx="12" cy="12" r="1.1"/><path d="M19 12a7 7 0 0 1-7 7"/><path d="M15.5 12a3.5 3.5 0 0 1-3.5 3.5"/></svg><b>Sans contact</b><span>Approchez votre téléphone</span></div>
+        <div class="geste"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5M20 14v1M14 20h1M18 18h2v2"/></svg><b>QR code</b><span>Scannez avec l'appareil photo</span></div>
+      </div>
 
       <div class="atouts">
         <div class="atout"><b>Wi-Fi et accès</b><span>Wi-Fi &amp; access</span></div>
@@ -181,9 +227,13 @@
   });
   document.querySelectorAll('[data-format]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var a4 = b.dataset.format === 'a4';
-      affiche.classList.toggle('a4', a4);
-      $('page').textContent = '@page{size:' + (a4 ? 'A4' : 'A5') + ' portrait;margin:0}';
+      var f = b.dataset.format;
+      affiche.classList.toggle('a4', f === 'a4');
+      affiche.classList.toggle('plaque', f === 'plaque');
+      $('page').textContent = '@page{size:' + (f === 'a4' ? 'A4 portrait' : f === 'plaque' ? '150mm 150mm' : 'A5 portrait') + ';margin:0}';
+      $('aidePlaque').hidden = f !== 'plaque'; $('aide').hidden = f === 'plaque';
+      // La plaque se pense en marine et or : on bascule sur Nuit en l'ouvrant.
+      if (f === 'plaque' && !affiche.classList.contains('nuit')) document.querySelector('[data-style=nuit]').click();
       document.querySelectorAll('[data-format]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
   });
