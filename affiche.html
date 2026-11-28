@@ -122,6 +122,7 @@
   .plaque .code-aide{display:none}
   .plaque .pied{margin-top:1.8mm;font-size:1.8mm}
 
+  .nu,.nu body{background:#fff}.nu .outils,.nu .aide{display:none!important}.nu .scene{padding:0;display:block}.nu .affiche{box-shadow:none;transform:none!important;margin:0!important}
   .vide{max-width:520px;margin:60px auto;padding:28px;background:#fff;border-radius:16px;text-align:center;line-height:1.6}
   .vide h1{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:10px;color:var(--marine)}
 
@@ -242,6 +243,12 @@
   });
   document.title = 'Affiche ' + (nom || code) + ' | MyHostKit';
   $('outils').hidden = false; $('aide').hidden = false; affiche.hidden = false;
+  // Options de l'adresse : f = a5 | a4 | plaque, s = clair | nuit, nu = 1
+  // (l'affiche seule, sans la barre d'outils, pour en tirer une image).
+  var f0 = p.get('f'), s0 = p.get('s');
+  if (f0 && document.querySelector('[data-format="' + f0.replace(/[^a-z0-9]/g, '') + '"]')) document.querySelector('[data-format="' + f0.replace(/[^a-z0-9]/g, '') + '"]').click();
+  if (s0 && document.querySelector('[data-style="' + s0.replace(/[^a-z]/g, '') + '"]')) document.querySelector('[data-style="' + s0.replace(/[^a-z]/g, '') + '"]').click();
+  if (p.get('nu') === '1') document.documentElement.classList.add('nu');
 })();
 </script>
 </body>
