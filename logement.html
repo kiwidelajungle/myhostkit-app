@@ -212,6 +212,7 @@
 
       /* Devis serveur : tarifs saisonniers + séjour minimum (repli : prix de base) */
       var quoteTimer = null;
+      var ferme = {}; /* périodes que le devis a dites fermées */
       function showEstimate(n, total){
         est.innerHTML = '';
         est.appendChild(document.createTextNode(n + ' nuit' + (n > 1 ? 's' : '') + (total != null ? ' · environ ' : '')));
@@ -237,6 +238,8 @@
             .then(function(qd){
               if (ci.value !== qci || co.value !== qco) return; /* dates changées entre-temps */
               if (!qd || !qd.ok) return;
+              /* Période fermée par l'hôte dans son calendrier (sans réservation). */
+              if (qd.closed === true) { warn.style.display = 'block'; est.textContent = ''; ferme[qci + '|' + qco] = true; return; }
               if (qd.min_stay_ok === false) {
                 warn.textContent = 'Séjour minimum de ' + qd.min_stay + ' nuits sur ces dates.';
                 warn.style.display = 'block'; est.textContent = '';
@@ -261,7 +264,7 @@
         var name = f.querySelector('#gn').value.trim();
         var email = f.querySelector('#ge').value.trim();
         if (!ci.value || !co.value) { alert('Choisissez vos dates d\'arrivée et de départ.'); return; }
-        if (overlap(ci.value, co.value)) { warn.style.display = 'block'; return; }
+        if (overlap(ci.value, co.value) || ferme[ci.value + '|' + co.value]) { warn.style.display = 'block'; return; }
         if (name.length < 2) { alert('Indiquez votre nom.'); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { alert('Indiquez un e-mail valide.'); return; }
         go.disabled = true; go.textContent = 'Envoi…';

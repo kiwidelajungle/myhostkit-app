@@ -154,6 +154,7 @@
       if (p.available === false) {
         var raison = p.reason === 'capacity' ? 'Trop petit pour ' + gv.value + ' voyageurs'
           : p.reason === 'min_stay' ? 'Séjour minimum de ' + (p.min_stay || 2) + ' nuits sur ces dates'
+          : p.reason === 'closed' ? 'Fermé sur ces dates'
           : 'Déjà réservé sur ces dates';
         e = el('div', 'etat non', raison);
       } else {
