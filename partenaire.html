@@ -162,9 +162,20 @@
   </section>
 
   <!-- Abonnement : ajouter des licences -->
+  <!-- Facturation au logement : estimation du mois en cours -->
+  <section id="sec-logement" hidden>
+    <h2>Votre mois en cours</h2>
+    <p class="aide">Vous êtes facturé au logement : chaque mois, la facture compte les logements actifs de chacun de vos comptes clients, plus votre marque blanche. Pas de minimum, pas d'engagement.</p>
+    <div class="scroll"><table id="table-logement">
+      <thead><tr><th>Compte</th><th>Logements actifs</th><th>Montant</th></tr></thead>
+      <tbody id="tbody-logement"></tbody>
+    </table></div>
+    <p class="aide" id="grille-logement" style="margin:12px 0 0"></p>
+  </section>
+
   <section id="sec-add" hidden>
-    <h2>Ajouter des licences</h2>
-    <p class="aide">Un nouvel élève hôte arrive ? Ajoutez sa licence : <b>son premier mois est offert</b>, la facturation suit ensuite votre abonnement. Le code est créé immédiatement. Les agents d'entretien n'ont pas besoin de licence : l'accès ménage est gratuit.</p>
+    <h2 id="add-titre">Ajouter des licences</h2>
+    <p class="aide" id="add-aide">Un nouvel élève hôte arrive ? Ajoutez sa licence : <b>son premier mois est offert</b>, la facturation suit ensuite votre abonnement. Le code est créé immédiatement. Les agents d'entretien n'ont pas besoin de licence : l'accès ménage est gratuit.</p>
     <div class="ligne">
       <div class="champ" style="flex:0 0 100px">
         <label for="aqty">Nombre</label>
@@ -224,6 +235,11 @@
   var email = '';
   var donnees = { tenants: [], keys: [] };
   var abo = null;
+  // « licence » (abonnement à la quantité de licences) ou « logement »
+  // (facture mensuelle sur les logements actifs des comptes clients).
+  var mode = 'licence';
+  var fact = null;
+  function euros(n) { return (Number(n) || 0).toFixed(2).replace('.', ',') + ' €'; }
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -380,14 +396,18 @@
     return Promise.all([appel('load_all'), appel('sub_state')]).then(function (r) {
       donnees = r[0];
       abo = r[1] && r[1].abonnement ? r[1].abonnement : null;
+      mode = r[1] && r[1].mode === 'logement' ? 'logement' : 'licence';
+      fact = r[1] && r[1].facturation ? r[1].facturation : null;
       // Le serveur ne renvoie que le partenaire connecté : son nom sert de
       // titre, pour que la page soit la même pour tous sans nommer personne.
       var moi = (donnees.tenants || [])[0];
       if (moi && moi.name) {
-        document.getElementById('titre').textContent = 'Licences ' + moi.name;
-        document.getElementById('soustitre').textContent =
-          moi.name + " — chaque élève reçoit un code, qu'il saisit à la création de son compte.";
-        document.title = 'Licences ' + moi.name;
+        var enLogement = mode === 'logement';
+        document.getElementById('titre').textContent = (enLogement ? 'Espace partenaire ' : 'Licences ') + moi.name;
+        document.getElementById('soustitre').textContent = enLogement
+          ? moi.name + " : chaque client reçoit un code d'accès, qu'il saisit à la création de son compte."
+          : moi.name + " — chaque élève reçoit un code, qu'il saisit à la création de son compte.";
+        document.title = (enLogement ? 'Espace partenaire ' : 'Licences ') + moi.name;
       }
       rendre();
     }, function (e) { dire('Chargement impossible : ' + e.message, false); });
@@ -398,6 +418,9 @@
     // Même compte que la facturation (compterLicences côté serveur).
     var vivantes = keys.filter(function (k) { return !terminee(k); });
     var mensuel = vivantes.reduce(function (s, k) { return s + (PRIX[k.license_type] || 25); }, 0);
+
+    if (mode === 'logement') { rendreLogement(keys, vivantes); rendreCodes(keys); return; }
+    $('sec-logement').hidden = true;
 
     var enEssai = abo && abo.statut === 'trialing';
     $('chiffres').innerHTML = [
@@ -414,6 +437,57 @@
     if (abo && abo.statut === 'past_due') dire('Votre dernier paiement a échoué. Mettez votre carte à jour, sinon les licences seront suspendues.', false);
     if (abo && (abo.statut === 'unpaid' || abo.statut === 'canceled')) dire('Abonnement interrompu : les licences ne fonctionnent plus.', false);
 
+    rendreCodes(keys);
+  }
+
+  // Marque facturée au logement : l'estimation du mois, compte par compte.
+  function rendreLogement(keys, vivantes) {
+    var f = fact || {};
+    var comptes = f.comptes || [];
+    $('chiffres').innerHTML = [
+      tuile('Facturation', 'Au logement', false),
+      tuile('Comptes clients', String(comptes.length), false),
+      tuile('Logements actifs', String(f.logements || 0), false),
+      tuile('Ce mois-ci', euros(f.total), false)
+    ].join('');
+    $('sec-setup').hidden = true;
+    $('sec-add').hidden = false;
+    $('sec-logement').hidden = false;
+    $('add-titre').textContent = 'Ajouter un accès client';
+    $('add-aide').textContent = "Un nouveau client arrive ? Créez son code d'accès : il le saisit à la création de son compte. Le code ne coûte rien, seuls ses logements actifs sont comptés en fin de mois. L'accès des agents d'entretien est gratuit.";
+    $('atype').options[0].textContent = 'Hôte / conciergerie';
+    $('aprix').textContent = '';
+    var tb = $('tbody-logement');
+    tb.innerHTML = '';
+    comptes.forEach(function (c) {
+      var tr = document.createElement('tr');
+      tr.appendChild(cellule(c.compte));
+      tr.appendChild(cellule(String(c.logements)));
+      tr.appendChild(cellule(euros(c.montant)));
+      tb.appendChild(tr);
+    });
+    if (Number(f.frais_marque) > 0) {
+      var tr = document.createElement('tr');
+      tr.appendChild(cellule('Marque blanche'));
+      tr.appendChild(cellule('—'));
+      tr.appendChild(cellule(euros(f.frais_marque)));
+      tb.appendChild(tr);
+    }
+    var tt = document.createElement('tr');
+    var c1 = cellule('Total estimé'); c1.style.fontWeight = '700';
+    var c3 = cellule(euros(f.total)); c3.style.fontWeight = '700';
+    tt.appendChild(c1); tt.appendChild(cellule(String(f.logements || 0))); tt.appendChild(c3);
+    tb.appendChild(tt);
+    var g = (f.grille || []).map(function (p, i, tous) {
+      var debut = i === 0 ? 1 : (Number(tous[i - 1].jusqua) + 1);
+      var qui = p.jusqua == null ? 'à partir du ' + debut + 'e logement'
+        : (Number(p.jusqua) === 1 ? '1er logement' : 'du ' + debut + 'e au ' + p.jusqua + 'e');
+      return qui + ' : ' + euros(p.prix);
+    }).join(' · ');
+    $('grille-logement').textContent = g ? 'Votre grille, par compte client : ' + g + '.' : '';
+  }
+
+  function rendreCodes(keys) {
     $('resume-codes').textContent = keys.length ? keys.length + ' code' + (keys.length > 1 ? 's' : '') + ' au total.' : '';
     $('vide').hidden = keys.length > 0;
     $('table').style.display = keys.length ? '' : 'none';
@@ -428,7 +502,11 @@
       var tde = document.createElement('td');
       var sp = document.createElement('span');
       sp.className = 'pastille p-' + (ETAT[k.status] ? k.status : 'revoked');
-      sp.textContent = ETAT[k.status] || ('Statut inconnu (' + (k.status || 'vide') + ')');
+      // Une marque facturée au logement a des clients, pas des élèves.
+      var libelle = ETAT[k.status];
+      if (mode === 'logement' && k.status === 'unused') libelle = 'À donner à un client';
+      if (mode === 'logement' && k.status === 'active') libelle = 'Utilisé par un client';
+      sp.textContent = libelle || ('Statut inconnu (' + (k.status || 'vide') + ')');
       tde.appendChild(sp);
       tr.appendChild(tde);
 
@@ -455,9 +533,12 @@
       // statut : une licence ne doit jamais rester payée sans recours.
       if (!terminee(k)) {
         box.appendChild(bouton('Retirer', function () {
-          if (!confirm('Retirer la licence ' + k.key_code + ' ?\n\nL\'accès cesse immédiatement et vous ne la payez plus.')) return;
+          var enLog = mode === 'logement';
+          if (!confirm(enLog
+            ? 'Retirer l\'accès ' + k.key_code + ' ?\n\nL\'accès cesse immédiatement et ce compte ne sera plus compté dans votre facture.'
+            : 'Retirer la licence ' + k.key_code + ' ?\n\nL\'accès cesse immédiatement et vous ne la payez plus.')) return;
           appel('sub_remove', { id: k.id }).then(function () {
-            dire('Licence retirée. Elle ne sera plus facturée.', true); charger();
+            dire(enLog ? 'Accès retiré.' : 'Licence retirée. Elle ne sera plus facturée.', true); charger();
           }, function (e) { dire('Retrait impossible : ' + e.message, false); });
         }));
       }
@@ -514,6 +595,7 @@
   function majAjout() {
     var q = Math.max(1, Math.min(50, parseInt($('aqty').value, 10) || 1));
     var p = PRIX[$('atype').value] || 25;
+    if (mode === 'logement') { $('aprix').textContent = ''; return; }
     $('aprix').textContent = 'Premier mois offert, puis ' + (q * p) + ' € par mois ajoutés à votre abonnement.';
   }
   ['aqty', 'atype'].forEach(function (id) {
@@ -528,7 +610,9 @@
       .then(function () {
         b.disabled = false; b.textContent = 'Ajouter';
         $('aconc').value = '';
-        dire(q + ' licence' + (q > 1 ? 's ajoutées' : ' ajoutée') + ' — premier mois offert.', true);
+        dire(mode === 'logement'
+          ? (q > 1 ? q + ' codes d\'accès créés.' : 'Code d\'accès créé.')
+          : q + ' licence' + (q > 1 ? 's ajoutées' : ' ajoutée') + ' — premier mois offert.', true);
         charger();
       }, function (e) {
         b.disabled = false; b.textContent = 'Ajouter';
