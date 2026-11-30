@@ -77,7 +77,7 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
     <div class="plans" role="group" aria-label="Votre formule">
       <div class="plan" aria-pressed="true">
         <b>Hôte / Conciergerie</b>
-        <span class="p">19,90 € <small>le 1<sup>er</sup> logement, puis 9,90 € par logement en plus. Dégressif dès 11 logements&nbsp;: 6,90 €, puis 4,90 € à partir de 31. Déjà abonné&nbsp;? Ajoutez vos logements dans l'app, le tarif suit.</small></span>
+        <span class="p">19,90 € <small>le 1<sup>er</sup> logement, puis 9,90 € par logement en plus. À partir du 11<sup>e</sup> logement&nbsp;: 8,90 €. Déjà abonné&nbsp;? Ajoutez vos logements dans l'app, le tarif suit.</small></span>
       </div>
       <div class="plan plan-free" aria-pressed="false">
         <b>Agent d'entretien</b>
@@ -135,14 +135,13 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
 (function(){
   var ENDPOINT = 'https://illovwqvszjuasftwkxh.supabase.co/functions/v1/site-checkout';
   // Grille dégressive, identique aux paliers du tarif Stripe
-  // price_1UJcuq0vEylF30s7GNF0Uu5t. Si l'une des deux change, l'autre doit
+  // price_1UhYmX0vEylF30s7aHPZ60wS (grille du 30/11/2026 : 19,90 / 9,90 / 8,90). Si l'une des deux change, l'autre doit
   // suivre : le 25/09/2026 le site annonçait 208 € là où Stripe facturait
   // 178 €, parce que seule la grille Stripe avait été corrigée.
   var PALIERS = [
     { jusqua: 1,        prix: 19.90 },
     { jusqua: 10,       prix: 9.90 },
-    { jusqua: 30,       prix: 6.90 },
-    { jusqua: Infinity, prix: 4.90 }
+    { jusqua: Infinity, prix: 8.90 }
   ];
   function totalPour(n){
     var reste = n, deja = 0, total = 0;

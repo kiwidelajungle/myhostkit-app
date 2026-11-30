@@ -8,9 +8,8 @@
 
 - 1er logement : 19,90 €
 - du 2e au 10e logement : 9,90 € par logement
-- du 11e au 30e logement : 6,90 € par logement
-- au-delà du 30e : 4,90 € par logement
-- Exemples : 9 logements = 99 €/mois ; 20 logements = 178 €/mois ; 50 logements = 345 €/mois
+- à partir du 11e logement : 8,90 € par logement
+- Exemples : 9 logements = 99 €/mois ; 20 logements = 198 €/mois ; 50 logements = 465 €/mois
 - Essai gratuit de 14 jours, sans carte bancaire
 - Application des agents d'entretien gratuite ; portail propriétaire inclus
 - Les réservations directes payées via le lien de paiement intégré portent une commission (voir CGV)

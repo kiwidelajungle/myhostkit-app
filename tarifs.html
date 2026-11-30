@@ -703,8 +703,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
           <table>
             <tr><td>Le premier logement</td><td>19,90 €</td></tr>
             <tr><td>Du 2ᵉ au 10ᵉ</td><td>9,90 €</td></tr>
-            <tr><td>Du 11ᵉ au 30ᵉ</td><td>6,90 €</td></tr>
-            <tr><td>Au-delà du 30ᵉ</td><td>4,90 €</td></tr>
+            <tr><td>À partir du 11ᵉ</td><td>8,90 €</td></tr>
           </table>
           <p>Prix TTC : TVA non applicable (art. 293 B du CGI), le prix affiché est celui que vous payez. Essayez d'abord 14 jours gratuitement, sans carte bancaire ; vous ne payez que si vous continuez. Sans engagement. Application gratuite pour vos agents d'entretien, portail propriétaire inclus, logiciel Mac et Windows.</p>
           <p style="margin-top:12px"><b>Réservations directes :</b> 5 % du montant de chaque réservation encaissée par le logiciel, retenus au paiement, et 0 % sur la caution. Aucune commission sur vos réservations Airbnb, Booking et Vrbo. Pas de frais par utilisateur.</p>
@@ -776,11 +775,10 @@ document.documentElement.classList.add('js');
     document.getElementById('rMail').textContent = '';
     go(4);
   }
-  // Même grille que website-devis : 19,90 / 9,90 (2-10) / 6,90 (11-30) / 4,90 (31+).
+  // Même grille que website-devis : 19,90 / 9,90 (2-10) / 8,90 (11 et +), grille du 30/11/2026.
   function prix(n){
     var c = 1990 + Math.min(Math.max(n - 1, 0), 9) * 990
-          + Math.min(Math.max(n - 10, 0), 20) * 690
-          + Math.max(n - 30, 0) * 490;
+          + Math.max(n - 10, 0) * 890;
     return c / 100;
   }
   function eur(v){ return v.toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €'; }
