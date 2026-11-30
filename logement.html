@@ -110,7 +110,7 @@
       if (d.brand) {
         document.documentElement.style.setProperty('--navy', d.brand.navy || '#0B1B33');
         document.documentElement.style.setProperty('--gold', d.brand.accent || '#C7A468');
-        if (!d.brand.is_myhostkit) document.getElementById('brand').textContent = d.brand.name || '';
+        if (!d.brand.is_myhostkit) document.getElementById('brand').textContent = d.brand.host || d.brand.name || '';
         document.title = (p.name || 'Logement') + ' — réservation directe';
       }
 
