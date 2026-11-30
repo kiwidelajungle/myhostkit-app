@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nos locations</title>
+<style>
+  :root{--navy:#0B1B33;--gold:#C7A468;--paper:#F7F4EC;--card:#fff;--ink:#16202E;--soft:#5A6473;--line:#E6E1D5;--err:#A04B42;--okc:#2F6B44}
+  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 60px}
+  header{background:var(--navy);color:#F2EDE1;padding:22px 0 18px}
+  .brand{font-family:Georgia,serif;font-size:19px;font-weight:600}
+  .brand em{color:var(--gold);font-style:italic;font-weight:400}
+  .tag{color:var(--gold);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600;margin-top:2px}
+  h1{font-family:Georgia,serif;font-size:26px;letter-spacing:-.3px;margin:22px 0 4px}
+  .sub{color:var(--soft);font-size:14px;margin-bottom:14px}
+  .search{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;display:grid;grid-template-columns:1fr 1fr 130px auto;gap:12px;align-items:end}
+  @media(max-width:720px){.search{grid-template-columns:1fr 1fr}.search .act{grid-column:1 / -1}}
+  label{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--soft);font-weight:700;margin:0 0 5px}
+  input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:14px/1.4 inherit;background:var(--paper);color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+  button{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:12px 20px;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap;width:100%}
+  button:hover{opacity:.9}button:disabled{opacity:.5;cursor:default}
+  .reset{display:inline-block;margin-top:10px;font-size:13px;color:var(--soft);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;width:auto;font-weight:400}
+  .msg{margin:14px 0 0;font-size:13.5px;color:var(--soft)}
+  .msg.err{color:var(--err);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:20px}
+  a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit}
+  a.card:hover{border-color:var(--gold)}
+  .card .ph{position:relative;height:190px;background:var(--navy)}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .ph .vide{height:100%;display:flex;align-items:center;justify-content:center;font-size:44px}
+  .card .prix{position:absolute;right:12px;bottom:12px;background:rgba(11,27,51,.85);color:#F2EDE1;border:1px solid var(--gold);border-radius:100px;padding:5px 13px;font-size:13px;font-weight:700}
+  .card .prix small{font-weight:400;opacity:.8}
+  .card .corps{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h2{font-family:Georgia,serif;font-size:17.5px;margin:0;line-height:1.3}
+  .card .ville{color:var(--soft);font-size:13px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:100px;padding:3px 11px;font-size:12px;color:var(--soft);font-weight:600}
+  .etat{margin-top:auto;padding-top:10px;font-size:13.5px}
+  .etat b{color:var(--navy);font-size:15px}
+  .etat.ok{color:var(--okc);font-weight:600}
+  .etat.non{color:var(--err);font-weight:600}
+  .voir{margin-top:8px;text-align:center;background:var(--gold);color:var(--navy);border-radius:10px;padding:10px;font-weight:700;font-size:14px}
+  .card.off{opacity:.55}
+  .card.off .voir{background:var(--paper);border:1px solid var(--line);color:var(--soft)}
+  h3.sep{font-family:Georgia,serif;font-size:17px;margin:30px 0 0;color:var(--soft);font-weight:600}
+  footer{margin-top:34px;color:var(--soft);font-size:12px;text-align:center}
+  #loading{padding:90px 0;text-align:center;color:var(--soft)}
+  .spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+  <div class="brand" id="brand">MyHost<em>Kit</em></div>
+  <div class="tag">Réservation directe</div>
+</div></header>
+
+<div class="wrap">
+  <div id="loading"><div class="spin"></div>Chargement des logements…</div>
+  <div id="content" style="display:none">
+    <h1 id="titre">Nos locations</h1>
+    <div class="sub" id="soustitre"></div>
+    <form class="search" id="recherche" autocomplete="off">
+      <div><label for="ci">Arrivée</label><input type="date" id="ci"></div>
+      <div><label for="co">Départ</label><input type="date" id="co"></div>
+      <div><label for="gv">Voyageurs</label><select id="gv"></select></div>
+      <div class="act"><button id="go" type="submit">Voir les disponibilités</button></div>
+    </form>
+    <button class="reset" id="effacer" type="button" style="display:none">Effacer les dates</button>
+    <div class="msg" id="msg"></div>
+    <div class="grid" id="dispo"></div>
+    <h3 class="sep" id="sep" style="display:none">Pas disponibles sur ces dates</h3>
+    <div class="grid" id="indispo"></div>
+    <footer id="pied"></footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EP = 'https://illovwqvszjuasftwkxh.supabase.co/functions/v1/direct-booking';
+  var Q = new URLSearchParams(location.search);
+  var compte = (Q.get('c') || '').trim();
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fail(){
+    var L = document.getElementById('loading');
+    L.innerHTML = '';
+    L.appendChild(el('h1', null, 'Page introuvable'));
+    L.appendChild(el('p', 'sub', "Ce lien n'est plus valide. Demandez un nouveau lien à votre hôte."));
+  }
+  if (!compte) { fail(); return; }
+
+  var isDate = function(v){ return /^\d{4}-\d{2}-\d{2}$/.test(v || ''); };
+  /* Date locale (pas UTC) : après 22 h en France, la veille restait sélectionnable. */
+  var dnow = new Date();
+  var today = dnow.getFullYear() + '-' + String(dnow.getMonth() + 1).padStart(2, '0') + '-' + String(dnow.getDate()).padStart(2, '0');
+  var euros = function(n){ return Math.round(n).toLocaleString('fr-FR') + ' €'; };
+
+  var ci = document.getElementById('ci'), co = document.getElementById('co'),
+      gv = document.getElementById('gv'), go = document.getElementById('go'),
+      msg = document.getElementById('msg'), effacer = document.getElementById('effacer');
+  ci.min = today; co.min = today;
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '—'; gv.appendChild(o0);
+  for (var i = 1; i <= 16; i++) { var o = document.createElement('option'); o.value = i; o.textContent = i; gv.appendChild(o); }
+
+  /* État de départ : dates et voyageurs repris de l'adresse (lien partagé, retour arrière). */
+  var ci0 = Q.get('ci'), co0 = Q.get('co'), v0 = parseInt(Q.get('v'), 10) || 0;
+  if (isDate(ci0) && isDate(co0) && ci0 >= today && co0 > ci0) { ci.value = ci0; co.value = co0; co.min = ci0; }
+  if (v0 >= 1 && v0 <= 16) gv.value = String(v0);
+
+  function lienLogement(p, avecDates){
+    var u = '/logement?t=' + encodeURIComponent(p.t) + '&c=' + encodeURIComponent(compte);
+    if (avecDates) u += '&ci=' + ci.value + '&co=' + co.value;
+    if (gv.value) u += '&v=' + gv.value;
+    return u;
+  }
+
+  function carte(p, nuits){
+    var avecDates = nuits != null;
+    var a = el('a', 'card' + (avecDates && p.available === false ? ' off' : ''));
+    a.href = lienLogement(p, avecDates && p.available !== false);
+    var ph = el('div', 'ph');
+    if (p.photo) { var im = document.createElement('img'); im.src = p.photo; im.alt = ''; im.loading = 'lazy'; ph.appendChild(im); }
+    else ph.appendChild(el('div', 'vide', '🏡'));
+    if (p.price_per_night != null && !avecDates) {
+      var pr = el('div', 'prix', 'dès ' + Math.round(p.price_per_night) + ' € ');
+      var sm = document.createElement('small'); sm.textContent = '/ nuit'; pr.appendChild(sm);
+      ph.appendChild(pr);
+    }
+    a.appendChild(ph);
+    var c = el('div', 'corps');
+    c.appendChild(el('h2', null, p.name));
+    if (p.city) c.appendChild(el('div', 'ville', p.city));
+    var chips = el('div', 'chips');
+    if (p.type) chips.appendChild(el('span', 'chip', p.type));
+    if (p.capacity) chips.appendChild(el('span', 'chip', p.capacity + ' personne' + (p.capacity > 1 ? 's' : '')));
+    if (p.rooms) chips.appendChild(el('span', 'chip', p.rooms + ' ch.'));
+    c.appendChild(chips);
+    if (avecDates) {
+      var e;
+      if (p.available === false) {
+        var raison = p.reason === 'capacity' ? 'Trop petit pour ' + gv.value + ' voyageurs'
+          : p.reason === 'min_stay' ? 'Séjour minimum de ' + (p.min_stay || 2) + ' nuits sur ces dates'
+          : 'Déjà réservé sur ces dates';
+        e = el('div', 'etat non', raison);
+      } else {
+        e = el('div', 'etat');
+        e.appendChild(document.createTextNode(nuits + ' nuit' + (nuits > 1 ? 's' : '') + (p.total != null ? ' · environ ' : '')));
+        if (p.total != null) e.appendChild(el('b', null, euros(p.total)));
+      }
+      c.appendChild(e);
+    }
+    c.appendChild(el('div', 'voir', avecDates && p.available === false ? 'Voir d\'autres dates' : (avecDates ? 'Réserver ces dates' : 'Voir et réserver')));
+    a.appendChild(c);
+    return a;
+  }
+
+  var premier = true;
+  function charger(){
+    var avecDates = !!(ci.value && co.value);
+    var corps = { action: 'catalogue', c: compte };
+    if (avecDates) { corps.checkin = ci.value; corps.checkout = co.value; }
+    if (gv.value) corps.guests = parseInt(gv.value, 10);
+    go.disabled = true; msg.className = 'msg'; msg.textContent = premier ? '' : 'Recherche…';
+    fetch(EP, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        go.disabled = false;
+        if (!d || !d.ok) {
+          if (premier || !d || d.error === 'not_found') { fail(); document.getElementById('content').style.display = 'none'; document.getElementById('loading').style.display = 'block'; return; }
+          msg.className = 'msg err';
+          msg.textContent = "Vérifiez vos dates : l'arrivée doit être aujourd'hui ou plus tard, le séjour entre 1 et 60 nuits.";
+          return;
+        }
+        if (premier) {
+          if (d.brand) {
+            document.documentElement.style.setProperty('--navy', d.brand.navy || '#0B1B33');
+            document.documentElement.style.setProperty('--gold', d.brand.accent || '#C7A468');
+            if (!d.brand.is_myhostkit) document.getElementById('brand').textContent = d.brand.name || '';
+            var nom = (d.brand && !d.brand.is_myhostkit && d.brand.name) || '';
+            document.title = nom ? ('Nos locations — ' + nom) : 'Nos locations';
+            document.getElementById('pied').textContent = 'Page sécurisée fournie par ' + (d.brand.name || 'MyHostKit');
+          }
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('content').style.display = 'block';
+          premier = false;
+        }
+        var liste = d.properties || [];
+        var A = document.getElementById('dispo'), B = document.getElementById('indispo'), sep = document.getElementById('sep');
+        A.innerHTML = ''; B.innerHTML = '';
+        var libres = liste.filter(function(p){ return p.available !== false; });
+        var pris = liste.filter(function(p){ return p.available === false; });
+        if (avecDates) libres.sort(function(a, b){ return (a.total == null ? 1e12 : a.total) - (b.total == null ? 1e12 : b.total); });
+        libres.forEach(function(p){ A.appendChild(carte(p, avecDates ? d.nights : null)); });
+        pris.forEach(function(p){ B.appendChild(carte(p, d.nights)); });
+        sep.style.display = avecDates && pris.length ? 'block' : 'none';
+        effacer.style.display = avecDates ? 'inline-block' : 'none';
+        document.getElementById('soustitre').textContent = liste.length
+          ? liste.length + ' logement' + (liste.length > 1 ? 's' : '') + ' à réserver en direct, sans intermédiaire.'
+          : '';
+        if (!liste.length) { msg.textContent = "Aucun logement n'est en ligne pour le moment."; }
+        else if (avecDates) {
+          msg.textContent = libres.length
+            ? libres.length + ' logement' + (libres.length > 1 ? 's' : '') + ' disponible' + (libres.length > 1 ? 's' : '') + ' du ' + frDate(ci.value) + ' au ' + frDate(co.value) + '.'
+            : 'Aucun logement disponible du ' + frDate(ci.value) + ' au ' + frDate(co.value) + '. Essayez d\'autres dates.';
+        } else msg.textContent = 'Indiquez vos dates pour voir les logements disponibles et leur prix.';
+        /* L'adresse garde la recherche : lien partageable, retour arrière fidèle. */
+        try {
+          var u = '?c=' + encodeURIComponent(compte) + (avecDates ? '&ci=' + ci.value + '&co=' + co.value : '') + (gv.value ? '&v=' + gv.value : '');
+          history.replaceState(null, '', location.pathname + u);
+        } catch (e) {}
+      })
+      .catch(function(){
+        go.disabled = false;
+        if (premier) { fail(); return; }
+        msg.className = 'msg err'; msg.textContent = 'Connexion impossible. Réessayez dans un instant.';
+      });
+  }
+  function frDate(iso){
+    var p = iso.split('-');
+    var mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    return parseInt(p[2], 10) + ' ' + mois[parseInt(p[1], 10) - 1] + (p[0] !== String(dnow.getFullYear()) ? ' ' + p[0] : '');
+  }
+
+  ci.onchange = function(){ if (ci.value) { co.min = ci.value; if (co.value && co.value <= ci.value) co.value = ''; } };
+  document.getElementById('recherche').onsubmit = function(ev){
+    ev.preventDefault();
+    if ((ci.value && !co.value) || (!ci.value && co.value)) { msg.className = 'msg err'; msg.textContent = "Indiquez l'arrivée et le départ."; return; }
+    if (ci.value && co.value <= ci.value) { msg.className = 'msg err'; msg.textContent = "Le départ doit être après l'arrivée."; return; }
+    charger();
+  };
+  effacer.onclick = function(){ ci.value = ''; co.value = ''; co.min = today; charger(); };
+
+  charger();
+})();
+</script>
+</body>
+</html>
