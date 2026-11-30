@@ -10,6 +10,11 @@
   *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
   .wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
   header{background:var(--navy);color:#F2EDE1;padding:26px 0 22px;margin-bottom:22px}
+  /* Tant que la marque n'est pas connue, l'en-tête reste masqué : on ne
+     montre jamais « MyHostKit » avant le nom de la marque (30/11). */
+  header{visibility:hidden}
+  html.marque header{visibility:visible}
+  html:not(.marque) .spin{border-top-color:#9AA3AD}
   header .wrap{padding-bottom:0}
   .brand{font-family:Georgia,serif;font-size:20px;font-weight:600}
   .brand em{color:var(--gold);font-style:italic;font-weight:400}
@@ -43,15 +48,12 @@
   .spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}
   @keyframes r{to{transform:rotate(360deg)}}
 </style>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- Icône posée par le script une fois la marque connue : aucune icône MyHostKit ne doit apparaître sur la page d'une autre marque. -->
+<link rel="icon" id="icone" href="data:,">
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand" id="brand">MyHost<em>Kit</em></div>
+  <div class="brand" id="brand">&nbsp;</div>
   <div class="tag">Espace propriétaire</div>
 </div></header>
 
@@ -81,13 +83,31 @@
     return d.getUTCDate() + ' ' + MOIS[d.getUTCMonth()].slice(0,4) + '. ' + d.getUTCFullYear();
   }
   function fail(msg){
+    if (!document.documentElement.classList.contains('marque')) { document.getElementById('brand').textContent = 'Espace propriétaire'; document.documentElement.classList.add('marque'); }
     var L = document.getElementById('loading');
     L.innerHTML = '';
     L.appendChild(el('h1', null, 'Lien indisponible'));
     L.appendChild(el('p', 'sub', msg || "Ce portail n'existe pas ou a été désactivé. Rapprochez-vous de votre conciergerie pour recevoir un nouveau lien."));
   }
 
+  /* ── Marque : posée d'un coup, et gardée pour le prochain chargement ── */
+  function poserMarque(b, cles){
+    if (!b) return;
+    var R = document.documentElement;
+    R.style.setProperty('--navy', b.navy || '#0B1B33');
+    R.style.setProperty('--gold', b.accent || '#C7A468');
+    var e = document.getElementById('brand');
+    if (b.is_myhostkit) e.innerHTML = 'MyHost<em>Kit</em>'; else e.textContent = b.host || b.name || '';
+    var ic = document.getElementById('icone');
+    if (ic) ic.href = b.is_myhostkit ? '/favicon-32.png' : (/^https:\/\//.test(b.icon || '') ? b.icon : 'data:,');
+    R.classList.add('marque');
+    try { (cles || []).forEach(function(k){ if (k) localStorage.setItem('mhk_marque:' + k, JSON.stringify(b)); }); } catch (x) {}
+  }
+  function marqueGardee(k){
+    try { var v = k && localStorage.getItem('mhk_marque:' + k); return v ? JSON.parse(v) : null; } catch (x) { return null; }
+  }
   if (!token) { fail(); return; }
+  poserMarque(marqueGardee('p:' + token));
 
   fetch(EP, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'get', t: token }) })
     .then(function(r){ return r.json(); })
@@ -96,12 +116,7 @@
 
       /* Marque + couleurs du tenant */
       if (d.brand) {
-        document.documentElement.style.setProperty('--navy', d.brand.navy || '#0B1B33');
-        document.documentElement.style.setProperty('--gold', d.brand.accent || '#C7A468');
-        if (!d.brand.is_myhostkit) {
-          var b = document.getElementById('brand');
-          b.textContent = d.brand.name || '';
-        }
+        poserMarque(d.brand, ['p:' + token]);
         document.title = 'Espace propriétaire — ' + (d.brand.name || 'MyHostKit');
       }
 

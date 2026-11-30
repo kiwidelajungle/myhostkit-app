@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Rapport de ménage</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- Icône posée par le script une fois la marque connue. -->
+<link rel="icon" id="icone" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..560;1,9..144,300..560&family=DM+Sans:wght@300..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..560;1,9..144,300..560&family=DM+Sans:wght@300..600&display=swap" media="print" onload="this.media='all'">
@@ -61,7 +58,7 @@ footer a{color:var(--t3)}
 </head>
 <body>
 <div class="wrap">
-  <div class="brand" id="brand"><a href="/">MyHost<em>Kit</em></a></div>
+  <div class="brand" id="brand" style="visibility:hidden"><a href="/">MyHost<em>Kit</em></a></div>
   <div id="content"><div class="state" id="loading">Chargement du rapport…</div></div>
 </div>
 
@@ -72,7 +69,11 @@ footer a{color:var(--t3)}
   var token = (m && m[1]) || new URLSearchParams(window.location.search).get('t') || '';
   var content = document.getElementById('content');
   function esc(s){ var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
-  function fail(msg){ content.innerHTML = '<div class="state">' + esc(msg) + '</div>'; }
+  function montrerMarque(blanche){
+    var b = document.getElementById('brand'); b.style.visibility = 'visible';
+    var ic = document.getElementById('icone'); if (ic && !blanche) ic.href = '/favicon-32.png';
+  }
+  function fail(msg){ content.innerHTML = '<div class="state">' + esc(msg) + '</div>'; montrerMarque(false); }
   function fmtDate(iso){
     try { return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
     catch(e){ return iso || ''; }
@@ -88,6 +89,7 @@ footer a{color:var(--t3)}
     if (!d || !d.ok || !d.report) { fail('Ce rapport n\'existe pas ou n\'est plus partagé.'); return; }
     var rep = d.report, wl = d.white_label === true;
     if (wl) document.getElementById('brand').innerHTML = esc(d.brand_name || 'Rapport de ménage');
+    montrerMarque(wl);
 
     var h = '';
     h += '<span class="badge">' + (rep.ai ? 'Rapport vérifié par IA' : 'Rapport de fin de ménage') + '</span>';
