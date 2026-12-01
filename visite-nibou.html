@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NIBOU — la visite guidée</title>
+<link rel="icon" href="/marques/nibou.png">
+<style>
+  :root{--navy:#193549;--bleu:#336C95;--paper:#F4F1EC;--card:#fff;--ink:#16202E;--soft:#5A6473;--line:#E3DED3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:#F2EDE1;padding:26px 0 30px}
+  .brand{font-family:Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.5px}
+  .tag{color:#8FB6D3;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:600;margin-top:2px}
+  header h1{font-family:Georgia,serif;font-weight:600;font-size:34px;line-height:1.2;letter-spacing:-.4px;margin:26px 0 10px;max-width:720px}
+  header p{margin:0;max-width:680px;color:#D5DEE6;font-size:16.5px}
+  nav.som{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav.som .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+  nav.som a{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:100px;padding:6px 13px;background:var(--paper)}
+  nav.som a:hover{border-color:var(--bleu);color:var(--navy)}
+  section.etape{padding:54px 0;border-bottom:1px solid var(--line)}
+  .etape .wrap{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center}
+  .etape.inv .wrap{grid-template-columns:auto 1fr}
+  .etape.inv .txt{order:2}
+  .num{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--bleu);margin-bottom:8px}
+  h2{font-family:Georgia,serif;font-size:27px;line-height:1.25;letter-spacing:-.3px;margin:0 0 12px;color:var(--navy)}
+  .txt p{margin:0 0 12px;color:#2B3644;max-width:520px}
+  .txt ul{margin:6px 0 0;padding-left:20px;color:#2B3644;max-width:520px}
+  .txt li{margin-bottom:6px}
+  .txt a.lien{display:inline-block;margin-top:12px;background:var(--bleu);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;border-radius:10px;padding:11px 18px}
+  .txt a.lien:hover{opacity:.9}
+  .ecrans{display:flex;gap:18px;justify-content:center}
+  .tel{width:258px;flex:0 0 auto;border-radius:30px;background:#0E1B26;padding:9px;box-shadow:0 18px 40px rgba(25,53,73,.22)}
+  .tel img{display:block;width:100%;border-radius:22px}
+  .ecrans.duo .tel{width:226px}
+  section.fin{padding:54px 0 70px}
+  .boite{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px}
+  .boite h2{margin-bottom:10px}
+  .boite p{margin:0 0 10px;color:#2B3644}
+  .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px}
+  .case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .case b{display:block;font-size:20px;color:var(--navy);font-family:Georgia,serif}
+  .case span{font-size:13px;color:var(--soft)}
+  footer{padding:26px 0 40px;color:var(--soft);font-size:12.5px;text-align:center}
+  @media(max-width:860px){
+    header h1{font-size:27px}
+    section.etape{padding:38px 0}
+    .etape .wrap,.etape.inv .wrap{grid-template-columns:1fr;gap:24px}
+    .etape.inv .txt{order:0}
+    .tel{width:240px}
+    .ecrans.duo{gap:10px}
+    .ecrans.duo .tel{width:48%;max-width:226px;padding:6px;border-radius:22px}
+    .ecrans.duo .tel img{border-radius:16px}
+    .grille{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand">NIBOU</div>
+  <div class="tag">La visite guidée</div>
+  <h1>Votre logiciel, écran par écran.</h1>
+  <p>Tout ce qui suit est capturé dans l'app à votre marque, avec neuf de vos logements de La Réunion. Les réservations et les voyageurs sont fictifs, pour que chaque écran soit rempli. Comptez cinq minutes.</p>
+</div></header>
+
+<nav class="som" aria-label="Sommaire"><div class="wrap">
+  <a href="#accueil">1. L'accueil</a>
+  <a href="#calendrier">2. Le calendrier</a>
+  <a href="#logements">3. Les logements</a>
+  <a href="#site">4. Le site de réservation</a>
+  <a href="#menage">5. Le ménage</a>
+  <a href="#proprietaires">6. Les propriétaires</a>
+  <a href="#comptes">7. Les comptes</a>
+  <a href="#revente">8. La revente</a>
+</div></nav>
+
+<section class="etape" id="accueil"><div class="wrap">
+  <div class="txt">
+    <span class="num">Étape 1</span>
+    <h2>L'accueil : ce qui demande une décision aujourd'hui</h2>
+    <p>À l'ouverture, l'app ne montre pas un tableau de bord à déchiffrer. Elle montre ce qui attend une réponse.</p>
+    <ul>
+      <li>Les demandes de réservation directe, à accepter ou refuser d'un geste.</li>
+      <li>Les signalements envoyés par les voyageurs.</li>
+      <li>Les rapports de ménage reçus, à valider.</li>
+      <li>Les arrivées et les départs du jour.</li>
+    </ul>
+  </div>
+  <div class="ecrans"><div class="tel"><img src="/visite/nibou/accueil.jpg" alt="L'accueil de l'app NIBOU : deux demandes de réservation directe et un signalement en attente" loading="lazy"></div></div>
+</div></section>
+
+<section class="etape inv" id="calendrier"><div class="wrap">
+  <div class="txt">
+    <span class="num">Étape 2</span>
+    <h2>Un seul calendrier pour toutes les plateformes</h2>
+    <p>Airbnb, Booking, Abritel et les réservations directes arrivent sur le même écran, logement par logement ou tous ensemble.</p>
+    <p>Une nuit réservée sur une plateforme se ferme sur les autres. Le compteur en haut dit s'il reste un conflit : ici, zéro.</p>
+  </div>
+  <div class="ecrans"><div class="tel"><img src="/visite/nibou/calendrier.jpg" alt="Le calendrier unifié : 42 réservations, aucun conflit" loading="lazy"></div></div>
+</div></section>
+
+<section class="etape" id="logements"><div class="wrap">
+  <div class="txt">
+    <span class="num">Étape 3</span>
+    <h2>Vos logements, avec tout ce qu'il faut pour accueillir</h2>
+    <p>Chaque fiche porte ses photos, son prix, ses consignes d'arrivée, son Wi-Fi et l'itinéraire précis. Le voyageur reçoit un code : pendant son séjour, il retrouve ces informations dans son téléphone.</p>
+    <p>C'est aussi depuis cette fiche qu'un logement se relie aux plateformes.</p>
+  </div>
+  <div class="ecrans"><div class="tel"><img src="/visite/nibou/logements.jpg" alt="La fiche de la Villa Maunier dans l'app" loading="lazy"></div></div>
+</div></section>
+
+<section class="etape inv" id="site"><div class="wrap">
+  <div class="txt">
+    <span class="num">Étape 4</span>
+    <h2>Le site de réservation, à votre nom</h2>
+    <p>Le voyageur indique ses dates et le nombre de personnes. Il voit les logements libres avec le prix du séjour, ouvre celui qui lui plaît et envoie sa demande.</p>
+    <p>Vous acceptez depuis l'accueil : les dates se ferment sur les plateformes, et le voyageur règle en ligne par carte, sur votre compte. La caution se prend par empreinte bancaire.</p>
+    <p>La page s'ouvre par un bouton depuis votre site, ou s'affiche directement dedans.</p>
+    <a class="lien" href="/sejours?c=E178E5548C1212" target="_blank" rel="noopener">Ouvrir le site de réservation NIBOU</a>
+  </div>
+  <div class="ecrans duo">
+    <div class="tel"><img src="/visite/nibou/site-reservation.jpg" alt="Le site de réservation NIBOU : recherche par dates" loading="lazy"></div>
+    <div class="tel"><img src="/visite/nibou/demande.jpg" alt="La demande de réservation d'un logement, avec le prix du séjour" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="etape" id="menage"><div class="wrap">
+  <div class="txt">
+    <span class="num">Étape 5</span>
+    <h2>Le ménage, avec la preuve en photos</h2>
+    <p>Chaque départ crée une mission de ménage. L'agent d'entretien a sa propre application, gratuite : il suit sa liste, prend ses photos et envoie son rapport.</p>
+    <p>Vous recevez un score de qualité pièce par pièce, ses remarques et les photos. Un geste pour valider, un autre pour contester.</p>
+  </div>
+  <div class="ecrans duo">
+    <div class="tel"><img src="/visite/nibou/menages.jpg" alt="Les rapports de ménage reçus" loading="lazy"></div>
+    <div class="tel"><img src="/visite/nibou/rapport.jpg" alt="Un rapport de ménage : score de qualité, note de l'agent et photos" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="etape inv" id="proprietaires"><div class="wrap">
+  <div class="txt">
+    <span class="num">Étape 6</span>
+    <h2>Les propriétaires, sans tableur</h2>
+    <p>Le bilan du mois se calcule seul : séjours, commission par logement, ménages déduits, net à reverser. Il part en PDF.</p>
+    <p>Chaque propriétaire a aussi son espace, à votre marque : ses revenus, ses nuits occupées et ses prochains séjours, sans avoir à vous appeler.</p>
+  </div>
+  <div class="ecrans duo">
+    <div class="tel"><img src="/visite/nibou/bilans.jpg" alt="La préparation d'un bilan propriétaire" loading="lazy"></div>
+    <div class="tel"><img src="/visite/nibou/portail.jpg" alt="L'espace propriétaire aux couleurs de NIBOU" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="etape" id="comptes"><div class="wrap">
+  <div class="txt">
+    <span class="num">Étape 7</span>
+    <h2>Vos comptes : ce qui est à vous, ce qui est aux propriétaires</h2>
+    <p>L'écran sépare le volume géré, qui revient aux propriétaires, de vos commissions, qui sont votre chiffre d'affaires. Par semaine, par mois, par trimestre ou par an.</p>
+    <p>Le relevé se télécharge, et l'export part chez votre comptable.</p>
+  </div>
+  <div class="ecrans"><div class="tel"><img src="/visite/nibou/comptes.jpg" alt="Comptes et revenus : commissions du mois et volume géré" loading="lazy"></div></div>
+</div></section>
+
+<section class="fin" id="revente"><div class="wrap">
+  <div class="boite">
+    <span class="num">Étape 8</span>
+    <h2>Et pour le vendre à vos propres clients</h2>
+    <p>Chaque client que vous équipez a son compte, ses logements et son site de réservation à son nom, dans l'app à votre marque. Vous fixez votre prix de vente.</p>
+    <div class="grille">
+      <div class="case"><b>15,90 €</b><span>par mois, le premier logement d'un compte</span></div>
+      <div class="case"><b>7,90 €</b><span>par logement, du 2e au 10e</span></div>
+      <div class="case"><b>7,10 €</b><span>par logement, à partir du 11e</span></div>
+    </div>
+    <p>La marque blanche s'ajoute une seule fois, 49 € par mois. Ni frais de mise en place, ni minimum, ni engagement.</p>
+    <p>Pour refaire cette visite vous-même : app.myhostkit.com, avec l'accès de démonstration reçu par e-mail.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Visite préparée pour NIBOU · logiciel fourni par MyHostKit · contact@myhostkit.com</div></footer>
+
+</body>
+</html>
