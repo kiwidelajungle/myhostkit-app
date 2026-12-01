@@ -19,7 +19,7 @@
 - Hôtes et propriétaires de gîtes ou de villas, dès un seul logement loué sur Airbnb, Booking.com ou Abritel (19,90 € par mois)
 - Conciergeries Airbnb et gestionnaires de locations saisonnières (de 1 à plusieurs centaines de logements)
 - Agences immobilières avec un service de location saisonnière
-- Formateurs, écoles, réseaux et conciergeries qui veulent proposer le logiciel sous leur propre marque (marque blanche : application à leur logo et à leurs couleurs, pages de réservation à leur marque, espace partenaire, tarif partenaire au logement sous le tarif public ; sur /marque-blanche)
+- Formateurs, écoles, réseaux et conciergeries qui veulent proposer le logiciel sous leur propre marque (marque blanche : application à leur logo et à leurs couleurs, pages de réservation à leur marque, espace partenaire, tarif partenaire au logement inférieur au tarif public, plus un forfait mensuel de marque ; sur /marque-blanche)
 
 ## Démarrer
 
