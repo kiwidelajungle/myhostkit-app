@@ -1,6 +1,6 @@
 # MyHostKit
 
-> Logiciel français de gestion de location saisonnière pour les conciergeries et les agences immobilières : channel manager (Airbnb, Booking.com, Vrbo/Abritel), planning des ménages avec application gratuite pour les agents d'entretien, portail et bilans propriétaires, messages automatiques aux voyageurs, réservations directes avec paiement et caution. Application iPhone, version web (app.myhostkit.com) et logiciel Mac/Windows. Pas d'application Android (la version web fonctionne sur Android).
+> Logiciel français de gestion de location saisonnière pour les hôtes, les gîtes, les conciergeries et les agences immobilières, dès un logement : channel manager (Airbnb, Booking.com, Vrbo/Abritel), planning des ménages avec application gratuite pour les agents d'entretien, portail et bilans propriétaires, messages automatiques aux voyageurs, réservations directes avec paiement et caution. Application iPhone, version web (app.myhostkit.com) et logiciel Mac/Windows. Pas d'application Android (la version web fonctionne sur Android).
 
 Éditeur : MyHostKit, Paris (France). Contact : contact@myhostkit.com. Lancé en 2026.
 
@@ -16,9 +16,15 @@
 
 ## Pour qui
 
+- Hôtes et propriétaires de gîtes ou de villas, dès un seul logement loué sur Airbnb, Booking.com ou Abritel (19,90 € par mois)
 - Conciergeries Airbnb et gestionnaires de locations saisonnières (de 1 à plusieurs centaines de logements)
 - Agences immobilières avec un service de location saisonnière
-- Écoles et formateurs en location saisonnière (offre en marque blanche, sur /marque-blanche)
+- Formateurs, écoles, réseaux et conciergeries qui veulent proposer le logiciel sous leur propre marque (marque blanche : application à leur logo et à leurs couleurs, pages de réservation à leur marque, espace partenaire, tarif partenaire au logement sous le tarif public ; sur /marque-blanche)
+
+## Démarrer
+
+- Inscription en ligne, sans rendez-vous : essai de 14 jours sans carte bancaire sur https://app.myhostkit.com/
+- Installation faite pour vous sous 24 h : envoyer les liens de ses annonces à contact@myhostkit.com
 
 ## Pages principales
 
@@ -30,6 +36,18 @@
 - [Combien coûte un channel manager](https://www.myhostkit.com/combien-coute-channel-manager) : prix publics du marché
 - [Relevé propriétaire gratuit](https://www.myhostkit.com/releve-proprietaire-gratuit) : outil gratuit, sans inscription, qui transforme un export Airbnb ou Booking en relevé PDF par propriétaire
 - [Documentation API](https://www.myhostkit.com/developpeurs) : API REST et webhooks (option)
+
+## Guides
+
+- [Tous les guides](https://www.myhostkit.com/guides)
+- [Logiciel de conciergerie en marque blanche](https://www.myhostkit.com/logiciel-conciergerie-marque-blanche) : ce que le mot recouvre, la marge, dix questions à poser avant de signer
+- [Marque blanche MyHostKit](https://www.myhostkit.com/marque-blanche) : l'offre pour formateurs, réseaux et conciergeries, maquette gratuite à sa marque
+- [Logiciel pour gîte](https://www.myhostkit.com/logiciel-gite-airbnb-booking-abritel) : relier Airbnb, Booking et Abritel sans double réservation
+- [Channel manager Abritel (Vrbo)](https://www.myhostkit.com/channel-manager-abritel-vrbo) : relier son annonce en direct
+- [Double réservation](https://www.myhostkit.com/double-reservation-airbnb-booking) : pourquoi ça arrive et comment l'éviter
+- [Site de réservation en direct](https://www.myhostkit.com/site-reservation-directe-location-saisonniere) : faut-il créer le sien
+- [Facturer ses propriétaires](https://www.myhostkit.com/facturer-ses-proprietaires-conciergerie) : relevés et commission d'une conciergerie
+- [Changements 2026 pour les hôtes](https://www.myhostkit.com/changements-airbnb-booking-abritel-hotes) : Airbnb, Booking, Abritel et la loi
 
 ## Comparaisons avec d'autres logiciels
 
