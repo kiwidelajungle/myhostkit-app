@@ -1408,6 +1408,7 @@ document.documentElement.classList.add('js');
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        origine: window.mhkOrigineTexte || '',
         name: name,
         email: email,
         phone: document.getElementById('lf-phone').value.trim(),

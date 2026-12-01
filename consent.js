@@ -9,6 +9,45 @@
  * Tant qu'aucun identifiant n'est renseigné ci-dessous, le script ne fait rien
  * (pas de bandeau, pas de lien) : il n'y a alors aucun traceur à consentir.
  */
+/* Origine d'un visiteur (01/12/2026) : le site d'où il arrive et la page par
+ * laquelle il entre. Sert à savoir quelles pages et quelles sources amènent
+ * des inscrits (jusqu'ici, rien ne le disait). Aucun identifiant, aucun envoi
+ * à un tiers : deux mots gardés le temps de la visite (sessionStorage), posés
+ * sur les liens vers l'application et joints aux formulaires du site.
+ */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('caution') || q.get('sejour')) return; // voyageurs : jamais suivis
+    var o = null;
+    try { o = JSON.parse(sessionStorage.getItem('mhk_origine') || 'null'); } catch (e) {}
+    if (!o || !o.s) {
+      var ref = document.referrer || '', hote = '';
+      try { hote = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if (/(^|\.)myhostkit\.com$/.test(hote)) hote = '';
+      var utm = (q.get('utm_source') || '').replace(/[^a-zA-Z0-9._-]/g, '');
+      o = { s: (utm || hote || 'direct').slice(0, 60), p: location.pathname.slice(0, 80) };
+      try { sessionStorage.setItem('mhk_origine', JSON.stringify(o)); } catch (e) {}
+    }
+    window.mhkOrigine = o;
+    window.mhkOrigineTexte = o.s + ' · arrivée ' + o.p;
+    var poser = function () {
+      var liens = document.querySelectorAll('a[href^="https://app.myhostkit.com"]');
+      for (var i = 0; i < liens.length; i++) {
+        try {
+          var u = new URL(liens[i].href);
+          if (u.searchParams.get('os')) continue;
+          u.searchParams.set('os', o.s);
+          u.searchParams.set('op', o.p);
+          u.searchParams.set('oc', location.pathname.slice(0, 80));
+          liens[i].href = u.toString();
+        } catch (e) {}
+      }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser); else poser();
+  } catch (e) {}
+})();
+
 (function () {
   var CFG = {
     metaPixel: '2604923466641921',        // ex. '123456789012345'  (Gestionnaire d'événements Meta)

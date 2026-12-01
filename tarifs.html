@@ -815,6 +815,7 @@ document.documentElement.classList.add('js');
     fetch(ENDPOINT, {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({
+        origine: window.mhkOrigineTexte || '',
         logements: n,
         email: document.getElementById('q-email').value.trim(),
         name: document.getElementById('q-name').value.trim(),
