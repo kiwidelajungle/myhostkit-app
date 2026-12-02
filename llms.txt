@@ -40,6 +40,7 @@
 ## Guides
 
 - [Tous les guides](https://www.myhostkit.com/guides)
+- [Channel manager en marque blanche](https://www.myhostkit.com/channel-manager-marque-blanche) : ce qui peut porter le nom du revendeur, ce qui reste à Airbnb, Booking.com et Abritel, connexion par API ou iCal, six questions à poser à l'éditeur
 - [Logiciel de conciergerie en marque blanche](https://www.myhostkit.com/logiciel-conciergerie-marque-blanche) : ce que le mot recouvre, la marge, dix questions à poser avant de signer
 - [Marque blanche MyHostKit](https://www.myhostkit.com/marque-blanche) : l'offre pour formateurs, réseaux et conciergeries, maquette gratuite à sa marque
 - [Logiciel pour gîte](https://www.myhostkit.com/logiciel-gite-airbnb-booking-abritel) : relier Airbnb, Booking et Abritel sans double réservation
