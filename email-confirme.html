@@ -4,6 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
+<script>
+// Nettoyage de l'adresse, avant tout le reste : le lien de confirmation peut
+// laisser des jetons (#access_token, refresh_token, ?code=, type=…). La page
+// ne lit que ?t= (marque) : c'est le seul paramètre gardé. On note d'abord si
+// la confirmation a réussi (pas d'erreur renvoyée) et s'il s'agit d'une
+// inscription, pour la mesure publicitaire de consent.js. Une inscription
+// n'est comptée que sur un vrai signe de confirmation : type=signup, ou sans
+// type un jeton (#access_token) ou un code (?code=). Une simple visite de la
+// page ne compte pas.
+(function(){
+  window.mhkConfirmation = { reussie: false, inscription: false };
+  try {
+    var h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    var q = new URLSearchParams(location.search);
+    var erreur = h.get('error') || h.get('error_code') || h.get('error_description') ||
+      q.get('error') || q.get('error_code') || q.get('error_description');
+    var type = h.get('type') || q.get('type') || '';
+    var signe = !!(h.get('access_token') || q.get('code'));
+    window.mhkConfirmation = {
+      reussie: !erreur,
+      inscription: !erreur && (type === 'signup' || (!type && signe))
+    };
+    var garde = new URLSearchParams();
+    if (q.get('t')) garde.set('t', q.get('t'));
+    var propre = location.pathname + (garde.toString() ? '?' + garde.toString() : '');
+    if (propre !== location.pathname + location.search + location.hash) history.replaceState(null, '', propre);
+  } catch (e) {}
+})();
+</script>
 <title>Email vérifié</title>
 <!--
   Page d'atterrissage après confirmation d'e-mail (Supabase Auth).
@@ -155,6 +184,18 @@
       if (mix(encre, fond, 0.9)) root.setProperty('--line', mix(encre, fond, 0.9));
     }
   }).catch(function(){});
+})();
+</script>
+<script>
+// Bandeau cookies et mesure publicitaire : chargés seulement maintenant, une
+// fois l'adresse nettoyée (aucun traceur ne voit les jetons), et seulement
+// pour un compte MyHostKit direct (jamais sur la page d'une marque, ?t=).
+(function(){
+  var t = (new URLSearchParams(location.search).get('t') || '').toLowerCase();
+  if (t && t !== 'myhostkit') return;
+  var s = document.createElement('script');
+  s.src = '/consent.js';
+  document.body.appendChild(s);
 })();
 </script>
 </body>

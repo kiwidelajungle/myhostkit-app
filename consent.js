@@ -1,4 +1,4 @@
-/* Bandeau cookies + pixels publicitaires (Meta, TikTok, LinkedIn).
+/* Bandeau cookies + pixels publicitaires (Meta, TikTok, LinkedIn, Google Ads).
  *
  * Règles CNIL respectées :
  *  - aucun traceur publicitaire n'est chargé avant le clic sur « Accepter » ;
@@ -26,7 +26,11 @@
       try { hote = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
       if (/(^|\.)myhostkit\.com$/.test(hote)) hote = '';
       var utm = (q.get('utm_source') || '').replace(/[^a-zA-Z0-9._-]/g, '');
-      o = { s: (utm || hote || 'direct').slice(0, 60), p: location.pathname.slice(0, 80) };
+      // Clic sur une publicité Google (marquage automatique) : distinct de
+      // « google.com » (le naturel). utm_source garde la priorité. La valeur
+      // du gclid n'est jamais gardée (c'est un identifiant de clic).
+      var pub = (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 'google-ads' : '';
+      o = { s: (utm || pub || hote || 'direct').slice(0, 60), p: location.pathname.slice(0, 80) };
       try { sessionStorage.setItem('mhk_origine', JSON.stringify(o)); } catch (e) {}
     }
     window.mhkOrigine = o;
@@ -53,12 +57,17 @@
     metaPixel: '2604923466641921',        // ex. '123456789012345'  (Gestionnaire d'événements Meta)
     tiktokPixel: 'DB17IARC77UA626EE8O0',        // ex. 'CABCDEF1234567890' (TikTok Ads Manager > Événements)
     linkedinPartner: '9813610',    // ex. '1234567'          (LinkedIn Campaign Manager > Insight Tag)
-    linkedinConversion: ''  // ex. '12345678'         (conversion « essai démarré »)
+    linkedinConversion: '', // ex. '12345678'         (conversion « essai démarré »)
+    googleAds: 'AW-18612197830', // (Google Ads > Objectifs > Conversions > Configuration de la balise)
+    googleAdsConversions: {
+      inscription: 'AW-18612197830/cjVZCKPJ2cQdEMaz_qpF', // send_to complet : e-mail confirmé (page email-confirme, compte MyHostKit direct)
+      clicEssai: 'AW-18612197830/o8KyCKbJ2cQdEMaz_qpF'    // send_to complet : clic vers app.myhostkit.com
+    }
   };
   var KEY = 'mhk_consent_v1';
   var SIX_MOIS = 182 * 24 * 3600 * 1000;
 
-  if (!CFG.metaPixel && !CFG.tiktokPixel && !CFG.linkedinPartner) return;
+  if (!CFG.metaPixel && !CFG.tiktokPixel && !CFG.linkedinPartner && !CFG.googleAds) return;
 
   // Les voyageurs qui règlent un séjour ou une caution passent par
   // activation-reussie.html : on ne les suit jamais.
@@ -79,6 +88,16 @@
   // Conversion : abonnement activé (1er mois offert) sur activation-reussie.html,
   // hors retours d'annulation.
   var estConversion = /activation-reussie/.test(location.pathname) && !q.get('statut');
+
+  // Conversion Google Ads « inscription » : e-mail confirmé sur
+  // email-confirme.html, compte MyHostKit direct seulement (jamais une marque
+  // passée par ?t=). La page nettoie son adresse avant de charger ce script et
+  // dit dans window.mhkConfirmation s'il y a un vrai signe de confirmation
+  // d'inscription (sans indication, rien n'est compté).
+  var marque = (q.get('t') || '').toLowerCase();
+  var estInscription = /email-confirme/.test(location.pathname) &&
+    (!marque || marque === 'myhostkit') &&
+    !!(window.mhkConfirmation && window.mhkConfirmation.inscription === true);
 
   var charge = false;
   function chargerPixels() {
@@ -113,6 +132,39 @@
       })(window.lintrk);
       if (estConversion && CFG.linkedinConversion) window.lintrk('track', { conversion_id: Number(CFG.linkedinConversion) });
     }
+    if (CFG.googleAds) {
+      // Mode de consentement v2 : tout refusé par défaut, puis accordé pour la
+      // mesure publicitaire (on n'arrive ici qu'après « Accepter »). Pas de
+      // reciblage (le bandeau ne l'annonce pas) : ad_personalization reste
+      // refusé. Pas d'outil de statistiques Google sur le site :
+      // analytics_storage reste refusé.
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });
+      var g = document.createElement('script'); g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.googleAds);
+      document.head.appendChild(g);
+      gtag('js', new Date());
+      gtag('config', CFG.googleAds);
+      var conv = CFG.googleAdsConversions || {};
+      if (estInscription && conv.inscription) {
+        // Une fois par onglet : un rechargement de la page ne recompte pas.
+        var deja = false;
+        try { deja = sessionStorage.getItem('mhk_gads_inscription') === '1'; } catch (e) {}
+        if (!deja) {
+          gtag('event', 'conversion', { send_to: conv.inscription });
+          try { sessionStorage.setItem('mhk_gads_inscription', '1'); } catch (e) {}
+        }
+      }
+      if (conv.clicEssai) {
+        // Clic vers l'application : envoi en « beacon », la navigation n'attend pas.
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href^="https://app.myhostkit.com"]') : null;
+          if (a) gtag('event', 'conversion', { send_to: conv.clicEssai, transport_type: 'beacon' });
+        }, true);
+      }
+    }
   }
 
   var css = '#mhk-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#0B111E;color:#F2EDE1;border:1px solid rgba(199,164,104,.35);border-radius:16px;padding:18px 20px;font:300 14px/1.55 "DM Sans","Helvetica Neue",sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}' +
@@ -126,7 +178,13 @@
     if (document.getElementById('mhk-cc')) return;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'mhk-cc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookies');
-    d.innerHTML = '<b>Cookies publicitaires</b><br>Avec votre accord, nous utilisons des traceurs (Meta, TikTok, LinkedIn) pour mesurer l\'efficacité de nos publicités. Vous pouvez refuser : le site fonctionne pareil. <a href="/privacy.html#cookies">En savoir plus</a>' +
+    // Seuls les traceurs réellement renseignés dans CFG sont cités.
+    var noms = [];
+    if (CFG.metaPixel) noms.push('Meta');
+    if (CFG.tiktokPixel) noms.push('TikTok');
+    if (CFG.linkedinPartner) noms.push('LinkedIn');
+    if (CFG.googleAds) noms.push('Google');
+    d.innerHTML = '<b>Cookies publicitaires</b><br>Avec votre accord, nous utilisons des traceurs (' + noms.join(', ') + ') pour mesurer l\'efficacité de nos publicités. Vous pouvez refuser : le site fonctionne pareil. <a href="/privacy.html#cookies">En savoir plus</a>' +
       '<div class="r"><button class="no" type="button">Refuser</button><button class="ok" type="button">Accepter</button></div>';
     document.body.appendChild(d);
     d.querySelector('.no').onclick = function () { ecrire(false); d.remove(); };
