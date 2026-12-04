@@ -4,6 +4,8 @@
 
 Éditeur : MyHostKit, Paris (France). Contact : contact@myhostkit.com. Lancé en 2026.
 
+Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Martinique, Guyane, Mayotte), Belgique, Luxembourg, Suisse, Canada (Québec), Maroc, Tunisie. Logiciel et support en français. Devise choisie par logement (euro, franc suisse, dollar canadien, dirham marocain ou dinar tunisien). Abonnement facturé en euros. Paiement en ligne des réservations directes et caution disponibles pour les logements en euros seulement (pas au Maroc ni en Tunisie).
+
 ## Tarifs (TTC, par mois, sans engagement, sans frais d'installation)
 
 - 1er logement : 19,90 €
