@@ -129,12 +129,16 @@
       var k = d.kpis || {};
       var kw = el('div', 'kpis');
       [[String(k.properties||0), 'logement' + ((k.properties||0)>1?'s':'')],
-       [eur(k.rev12), 'revenus 12 mois'],
+       [eur(k.rev12), 'revenus nets 12 mois'],
        [String(k.nights12||0), 'nuits occupées'],
        [String(k.count12||0), 'séjours']].forEach(function(x){
         var c = el('div','kpi'); c.appendChild(el('b',null,x[0])); c.appendChild(el('span',null,x[1])); kw.appendChild(c);
       });
       C.appendChild(kw);
+      /* Séjours non comptés : montant non transmis par la plateforme */
+      if (k.a_verifier12 > 0) {
+        C.appendChild(el('div','sub', 'Montant de ' + k.a_verifier12 + ' séjour' + (k.a_verifier12>1?'s':'') + ' non compté dans les revenus : non transmis par la plateforme, à vérifier avec votre conciergerie.'));
+      }
 
       /* Logements */
       C.appendChild(el('h2', null, 'Vos logements'));
@@ -173,7 +177,7 @@
       } else {
         var tw = el('div','tw'); var t = el('table');
         var hr = el('tr');
-        ['Mois','Séjours','Nuits','Revenus bruts'].forEach(function(h,i){
+        ['Mois','Séjours','Nuits','Revenus nets des plateformes'].forEach(function(h,i){
           var th = el('th',null,h); if (i===3) th.style.textAlign='right'; hr.appendChild(th);
         });
         t.appendChild(hr);
@@ -186,6 +190,7 @@
           t.appendChild(r);
         });
         tw.appendChild(t); C.appendChild(tw);
+        C.appendChild(el('div','sub','Montants versés par les plateformes après leurs commissions (taxe de séjour retirée quand la plateforme la transmet), ou montants saisis par votre conciergerie.'));
       }
 
       /* Bilans mensuels */
