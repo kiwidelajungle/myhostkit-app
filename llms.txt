@@ -50,6 +50,7 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 - [Logiciel pour gîte](https://www.myhostkit.com/logiciel-gite-airbnb-booking-abritel) : relier Airbnb, Booking et Abritel sans double réservation
 - [Channel manager Abritel (Vrbo)](https://www.myhostkit.com/channel-manager-abritel-vrbo) : relier son annonce en direct
 - [Logiciel de ménage avec rapport photo](https://www.myhostkit.com/logiciel-menage-location-saisonniere-rapport-photo) : ce qu'il doit faire, outil à part ou tout-en-un, quand s'en passer
+- [Relier son annonce Airbnb à MyHostKit](https://www.myhostkit.com/connecter-airbnb-myhostkit) : aide pas à pas après l'inscription ; conditions, étapes, cas du co-hôte avec le lien au propriétaire, blocages fréquents, Booking.com et Abritel en bref
 - [Double réservation](https://www.myhostkit.com/double-reservation-airbnb-booking) : pourquoi ça arrive et comment l'éviter
 - [Site de réservation en direct](https://www.myhostkit.com/site-reservation-directe-location-saisonniere) : faut-il créer le sien
 - [Facturer ses propriétaires](https://www.myhostkit.com/facturer-ses-proprietaires-conciergerie) : relevés et commission d'une conciergerie
