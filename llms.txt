@@ -6,7 +6,7 @@
 
 Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Martinique, Guyane, Mayotte), Belgique, Luxembourg, Suisse, Canada (Québec), Maroc, Tunisie. Logiciel et support en français. Devise choisie par logement (euro, franc suisse, dollar canadien, dirham marocain ou dinar tunisien). Abonnement facturé en euros. Paiement en ligne des réservations directes et caution disponibles pour les logements en euros seulement (pas au Maroc ni en Tunisie).
 
-## Tarifs (TTC, par mois, sans engagement, sans frais d'installation)
+## Tarifs (par mois, TVA non applicable, sans engagement, sans frais d'installation)
 
 - 1er logement : 19,90 €
 - du 2e au 10e logement : 9,90 € par logement
@@ -34,6 +34,8 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 - [Tarifs](https://www.myhostkit.com/tarifs) : grille complète et calcul pour votre parc
 - [Logiciel de conciergerie](https://www.myhostkit.com/logiciel-conciergerie) : fonctions détaillées
 - [Channel manager](https://www.myhostkit.com/channel-manager) : Airbnb, Booking et Abritel synchronisés par API
+- [Logiciel de location saisonnière](https://www.myhostkit.com/logiciel-location-saisonniere) : pour hôtes et propriétaires, dès un logement ; calendrier unique, connexion API, ménages, voyageurs, réservation directe, prix
+- [Logiciel pour agence de location saisonnière](https://www.myhostkit.com/logiciel-location-saisonniere-agence) : mandats saisonniers des agences immobilières, commission par bien, bilans propriétaires
 - [Meilleur logiciel de conciergerie 2026](https://www.myhostkit.com/meilleur-logiciel-conciergerie-2026) : comparatif
 - [Combien coûte un channel manager](https://www.myhostkit.com/combien-coute-channel-manager) : prix publics du marché
 - [Relevé propriétaire gratuit](https://www.myhostkit.com/releve-proprietaire-gratuit) : outil gratuit, sans inscription, qui transforme un export Airbnb ou Booking en relevé PDF par propriétaire
