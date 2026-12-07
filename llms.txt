@@ -11,10 +11,10 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 - 1er logement : 19,90 €
 - du 2e au 10e logement : 9,90 € par logement
 - à partir du 11e logement : 8,90 € par logement
-- Exemples : 9 logements = 99 €/mois ; 20 logements = 198 €/mois ; 50 logements = 465 €/mois
+- Exemples : 1 logement = 19,90 €/mois ; 5 logements = 59,50 €/mois ; 10 logements = 109 €/mois ; 20 logements = 198 €/mois ; 30 logements = 287 €/mois ; 50 logements = 465 €/mois
 - Essai gratuit de 14 jours, sans carte bancaire
 - Application des agents d'entretien gratuite ; portail propriétaire inclus
-- Les réservations directes payées via le lien de paiement intégré portent une commission (voir CGV)
+- Réservations directes payées en ligne par le lien de paiement intégré : commission de 5 % du montant du séjour, frais de carte bancaire en plus ; 0 % sur la caution. Aucune commission sur les réservations Airbnb, Booking.com et Abritel
 
 ## Pour qui
 
@@ -32,6 +32,7 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 
 - [Accueil](https://www.myhostkit.com/) : présentation du logiciel
 - [Tarifs](https://www.myhostkit.com/tarifs) : grille complète et calcul pour votre parc
+- [À propos](https://www.myhostkit.com/a-propos) : qui fait MyHostKit, où sont hébergées les données, comment joindre l'équipe
 - [Logiciel de conciergerie](https://www.myhostkit.com/logiciel-conciergerie) : fonctions détaillées
 - [Channel manager](https://www.myhostkit.com/channel-manager) : Airbnb, Booking et Abritel synchronisés par API
 - [Logiciel de location saisonnière](https://www.myhostkit.com/logiciel-location-saisonniere) : pour hôtes et propriétaires, dès un logement ; calendrier unique, connexion API, ménages, voyageurs, réservation directe, prix
@@ -80,6 +81,6 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 
 ## Informations légales
 
-- [CGV](https://www.myhostkit.com/cgv.html)
-- [Confidentialité](https://www.myhostkit.com/privacy.html)
-- [Mentions légales](https://www.myhostkit.com/mentions-legales.html)
+- [CGV](https://www.myhostkit.com/cgv)
+- [Confidentialité](https://www.myhostkit.com/privacy)
+- [Mentions légales](https://www.myhostkit.com/mentions-legales)
