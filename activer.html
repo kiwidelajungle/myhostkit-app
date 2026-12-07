@@ -72,7 +72,7 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
   <h1>Activez votre <em>abonnement.</em></h1>
   <p class="lede">Payez ici avec l'email de votre compte — l'application se débloque automatiquement, sans engagement.</p>
 
-  <div class="offer">🎁 <b>Pas encore essayé ?</b> Créez votre compte sur <a href="https://app.myhostkit.com/" style="color:var(--gold)">app.myhostkit.com</a> : <b>14 jours gratuits, sans carte bancaire</b>. Ici, vous activez l'abonnement quand vous décidez de continuer : le premier mois est prélevé au paiement, sans engagement, et vous arrêtez quand vous voulez depuis <a href="/gerer.html" style="color:var(--gold)">Gérer mon abonnement</a>.</div>
+  <div class="offer">🎁 <b>Pas encore essayé ?</b> Créez votre compte sur <a href="https://app.myhostkit.com/" style="color:var(--gold)">app.myhostkit.com</a> : <b>14 jours gratuits, sans carte bancaire</b>. Ici, vous activez l'abonnement quand vous décidez de continuer : le premier mois est prélevé au paiement, sans engagement, et vous arrêtez quand vous voulez depuis <a href="/gerer" style="color:var(--gold)">Gérer mon abonnement</a>.</div>
 
   <form id="payForm" novalidate>
     <div class="plans" role="group" aria-label="Votre formule">
@@ -126,8 +126,8 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
   </div>
 
   <p class="foot">
-    Pas encore de compte ? <a href="https://app.myhostkit.com/">Essayez 14 jours sans carte</a> (web, ordinateur ou <a href="https://apps.apple.com/fr/app/concierge-ia/id6767543687" rel="noopener">iPhone</a>).<br>
-    Déjà abonné ? <a href="/gerer.html">Gérer mon abonnement</a> (logements, carte, résiliation)<br>
+    Pas encore de compte ? <a href="https://app.myhostkit.com/">Essayez 14 jours sans carte</a> (web, ordinateur ou <a href="https://apps.apple.com/fr/app/concierge-ia-myhostkit/id6767543687" rel="noopener">iPhone</a>).<br>
+    Déjà abonné ? <a href="/gerer">Gérer mon abonnement</a> (logements, carte, résiliation)<br>
     Une question ? <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a>
   </p>
 </div>
@@ -225,7 +225,7 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
       if (res.s === 409) {
         // Déjà abonné : cette page repartirait à 19,90 € comme pour un
         // premier logement, alors qu'un logement de plus se paie au prorata.
-        msg.innerHTML = 'Un abonnement est déjà actif avec cet e-mail. Pour couvrir un logement de plus, <b>ajoutez-le dans l\'application</b> : le tarif s\'ajuste au prorata (9,90 € par logement du 2<sup>e</sup> au 10<sup>e</sup>, dégressif ensuite). Ou passez par <a href="/gerer.html">Gérer mon abonnement</a>.';
+        msg.innerHTML = 'Un abonnement est déjà actif avec cet e-mail. Pour couvrir un logement de plus, <b>ajoutez-le dans l\'application</b> : le tarif s\'ajuste au prorata (9,90 € par logement du 2<sup>e</sup> au 10<sup>e</sup>, dégressif ensuite). Ou passez par <a href="/gerer">Gérer mon abonnement</a>.';
         msg.classList.add('show');
         return;
       }
