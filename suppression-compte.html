@@ -196,43 +196,54 @@
 
     <ol>
       <li>Ouvrez l'application MyHostKit et connectez-vous à votre compte</li>
-      <li>Accédez à l'onglet <strong>Profil</strong> en bas à droite de l'écran</li>
-      <li>Faites défiler jusqu'à la section <strong>Paramètres du compte</strong></li>
+      <li>Ouvrez votre profil. Hôte : onglet <strong>Plus</strong>, puis <strong>Mon profil</strong> (sur ordinateur, app.myhostkit.com : menu <strong>Réglages</strong>, dans la colonne de gauche). Agent d'entretien : onglet <strong>Profil</strong> (sur ordinateur : menu <strong>Réglages</strong>). Agent d'entretien d'une marque partenaire dont l'espace s'ouvre sur l'écran <strong>Pilote</strong> : onglet <strong>Plus</strong>, puis <strong>Mon profil</strong>, sur téléphone comme sur ordinateur (ou touchez votre photo en haut de l'écran Pilote)</li>
+      <li>Faites défiler jusqu'en bas de l'écran (section <strong>Compte</strong> pour un hôte)</li>
       <li>Touchez le bouton <strong>Supprimer mon compte</strong></li>
-      <li>Confirmez la suppression dans la fenêtre qui s'affiche</li>
+      <li>Confirmez la suppression dans les fenêtres qui s'affichent</li>
     </ol>
 
     <div class="alert">
-      <strong>⚠️ Action irréversible.</strong> La suppression est définitive et ne peut être annulée. Une fois confirmée, vous perdrez l'accès à toutes les données associées à votre compte.
+      <strong>⚠️ Action immédiate et irréversible.</strong> La suppression est exécutée dès votre confirmation et ne peut être annulée. Votre abonnement en cours est d'abord résilié : si cette résiliation échoue, rien n'est supprimé et vous pouvez réessayer. Une fois la suppression faite, vous n'avez plus accès à votre compte ni à ses données.
     </div>
 
     <h2>Données supprimées</h2>
     <div class="info-box">
-      <p><strong>Toutes les données suivantes sont effacées :</strong></p>
+      <p><strong>Les données enregistrées à votre nom dans l'application sont effacées, notamment :</strong></p>
       <ul>
         <li>Profil utilisateur (email, nom, coordonnées)</li>
         <li>Logements enregistrés et leurs informations (codes WiFi, codes d'accès, codes voyageurs)</li>
         <li>Réservations et historique des séjours</li>
-        <li>Missions de ménage et rapports photo</li>
+        <li>Pour un hôte : les missions de ménage de ses logements, avec leurs rapports écrits et leurs messages, y compris dans l'espace des agents d'entretien qui les ont réalisées (les factures que ces agents lui ont émises restent chez eux)</li>
+        <li>Pour un agent d'entretien : sa fiche, les discussions des missions partagées avec les hôtes (messages des hôtes compris) et les avis laissés sur lui</li>
         <li>Conversations et messages</li>
+        <li>Échanges avec l'assistant d'installation et brouillons</li>
+        <li>Clés d'accès à l'API et adresses de notification (webhooks)</li>
+        <li>Photos de profil</li>
         <li>Paramètres de synchronisation iCal</li>
         <li>Inventaire et stocks</li>
       </ul>
     </div>
 
-    <h2>Données conservées par obligation légale</h2>
-    <p>Conformément aux obligations légales françaises et européennes, certaines données sont conservées pour une durée limitée même après la suppression du compte :</p>
+    <h2>Données conservées après la suppression</h2>
+    <p>Certaines données restent conservées après la suppression du compte :</p>
     <div class="info-box">
       <ul>
-        <li><strong>Factures et paiements</strong> : 10 ans (obligation comptable)</li>
-        <li><strong>Logs de connexion</strong> : 12 mois (obligations LCEN)</li>
-        <li><strong>Données fiscales</strong> : 6 ans (obligation fiscale)</li>
+        <li><strong>Trace de votre demande</strong> (identifiant du compte, adresse e-mail, type de compte, date et motif), à titre de preuve, pendant 2 ans</li>
+        <li><strong>Factures et paiements de votre abonnement</strong> : 10 ans (obligation comptable), avec la fiche de paiement associée à votre abonnement</li>
+        <li><strong>Journaux techniques et de connexion</strong> : 12 mois maximum</li>
+        <li><strong>Traces techniques conservées par Resend</strong> (journaux d'envoi des e-mails), <strong>Sentry</strong> (rapports d'erreurs) <strong>et PostHog</strong> (mesure d'usage) : pendant leur propre durée de conservation</li>
+        <li><strong>Pour un agent d'entretien</strong> : l'historique des missions réalisées chez les hôtes, les rapports qu'il leur a remis et les factures de ménage qu'il leur a émises, qui restent chez ces hôtes, détachés de son compte</li>
+        <li><strong>Pour un hôte</strong> : les factures de ménage que les agents d'entretien lui ont émises, qui restent chez ces agents, détachées de son compte</li>
+        <li><strong>Photos des rapports de ménage</strong> : elles sont enregistrées par mission, et non au nom d'un compte, et ne sont donc pas effacées avec le compte. Elles sont effacées automatiquement 12 mois après la mission ; vous pouvez en demander l'effacement plus tôt à <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a></li>
+        <li><strong>Parrainage entre conciergeries</strong> : code, prénom et adresse e-mail du parrain, nom et adresse e-mail de la conciergerie parrainée, statut et dates du parrainage, remise et prime, nombre de factures payées, adresse IP et navigateur utilisés à l'inscription, notes de suivi, pendant 2 ans après la fin du parrainage (prime versée, refus, expiration ou suppression du compte parrainé). Les codes de parrainage de l'application, eux, sont effacés</li>
+        <li><strong>Données déjà transmises aux plateformes de réservation</strong> que vous aviez reliées (Airbnb, Booking.com, Abritel) : elles relèvent des règles de chaque plateforme, et vos annonces n'y sont pas supprimées</li>
+        <li><strong>Données de vos logements chez notre sous-traitant de connexion aux plateformes</strong> (logement, tarifs, réservations ; voir la partie 7 de la <a href="/privacy#destinataires">politique de confidentialité</a>) : effacées sur demande à <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a></li>
       </ul>
     </div>
-    <p>Ces données ne sont accessibles qu'aux services administratifs et fiscaux compétents en cas de demande légale.</p>
+    <p>Pensez à conserver vos propres copies (rapports, factures, historique) avant de supprimer votre compte.</p>
 
     <h2>Délais de suppression</h2>
-    <p>La suppression effective des données est exécutée <strong>sous 30 jours</strong> après la confirmation. Pendant cette période, votre compte est désactivé et inaccessible. Aucune notification ou message ne vous sera envoyé après la suppression.</p>
+    <p>La suppression est exécutée <strong>immédiatement</strong>, dès votre confirmation. Aucune notification ou message ne vous sera envoyé après la suppression.</p>
 
     <div class="contact-cta">
       <h3>Vous ne parvenez pas à supprimer votre compte ?</h3>
@@ -253,43 +264,54 @@
 
     <ol>
       <li>Open the MyHostKit app and sign in to your account</li>
-      <li>Go to the <strong>Profile</strong> tab at the bottom right of the screen</li>
-      <li>Scroll down to the <strong>Account settings</strong> section</li>
+      <li>Open your profile. Host: <strong>More</strong> tab, then <strong>My profile</strong> (on a computer, app.myhostkit.com: <strong>Settings</strong> menu in the left-hand column). Cleaner: <strong>Profile</strong> tab (on a computer: <strong>Settings</strong> menu). Cleaner of a partner brand whose space opens on the <strong>Pilot</strong> screen: <strong>More</strong> tab, then <strong>My profile</strong>, on phone and computer alike (or tap your picture at the top of the Pilot screen)</li>
+      <li>Scroll to the bottom of the screen (<strong>Account</strong> section for a host)</li>
       <li>Tap the <strong>Delete my account</strong> button</li>
-      <li>Confirm deletion in the dialog that appears</li>
+      <li>Confirm deletion in the dialogs that appear</li>
     </ol>
 
     <div class="alert">
-      <strong>⚠️ Irreversible action.</strong> Deletion is permanent and cannot be undone. Once confirmed, you will lose access to all data associated with your account.
+      <strong>⚠️ Immediate and irreversible action.</strong> Deletion is carried out as soon as you confirm and cannot be undone. Your current subscription is cancelled first: if this cancellation fails, nothing is deleted and you can try again. Once the deletion is done, you no longer have access to your account or its data.
     </div>
 
     <h2>Data that will be deleted</h2>
     <div class="info-box">
-      <p><strong>All of the following data will be erased:</strong></p>
+      <p><strong>The data stored under your name in the app is erased, including:</strong></p>
       <ul>
         <li>User profile (email, name, contact info)</li>
         <li>Registered properties and their information (WiFi codes, access codes, guest tokens)</li>
         <li>Reservations and stay history</li>
-        <li>Cleaning missions and photo reports</li>
+        <li>For a host: the cleaning missions of their properties, with their written reports and messages, including in the space of the cleaners who carried them out (the invoices these cleaners issued to the host remain with them)</li>
+        <li>For a cleaner: their profile, the conversations of the missions shared with hosts (including the hosts' messages) and the reviews left about them</li>
         <li>Conversations and messages</li>
+        <li>Conversations with the setup assistant and drafts</li>
+        <li>API access keys and notification addresses (webhooks)</li>
+        <li>Profile pictures</li>
         <li>iCal synchronization settings</li>
         <li>Inventory and stock data</li>
       </ul>
     </div>
 
-    <h2>Data retained by legal obligation</h2>
-    <p>In accordance with French and European legal obligations, some data is retained for a limited period even after account deletion:</p>
+    <h2>Data retained after deletion</h2>
+    <p>Some data is retained after account deletion:</p>
     <div class="info-box">
       <ul>
-        <li><strong>Invoices and payments</strong>: 10 years (accounting obligation)</li>
-        <li><strong>Connection logs</strong>: 12 months (LCEN obligations)</li>
-        <li><strong>Tax data</strong>: 6 years (tax obligation)</li>
+        <li><strong>A record of your request</strong> (account ID, email address, account type, date and reason), as proof, for 2 years</li>
+        <li><strong>Invoices and payments for your subscription</strong>: 10 years (accounting obligation), together with the payment record linked to your subscription</li>
+        <li><strong>Technical and connection logs</strong>: 12 months maximum</li>
+        <li><strong>Technical traces kept by Resend</strong> (email sending logs), <strong>Sentry</strong> (error reports) <strong>and PostHog</strong> (usage measurement): for their own retention period</li>
+        <li><strong>For a cleaner</strong>: the history of missions carried out for hosts, the reports delivered to them and the cleaning invoices issued to them, which remain with those hosts, detached from the cleaner's account</li>
+        <li><strong>For a host</strong>: the cleaning invoices issued to them by cleaners, which remain with those cleaners, detached from the host's account</li>
+        <li><strong>Cleaning report photos</strong>: they are stored by mission, not under an account, so they are not erased with the account. They are erased automatically 12 months after the mission; you can ask for them to be erased sooner at <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a></li>
+        <li><strong>Referrals between concierge businesses</strong>: code, first name and email address of the referrer, name and email address of the referred concierge business, referral status and dates, discount and bonus, number of paid invoices, IP address and browser used at sign-up, follow-up notes, for 2 years after the referral ends (bonus paid, refused, expired or referred account deleted). The app's own referral codes are erased</li>
+        <li><strong>Data already sent to the booking platforms</strong> you had connected (Airbnb, Booking.com, Abritel): it is governed by each platform's own rules, and your listings there are not deleted</li>
+        <li><strong>Data about your properties held by our subcontractor that connects to the platforms</strong> (property, rates, reservations; see part 7 of the <a href="/privacy#destinataires">privacy policy</a>): erased on request at <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a></li>
       </ul>
     </div>
-    <p>This data is only accessible to authorized administrative and tax authorities upon legal request.</p>
+    <p>Remember to keep your own copies (reports, invoices, history) before deleting your account.</p>
 
     <h2>Deletion timeline</h2>
-    <p>Effective data deletion is performed <strong>within 30 days</strong> of confirmation. During this period, your account is deactivated and inaccessible. No notification or message will be sent to you after deletion.</p>
+    <p>Deletion is carried out <strong>immediately</strong>, as soon as you confirm. No notification or message will be sent to you after deletion.</p>
 
     <div class="contact-cta">
       <h3>Unable to delete your account?</h3>

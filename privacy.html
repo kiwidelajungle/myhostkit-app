@@ -49,7 +49,7 @@ footer a{color:rgba(250,250,248,0.5);border:none}
 <header>
 <div class="brand">MyHostKit</div>
 <h1>Politique de confidentialité</h1>
-<div class="updated">Version 1.5, 6 décembre 2026. Ajout&nbsp;: demandes envoyées depuis le site et mise en relation entre propriétaires et conciergeries. Aucun changement pour les traitements liés à l'application.</div>
+<div class="updated">Version 1.6, 8 décembre 2026. Mise en conformité du texte avec le fonctionnement réel de l'application, sans nouveau traitement de données&nbsp;: la suppression du compte est immédiate, et non «&nbsp;sous 30 jours&nbsp;» comme l'indiquait la version précédente&nbsp;; la partie 6 détaille désormais ce que la suppression efface et ce qui reste conservé après elle, dont les photos des rapports de ménage, enregistrées par mission et non au nom d'un compte&nbsp;; elle ne prévoit plus de suppression automatique des comptes inactifs, que l'application ne fait pas&nbsp;; les journaux techniques et de connexion sont conservés 12 mois au plus (et non 13)&nbsp;; la trace d'une demande de suppression et les informations du parrainage entre conciergeries sont conservées 2 ans&nbsp;; les photos des rapports de ménage sont effacées automatiquement 12 mois après la mission.</div>
 </header>
 
 <div class="toc">
@@ -157,16 +157,29 @@ footer a{color:rgba(250,250,248,0.5);border:none}
 <thead><tr><th>Type de donnée</th><th>Durée</th></tr></thead>
 <tbody>
 <tr><td>Compte actif</td><td>Tant que le compte est utilisé</td></tr>
-<tr><td>Compte inactif (avertissement)</td><td>Après 2 ans d'inactivité</td></tr>
-<tr><td>Compte inactif (suppression auto)</td><td>Après 3 ans d'inactivité</td></tr>
+<tr><td>Compte inactif</td><td>Un compte resté sans aucune connexion pendant 3 ans peut être supprimé par l'éditeur, qui vous en prévient par e-mail au moins 30 jours avant</td></tr>
 <tr><td>Données comptables (factures, transactions)</td><td>10 ans (art. L.123-22 Code de commerce)</td></tr>
-<tr><td>Logs techniques</td><td>13 mois maximum</td></tr>
+<tr><td>Journaux techniques et de connexion</td><td>12 mois maximum</td></tr>
 <tr><td>Cookies</td><td>13 mois maximum</td></tr>
-<tr><td>Données après suppression de compte</td><td>Suppression sous 30 jours, sauf obligations légales</td></tr>
+<tr><td>Données après suppression de compte</td><td>Effacement immédiat, dès votre confirmation, à l'exception des éléments listés ci-dessous</td></tr>
+<tr><td>Photos des rapports de ménage</td><td>Effacement automatique 12 mois après la mission (voir la partie 10)</td></tr>
 <tr><td>Demandes envoyées depuis le site</td><td>3 ans après le dernier échange</td></tr>
 <tr><td>Mise en relation propriétaire → conciergerie</td><td>3 ans après le dernier échange ; plus aucune transmission dès le retrait de votre accord</td></tr>
 </tbody>
 </table>
+<p id="suppression"><strong>Suppression de votre compte.</strong> Vous pouvez supprimer votre compte à tout moment depuis l'application (« Supprimer mon compte », dans les réglages du compte&nbsp;; le chemin selon votre appareil et votre espace est indiqué sur la page <a href="/suppression-compte">myhostkit.com/suppression-compte</a>) ou en écrivant à <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a>. La suppression est immédiate et définitive&nbsp;: votre abonnement en cours est d'abord résilié (si cette résiliation échoue, rien n'est supprimé et vous pouvez réessayer), puis votre compte est fermé et les données enregistrées à votre nom dans l'application sont effacées, y compris vos échanges avec l'assistant d'installation et vos brouillons, vos clés d'accès à l'API et vos adresses de notification (webhooks), ainsi que vos photos de profil. Restent conservés après la suppression&nbsp;:</p>
+<ul>
+<li>une trace de votre demande (identifiant du compte, adresse e-mail, type de compte, date et motif), à titre de preuve, pendant 2 ans&nbsp;;</li>
+<li>les factures et les paiements de votre abonnement, pendant la durée légale de conservation des pièces comptables (10 ans), ainsi que la fiche de paiement associée à votre abonnement, conservée avec vos factures&nbsp;;</li>
+<li>pour un agent d'entretien, l'historique des missions réalisées chez les hôtes, les rapports qu'il leur a remis et les factures de ménage qu'il leur a émises, qui restent chez ces hôtes, détachés de son compte&nbsp;;</li>
+<li>pour un hôte, les factures de ménage que les agents d'entretien lui ont émises, qui restent chez ces agents, détachées de son compte&nbsp;;</li>
+<li>les photos des rapports de ménage, enregistrées par mission et non au nom d'un compte, jusqu'à leur effacement automatique 12 mois après la mission (voir la partie 10)&nbsp;;</li>
+<li>les journaux techniques et de connexion, 12 mois maximum (partie 6)&nbsp;;</li>
+<li>les traces techniques conservées par Resend (journaux d'envoi des e-mails), Sentry (rapports d'erreurs) et PostHog (mesure d'usage), pendant leur propre durée de conservation&nbsp;;</li>
+<li>les informations du parrainage entre conciergeries (code, prénom et adresse e-mail du parrain, nom et adresse e-mail de la conciergerie parrainée, statut et dates du parrainage, remise et prime, nombre de factures payées, adresse IP et navigateur utilisés à l'inscription, notes de suivi), pendant 2 ans après la fin du parrainage (prime versée, refus, expiration ou suppression du compte parrainé)&nbsp;; les codes de parrainage de l'application, eux, sont effacés&nbsp;;</li>
+<li>les données déjà transmises aux plateformes de réservation que vous aviez reliées (Airbnb, Booking.com, Abritel), qui relèvent de leurs propres règles, ainsi que les données de vos logements (logement, tarifs, réservations) conservées chez notre sous-traitant de connexion aux plateformes (partie 7), effacées sur demande à <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a>.</li>
+</ul>
+<p>La suppression du compte d'un hôte efface aussi les missions de ménage de ses logements, avec leurs rapports écrits et leurs messages, y compris dans l'espace des agents d'entretien qui les ont réalisées&nbsp;; les factures que ces agents lui ont émises restent chez eux. La suppression du compte d'un agent d'entretien efface aussi sa fiche, les discussions des missions partagées avec les hôtes, messages des hôtes compris, ainsi que les avis laissés sur lui. Pensez à conserver vos propres copies avant de supprimer votre compte.</p>
 
 <h2 id="destinataires">7. Destinataires et sous-traitants</h2>
 <p>Vos données peuvent être communiquées aux sous-traitants suivants, qui agissent uniquement sur nos instructions et conformément à des accords de traitement (DPA) :</p>
@@ -174,7 +187,7 @@ footer a{color:rgba(250,250,248,0.5);border:none}
 <thead><tr><th>Sous-traitant</th><th>Finalité</th><th>Localisation</th></tr></thead>
 <tbody>
 <tr><td>Supabase</td><td>Hébergement base de données + authentification + stockage de fichiers</td><td>UE (Stockholm)</td></tr>
-<tr><td>Prestataire technique de connexion aux plateformes de réservation</td><td>Échange des calendriers, des prix et des réservations avec Airbnb, Booking et Vrbo</td><td>Europe</td></tr>
+<tr><td>Sous-traitant de connexion aux plateformes de réservation</td><td>Échange des calendriers, des prix et des réservations avec Airbnb, Booking et Vrbo</td><td>Europe</td></tr>
 <tr><td>Stripe Payments Europe</td><td>Traitement des paiements + Stripe Connect (versement aux ménagères)</td><td>UE (Irlande)</td></tr>
 <tr><td>Resend</td><td>Envoi d'emails transactionnels</td><td>États-Unis (clauses contractuelles types)</td></tr>
 <tr><td>Anthropic</td><td>IA d'analyse photo, concierge IA, modération automatique des images de chat (Claude Sonnet 4.5)</td><td>États-Unis (clauses contractuelles types)</td></tr>
@@ -198,7 +211,7 @@ footer a{color:rgba(250,250,248,0.5);border:none}
 <ul>
 <li><strong>Droit d'accès</strong> : obtenir une copie de vos données</li>
 <li><strong>Droit de rectification</strong> : corriger des données inexactes</li>
-<li><strong>Droit à l'effacement</strong> ("droit à l'oubli") : suppression de vos données — exerçable directement depuis l'application via le bouton « Supprimer mon compte » dans les paramètres</li>
+<li><strong>Droit à l'effacement</strong> ("droit à l'oubli") : suppression de vos données — exerçable directement depuis l'application via le bouton « Supprimer mon compte » dans les réglages du compte, ou par e-mail&nbsp;; les effets de la suppression et les données conservées sont décrits à la partie 6</li>
 <li><strong>Droit à la limitation</strong> du traitement</li>
 <li><strong>Droit à la portabilité</strong> : récupération de vos données dans un format structuré</li>
 <li><strong>Droit d'opposition</strong> au traitement</li>
@@ -229,7 +242,7 @@ footer a{color:rgba(250,250,248,0.5);border:none}
 <li>Audit des suppressions et des connexions</li>
 </ul>
 
-<p><strong>Note sur les photos de rapport ménage</strong> : les photos prises par les ménagères dans le cadre de leurs rapports de mission sont stockées dans un espace de stockage public en lecture (URLs non devinables). Cette configuration permet l'affichage rapide des rapports dans l'application. Ces photos peuvent être supprimées à tout moment via la suppression de votre compte.</p>
+<p><strong>Note sur les photos de rapport ménage</strong> : les photos prises par les ménagères dans le cadre de leurs rapports de mission sont stockées dans un espace de stockage public en lecture (URLs non devinables). Cette configuration permet l'affichage rapide des rapports dans l'application. Ces photos sont enregistrées par mission, et non au nom d'un compte&nbsp;: la suppression d'un compte ne les efface pas. Elles sont effacées automatiquement 12 mois après la mission, y compris celles des missions supprimées entre-temps&nbsp;; vous pouvez en demander l'effacement plus tôt à <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a>.</p>
 <p>En cas de violation de données susceptible d'engendrer un risque pour vos droits, nous notifierons la <strong>CNIL dans les 72 heures</strong> et vous informerons individuellement si nécessaire (art. 33-34 RGPD).</p>
 
 <h2 id="cookies">11. Cookies et traceurs</h2>
