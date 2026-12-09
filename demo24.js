@@ -139,6 +139,7 @@
           dire('ok', 'C’est noté, ' + prenom + '. Vous recevrez l’accès à votre démo sous 24' + NB + 'h à ' + email + '. Pensez à regarder vos courriers indésirables.');
           btn.textContent = 'Demande envoyée';
           try { if (window.gtag) window.gtag('event', 'generate_lead', { method: 'demo_24h' }); } catch (x) {}
+          try { if (window.mhkConversion) window.mhkConversion('demande'); } catch (x) {}
         } else if (r.status === 429) {
           dire('ko', 'Trop de demandes depuis cette connexion. Réessayez dans une heure ou écrivez à contact@myhostkit.com.');
           btn.disabled = false; btn.textContent = TXT;

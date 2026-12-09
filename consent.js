@@ -61,7 +61,8 @@
     googleAds: 'AW-18612197830', // (Google Ads > Objectifs > Conversions > Configuration de la balise)
     googleAdsConversions: {
       inscription: 'AW-18612197830/cjVZCKPJ2cQdEMaz_qpF', // send_to complet : e-mail confirmé (page email-confirme, compte MyHostKit direct)
-      clicEssai: 'AW-18612197830/o8KyCKbJ2cQdEMaz_qpF'    // send_to complet : clic vers app.myhostkit.com
+      clicEssai: 'AW-18612197830/o8KyCKbJ2cQdEMaz_qpF',   // send_to complet : clic vers app.myhostkit.com
+      demande: 'AW-18612197830/1u9iCPzq6sgdEMaz_qpF'      // send_to complet : formulaire « démo de mon logement » envoyé (demo24.js)
     }
   };
   var KEY = 'mhk_consent_v1';
@@ -157,6 +158,10 @@
           try { sessionStorage.setItem('mhk_gads_inscription', '1'); } catch (e) {}
         }
       }
+      // Appelée par demo24.js quand une demande de démo est bien partie (seulement si les cookies sont acceptés).
+      window.mhkConversion = function (cle) {
+        if (conv[cle]) gtag('event', 'conversion', { send_to: conv[cle] });
+      };
       if (conv.clicEssai) {
         // Clic vers l'application : envoi en « beacon », la navigation n'attend pas.
         document.addEventListener('click', function (e) {
