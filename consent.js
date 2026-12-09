@@ -160,7 +160,8 @@
       }
       // Appelée par demo24.js quand une demande de démo est bien partie (seulement si les cookies sont acceptés).
       window.mhkConversion = function (cle) {
-        if (conv[cle]) gtag('event', 'conversion', { send_to: conv[cle] });
+        // « beacon » : la page part souvent vers l'application juste après.
+        if (conv[cle]) gtag('event', 'conversion', { send_to: conv[cle], transport_type: 'beacon' });
       };
       if (conv.clicEssai) {
         // Clic vers l'application : envoi en « beacon », la navigation n'attend pas.

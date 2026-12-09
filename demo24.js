@@ -1,12 +1,22 @@
-/* « Votre logement dans MyHostKit sous 24 h » (09/12/2026).
+/* « Votre logement dans MyHostKit, tout de suite » (09/12/2026).
    Sur les pages d'arrivée (celles qui ont .hero-cta) : un lien sous le bouton
-   d'essai, et un formulaire court (prénom, e-mail, lien d'annonce, nombre de
-   logements) envoyé à website-lead avec le profil « Démo de mon logement ».
-   La démo est fabriquée à partir de l'annonce publique (prospection/demos/
-   demo-24h.sh) par la tâche planifiée « demos-24h », puis envoyée par mail. */
+   d'essai et le formulaire ; ailleurs, dans #demo24-ici.
+   Le formulaire appelle la fonction demo-instantanee en deux étapes :
+   1) « code » : annonce lue (Airbnb) ou décrite (Booking, Abritel : nom, ville,
+      pays, photos, lien Airbnb facultatif), iCal vérifié, code à 6 chiffres
+      envoyé par e-mail (preuve que l'adresse est la sienne) ;
+   2) « creer » : code vérifié → compte d'essai (14 jours), logement, iCal, et
+      jeton d'accès à usage unique, lié à ce navigateur (cookie mhk_demo_jeton
+      sur .myhostkit.com, son empreinte est rangée dans le compte) : on envoie
+      le visiteur sur app.myhostkit.com/?…#acces=…, déjà connecté.
+   Si l'annonce ne se lit pas (ou en cas de panne à l'étape 1), repli sur la
+   démo préparée sous 24 h : website-lead, profil « Démo de mon logement »,
+   tâche planifiée « demos-24h ». Le mot de passe ne part JAMAIS dans ce repli. */
 (function () {
   try {
-    var ENDPOINT = 'https://illovwqvszjuasftwkxh.supabase.co/functions/v1/website-lead';
+    var FN = 'https://illovwqvszjuasftwkxh.supabase.co/functions/v1/';
+    var ENDPOINT = FN + 'website-lead';
+    var INSTANT = FN + 'demo-instantanee';
     var NB = ' ';
     var art = document.querySelector('article.art .wrap') || document.querySelector('article .wrap');
     var hero = document.querySelector('.hero-cta');
@@ -36,7 +46,15 @@
       '.d24 .d24-msg{grid-column:1/-1;font-size:15px;margin:0}' +
       '.d24 .d24-msg.ok{color:#9FD3A8}.d24 .d24-msg.ko{color:#E9A193}' +
       '.d24.d24-page{margin:28px 0 8px}.d24.d24-page h2,.d24.d24-page .d24-sous{display:none}' +
-      '@media(max-width:640px){.d24 form{grid-template-columns:1fr}.d24 button{justify-self:stretch}}';
+      '.d24 .d24-aide{font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--t3,rgba(242,237,225,.58))}' +
+      '.d24 .d24-sup{display:none;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:14px 16px;border-left:2px solid rgba(199,164,104,.4);padding-left:14px}' +
+      '.d24 .d24-sup.vu{display:grid}' +
+      '.d24 .d24-code{display:none}.d24 .d24-code.vu{display:flex}' +
+      '.d24 .d24-code input{font-size:22px;letter-spacing:.3em;max-width:12em}' +
+      '.d24 .d24-sup p{grid-column:1/-1;margin:0;font-size:14px;color:var(--t2,rgba(242,237,225,.74))}' +
+      '.d24 input[type=file]{padding:10px;font-size:14px}' +
+      '.d24 .d24-msg a{color:var(--gold,#C7A468)}' +
+      '@media(max-width:640px){.d24 form,.d24 .d24-sup{grid-template-columns:1fr}.d24 button{justify-self:stretch}}';
     document.head.appendChild(css);
 
     // 1) Lien sous le bouton d'essai du haut de page
@@ -44,26 +62,38 @@
     var lien = document.createElement('a');
     lien.className = 'd24-lien';
     lien.href = '#demo-logement';
-    lien.textContent = 'Pas encore prêt ? Recevez d’abord une démo avec votre propre logement →';
+    lien.textContent = 'Pas encore prêt ? Voyez d’abord votre logement dedans, en une minute →';
     hero.appendChild(lien);
     }
 
     // 2) Le bloc formulaire
+    var PAYS = [['FR', 'France'], ['RE', 'La Réunion'], ['GP', 'Guadeloupe'], ['MQ', 'Martinique'], ['GF', 'Guyane'], ['YT', 'Mayotte'], ['BE', 'Belgique'], ['LU', 'Luxembourg'], ['CH', 'Suisse'], ['CA', 'Canada (Québec)'], ['MA', 'Maroc'], ['TN', 'Tunisie']];
     var sec = document.createElement('section');
     sec.className = 'd24';
     sec.id = 'demo-logement';
     sec.innerHTML =
-      '<h2>Voyez d’abord votre logement dans MyHostKit</h2>' +
-      '<p class="d24-sous">Pas encore prêt à créer un compte ? Envoyez-nous le lien de votre annonce. Sous 24 h, on vous envoie l’accès à une démo préparée avec <b>votre</b> logement : son nom, ses photos, et des réservations, des ménages et un livret d’accueil voyageur d’exemple. Vous voyez le logiciel comme si vous l’utilisiez déjà : l’espace hôte, le suivi du ménage et l’accueil des voyageurs. Gratuit, sans carte, sans engagement.</p>' +
+      '<h2>Votre logement dans MyHostKit, tout de suite</h2>' +
+      '<p class="d24-sous">Collez le lien de votre annonce&nbsp;: en une minute, votre logement est dans MyHostKit, avec son nom et ses photos, et vous êtes dedans. Vous voyez l’espace hôte, le suivi du ménage et l’accueil des voyageurs avec <b>votre</b> logement. C’est votre essai gratuit de 14 jours, sans carte, sans engagement.</p>' +
       '<form novalidate>' +
       '<label>Prénom<input name="prenom" autocomplete="given-name" maxlength="60" required></label>' +
       '<label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
+      '<label>Mot de passe (8 caractères minimum)<input name="mdp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>' +
+      '<label>Combien de logements gérez-vous ?<select name="nb"><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 15</option><option>16 et plus</option></select></label>' +
       '<label class="d24-large">Lien de votre annonce (Airbnb, Booking ou Abritel)<input name="lien" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500" required></label>' +
-      '<label class="d24-large">Combien de logements gérez-vous ?<select name="nb"><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 15</option><option>16 et plus</option></select></label>' +
+      '<div class="d24-sup">' +
+        '<p>Booking et Abritel ne laissent pas lire leurs annonces automatiquement. Dites-nous en deux mots, ou collez le lien Airbnb du même logement s’il y est.</p>' +
+        '<label>Nom du logement<input name="nom" maxlength="100"></label>' +
+        '<label>Ville<input name="ville" autocomplete="address-level2" maxlength="80"></label>' +
+        '<label>Pays<select name="pays">' + PAYS.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</select></label>' +
+        '<label>Photos (facultatif, jusqu’à 6)<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>' +
+        '<label class="d24-large">Même logement sur Airbnb ? (facultatif)<input name="airbnb" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500"></label>' +
+      '</div>' +
+      '<label class="d24-large">Lien iCal de votre calendrier (facultatif)<input name="ical" type="url" inputmode="url" placeholder="https://…ics" maxlength="1000"><span class="d24-aide">Pour voir aussi vos vraies réservations. Il se trouve dans le calendrier de votre espace hôte, à l’option «&nbsp;exporter&nbsp;» ou «&nbsp;synchroniser&nbsp;» le calendrier.</span></label>' +
+      '<label class="d24-large d24-code">Code reçu par e-mail<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><span class="d24-aide">On vient de vous l’envoyer. Il vérifie que l’adresse est bien la vôtre (pensez aux courriers indésirables).</span></label>' +
       '<div class="d24-pot" aria-hidden="true"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
-      '<button type="submit">Recevoir ma démo</button>' +
+      '<button type="submit">Créer ma démo</button>' +
       '<p class="d24-msg" role="status" aria-live="polite"></p>' +
-      '<p class="d24-note">On utilise seulement les informations publiques de votre annonce et votre e-mail, pour préparer la démo et vous l’envoyer. Aucune connexion à votre compte Airbnb, Booking ou Abritel. Si votre logement n\u2019est que sur Booking ou Abritel, on pourra vous demander quelques photos par e-mail. <a href="/privacy">Confidentialité</a>.</p>' +
+      '<p class="d24-note">On lit seulement la page publique de votre annonce. Aucune connexion à votre compte Airbnb, Booking ou Abritel, rien n’est modifié chez eux. <a href="/privacy">Confidentialité</a>.</p>' +
       '</form>';
 
     if (ici) {
@@ -82,15 +112,19 @@
     var form = sec.querySelector('form');
     var msg = sec.querySelector('.d24-msg');
     var btn = sec.querySelector('button');
+    var sup = sec.querySelector('.d24-sup');
+    var blocCode = sec.querySelector('.d24-code');
     var TXT = btn.textContent;
-    function dire(k, t) { msg.className = 'd24-msg ' + k; msg.textContent = t; }
+    var attente = null;          // identifiant du code envoyé (étape 2)
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function dire(k, t, html) { msg.className = 'd24-msg ' + k; if (html) msg.innerHTML = t; else msg.textContent = t; }
     function erreur(champ, t) {
       dire('ko', t); champ.setAttribute('aria-invalid', 'true'); champ.focus();
       champ.addEventListener('input', function h() { champ.removeAttribute('aria-invalid'); champ.removeEventListener('input', h); });
     }
-    // Lien d'annonce publique (09/12/2026, après relecture) : on vérifie le
-    // domaine et la forme du chemin, et on repère les liens de l'espace hôte
-    // (extranet Booking, tableau de bord Airbnb), inutilisables sans connexion.
+    function relacher(texte) { btn.disabled = false; btn.textContent = texte || (attente ? 'Valider le code' : TXT); }
+    // Lien d'annonce publique : domaine et forme du chemin ; on repère les liens
+    // de l'espace hôte (extranet Booking, tableau de bord Airbnb).
     function lienAnnonce(brut) {
       var u;
       try { u = new URL(brut); } catch (x) { return 'non'; }
@@ -110,43 +144,224 @@
       }
       return 'non';
     }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    function avecHttps(v) { v = (v || '').trim(); return v && !/^https?:\/\//i.test(v) ? 'https://' + v : v; }
+    function estAirbnb(url) { try { var h = new URL(url).hostname.toLowerCase(); return /(^|\.)airbnb\.[a-z.]+$/.test(h) || h === 'abnb.me'; } catch (x) { return false; } }
+    var PAYS_BOOKING = { fr: 'FR', re: 'RE', gp: 'GP', mq: 'MQ', gf: 'GF', yt: 'YT', be: 'BE', lu: 'LU', ch: 'CH', ca: 'CA', ma: 'MA', tn: 'TN' };
+    // Booking / Abritel : on demande ce qu'on ne peut pas lire ; nom et pays pré-remplis depuis un lien Booking.
+    function majSup() {
+      var url = avecHttps(form.elements.lien.value);
+      var autre = !!url && lienAnnonce(url) === 'ok' && !estAirbnb(url);
+      sup.classList.toggle('vu', autre);
+      if (!autre) return;
+      var m = url.match(/booking\.com\/hotel\/([a-z]{2})\/([a-z0-9-]+?)(?:\.[a-z]{2}(?:-[a-z]{2})?)?\.html/i);
+      if (m) {
+        if (!form.elements.nom.value) { var n = m[2].replace(/-+/g, ' ').replace(/\s\d+$/, '').trim(); form.elements.nom.value = n.charAt(0).toUpperCase() + n.slice(1); }
+        if (PAYS_BOOKING[m[1].toLowerCase()]) form.elements.pays.value = PAYS_BOOKING[m[1].toLowerCase()];
+      }
+    }
+    form.elements.lien.addEventListener('input', majSup);
+    form.elements.lien.addEventListener('change', majSup);
+    // Après l'envoi du code, changer une donnée renvoie à l'étape 1.
+    ['prenom', 'email', 'mdp', 'lien', 'ical', 'nom', 'ville', 'pays', 'airbnb'].forEach(function (n) {
+      form.elements[n].addEventListener('input', function () {
+        if (attente) { attente = null; blocCode.classList.remove('vu'); form.elements.code.value = ''; relacher(TXT); }
+      });
+    });
+
+    // Photos réduites dans le navigateur (1600 px, JPEG) : envoi léger.
+    function reduire(fichier) {
+      return new Promise(function (ok) {
+        var img = new Image(), url = URL.createObjectURL(fichier);
+        img.onload = function () {
+          var k = Math.min(1, 1600 / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          ok(c.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); ok(null); };
+        img.src = url;
+      });
+    }
+    function origine() {
+      var o = window.mhkOrigine || {};
+      return { os: o.s || 'direct', op: o.p || location.pathname, oc: location.pathname };
+    }
+    // Le jeton d'accès ne sert que dans CE navigateur : cookie aléatoire sur
+    // .myhostkit.com (lu par app.myhostkit.com), dont l'empreinte part au serveur.
+    function jetonNavigateur() {
+      var b = new Uint8Array(32); crypto.getRandomValues(b);
+      var j = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      var dom = /(^|\.)myhostkit\.com$/.test(location.hostname) ? '; domain=.myhostkit.com' : '';
+      document.cookie = 'mhk_demo_jeton=' + j + '; Max-Age=1800; path=/; secure; samesite=lax' + dom;
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(j)).then(function (h) {
+        return Array.prototype.map.call(new Uint8Array(h), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    function versApp(params, fragment) {
+      var o = origine(), q = [];
+      for (var k in params) q.push(k + '=' + encodeURIComponent(params[k]));
+      q.push('os=' + encodeURIComponent(o.os), 'op=' + encodeURIComponent(o.op), 'oc=' + encodeURIComponent(o.oc));
+      return 'https://app.myhostkit.com/?' + q.join('&') + (fragment ? '#' + fragment : '');
+    }
+    function lienConnexion(texte) { return '<a href="' + esc(versApp({ connexion: '1' })) + '">' + texte + '</a>'; }
+
+    // Repli : démo préparée à la main sous 24 h (jamais le mot de passe).
+    function repli(prenom, email, url, raison) {
       var f = form.elements;
-      var prenom = f.prenom.value.trim(), email = f.email.value.trim(), url = f.lien.value.trim();
-      if (prenom.length < 2) return erreur(f.prenom, 'Indiquez votre prénom.');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur(f.email, 'Indiquez une adresse e-mail valide.');
-      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-      var verdict = lienAnnonce(url);
-      if (verdict === 'hote') return erreur(f.lien, 'Ce lien est celui de votre espace hôte. Ouvrez votre annonce comme un voyageur (bouton «\u00a0Partager\u00a0» ou page publique) et collez son adresse.');
-      if (verdict !== 'ok') return erreur(f.lien, 'Collez le lien de l\u2019annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).');
-      var inv = form.querySelectorAll('[aria-invalid]'); for (var k = 0; k < inv.length; k++) inv[k].removeAttribute('aria-invalid');
-      btn.disabled = true; btn.textContent = 'Envoi en cours…'; dire('', '');
-      fetch(ENDPOINT, {
+      var liens = [url, avecHttps(f.airbnb.value), avecHttps(f.ical.value)].filter(Boolean).join('\n');
+      btn.disabled = true; btn.textContent = 'Envoi en cours…';
+      return fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           origine: window.mhkOrigineTexte || '',
           name: prenom, email: email, phone: '',
           profile: 'Démo de mon logement',
-          message: 'Demande' + NB + ': démo avec mon logement sous 24' + NB + 'h\nLogements gérés' + NB + ': ' + (f.nb.value || 'non précisé') + '\nPage' + NB + ': ' + location.pathname,
-          links: url,
+          message: 'Demande' + NB + ': démo avec mon logement sous 24' + NB + 'h (démo instantanée impossible' + NB + ': ' + raison + ')\nLogements gérés' + NB + ': ' + (f.nb.value || 'non précisé') +
+            (f.nom.value ? '\nNom du logement' + NB + ': ' + f.nom.value : '') + (f.ville.value ? '\nVille' + NB + ': ' + f.ville.value : '') + '\nPage' + NB + ': ' + location.pathname,
+          links: liens,
           website: f.website.value
         })
       }).then(function (r) {
-        if (r.ok) {
-          form.reset();
-          dire('ok', 'C’est noté, ' + prenom + '. Vous recevrez l’accès à votre démo sous 24' + NB + 'h à ' + email + '. Pensez à regarder vos courriers indésirables.');
-          btn.textContent = 'Demande envoyée';
-          try { if (window.gtag) window.gtag('event', 'generate_lead', { method: 'demo_24h' }); } catch (x) {}
-          try { if (window.mhkConversion) window.mhkConversion('demande'); } catch (x) {}
-        } else if (r.status === 429) {
-          dire('ko', 'Trop de demandes depuis cette connexion. Réessayez dans une heure ou écrivez à contact@myhostkit.com.');
-          btn.disabled = false; btn.textContent = TXT;
-        } else { throw new Error('http ' + r.status); }
+        if (!r.ok) throw new Error('http ' + r.status);
+        form.reset(); majSup(); attente = null; blocCode.classList.remove('vu');
+        dire('ok', 'On n’a pas pu lire votre annonce automatiquement, ' + esc(prenom) + '. On prépare votre démo à la main&nbsp;: vous la recevez sous 24' + NB + 'h à ' + esc(email) + '. Pensez à regarder vos courriers indésirables.', true);
+        btn.textContent = 'Demande envoyée';
+        try { if (window.gtag) window.gtag('event', 'generate_lead', { method: 'demo_24h' }); } catch (x) {}
+        try { if (window.mhkConversion) window.mhkConversion('demande'); } catch (x) {}
       }).catch(function () {
         dire('ko', 'L’envoi a échoué. Écrivez-nous directement' + NB + ': contact@myhostkit.com, avec le lien de votre annonce.');
-        btn.disabled = false; btn.textContent = TXT;
+        relacher();
+      });
+    }
+
+    function appeler(corps, delai) {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var minuteur = ctrl ? setTimeout(function () { ctrl.abort(); }, delai) : null;
+      return fetch(INSTANT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corps), signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (minuteur) clearTimeout(minuteur);
+        return r.json().catch(function () { return {}; }).then(function (d) { return { s: r.status, d: d || {} }; });
+      });
+    }
+
+    // Erreurs de saisie communes aux deux étapes. Rend true si traitée.
+    function erreurSaisie(err) {
+      var f = form.elements;
+      var M = {
+        prenom: [f.prenom, 'Indiquez votre prénom.'],
+        email: [f.email, 'Indiquez une adresse e-mail valide.'],
+        mot_de_passe: [f.mdp, 'Choisissez un mot de passe de 8 à 72 caractères.'],
+        lien: [f.lien, 'Collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel.'],
+        ical: [f.ical, 'Ce lien iCal n’est pas reconnu. Collez le lien d’export de votre calendrier Airbnb, Booking ou Abritel, ou laissez ce champ vide.'],
+        ical_illisible: [f.ical, 'Ce lien iCal ne renvoie pas de calendrier. Vérifiez-le, ou laissez ce champ vide.'],
+        lien_airbnb: [f.airbnb, 'Ce champ attend un lien d’annonce Airbnb.'],
+        nom_logement: [f.nom, 'Indiquez le nom de votre logement.'],
+        ville: [f.ville, 'Indiquez la ville du logement.'],
+        photos: [f.photos, 'Une des photos n’a pas pu être lue. Choisissez des images JPEG, PNG ou WebP.'],
+        trop_lourd: [f.photos, 'Les photos sont trop lourdes. Choisissez-en moins.']
+      };
+      if (!M[err]) return false;
+      relacher(); erreur(M[err][0], M[err][1]); return true;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      var f = form.elements;
+      var prenom = f.prenom.value.trim(), email = f.email.value.trim(), mdp = f.mdp.value;
+      var url = avecHttps(f.lien.value), ical = avecHttps(f.ical.value), bis = avecHttps(f.airbnb.value);
+      if (prenom.length < 2) return erreur(f.prenom, 'Indiquez votre prénom.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur(f.email, 'Indiquez une adresse e-mail valide.');
+      if (mdp.length < 8) return erreur(f.mdp, 'Choisissez un mot de passe d’au moins 8 caractères : il vous servira à revenir dans votre compte.');
+      var verdict = lienAnnonce(url);
+      if (verdict === 'hote') return erreur(f.lien, 'Ce lien est celui de votre espace hôte. Ouvrez votre annonce comme un voyageur (bouton « Partager » ou page publique) et collez son adresse.');
+      if (verdict !== 'ok') return erreur(f.lien, 'Collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).');
+      var autre = !estAirbnb(url);
+      if (autre && bis && !estAirbnb(bis)) return erreur(f.airbnb, 'Ce champ attend un lien d’annonce Airbnb.');
+      if (autre && !bis) {
+        if (f.nom.value.trim().length < 2) return erreur(f.nom, 'Indiquez le nom de votre logement.');
+        if (f.ville.value.trim().length < 2) return erreur(f.ville, 'Indiquez la ville du logement.');
+      }
+      var code = (f.code.value || '').replace(/\D/g, '');
+      if (attente && code.length !== 6) return erreur(f.code, 'Entrez le code à 6 chiffres reçu par e-mail.');
+      var inv = form.querySelectorAll('[aria-invalid]'); for (var k = 0; k < inv.length; k++) inv[k].removeAttribute('aria-invalid');
+      var o = origine();
+      var corps = {
+        prenom: prenom, email: email, mot_de_passe: mdp, lien: url, ical: ical, lien_airbnb: autre ? bis : '',
+        // Nom et pays tapés seulement sans lien Airbnb (sinon on lit tout sur Airbnb).
+        nom_logement: autre && !bis ? f.nom.value.trim() : '', ville: autre && !bis ? f.ville.value.trim() : '',
+        pays: autre && !bis ? f.pays.value : '', logements: f.nb.value, website: f.website.value,
+        os: o.os, op: o.op, oc: o.oc
+      };
+
+      // ── Étape 1 : vérification de l'annonce et envoi du code ──
+      if (!attente) {
+        btn.disabled = true; btn.textContent = 'Vérification…';
+        dire('', 'On lit votre annonce et on vous envoie un code par e-mail.');
+        corps.etape = 'code';
+        appeler(corps, 45000).then(function (res) {
+          var d = res.d, err = d.error;
+          if (d.ok && d.attente) {
+            attente = d.attente;
+            blocCode.classList.add('vu');
+            relacher('Valider le code');
+            dire('ok', 'Votre logement' + (d.nom ? ' « ' + d.nom + ' »' : '') + ' est prêt à être installé. Entrez le code à 6 chiffres envoyé à ' + email + '.');
+            f.code.focus();
+            return;
+          }
+          if (res.s === 409 || err === 'deja_inscrit') { relacher(); return dire('ko', 'Un compte MyHostKit existe déjà avec cet e-mail. ' + lienConnexion('Connectez-vous') + ' (ou utilisez « mot de passe oublié »).', true); }
+          if (erreurSaisie(err)) return;
+          if (err === 'plafond') { relacher(); return dire('ko', 'Trop d’essais depuis cette connexion. Réessayez dans une heure, ou écrivez-nous à contact@myhostkit.com avec le lien de votre annonce.'); }
+          // Annonce illisible, pays non pris en charge, envoi du code impossible, trop
+          // de demandes en même temps, panne : démo préparée sous 24 h (rien n'a été créé).
+          return repli(prenom, email, url, err || ('http ' + res.s));
+        }).catch(function () { repli(prenom, email, url, 'réseau à l’étape 1'); });
+        return;
+      }
+
+      // ── Étape 2 : code vérifié → compte, logement, iCal, accès ──
+      btn.disabled = true; btn.textContent = 'Création en cours…';
+      dire('', 'On crée votre compte et on installe votre logement. Cela peut prendre jusqu’à une minute, restez sur cette page.');
+      var fichiers = autre && !bis && f.photos.files ? Array.prototype.slice.call(f.photos.files, 0, 6) : [];
+      Promise.all([jetonNavigateur(), Promise.all(fichiers.map(reduire))]).then(function (r) {
+        corps.etape = 'creer'; corps.attente = attente; corps.code = code;
+        corps.empreinte = r[0]; corps.photos = r[1].filter(Boolean);
+        return appeler(corps, 150000);
+      }).then(function (res) {
+        var d = res.d, err = d.error;
+        if (d.ok) {
+          attente = null;
+          try { if (window.mhkConversion) window.mhkConversion('inscription'); } catch (x) {}
+          try { if (window.gtag) window.gtag('event', 'sign_up', { method: 'demo_instantanee' }); } catch (x) {}
+          if (d.acces) {
+            dire('ok', d.logement ? 'C’est prêt' + (d.nom ? ' : « ' + d.nom + ' » est dans MyHostKit' : '') + '. On vous y emmène…' : 'Votre compte est prêt. On vous y emmène…');
+            setTimeout(function () { location.href = versApp({}, 'acces=' + d.acces); }, 400);
+          } else {
+            dire('ok', 'Votre compte est prêt. ' + lienConnexion('Connectez-vous') + ' avec votre e-mail et le mot de passe choisi.', true);
+            btn.textContent = 'Compte créé';
+          }
+          return;
+        }
+        if (err === 'code_faux') { relacher(); return erreur(f.code, 'Ce code ne correspond pas. Vérifiez le dernier e-mail reçu.'); }
+        if (err === 'code_expire' || err === 'code') {
+          attente = null; blocCode.classList.remove('vu'); f.code.value = ''; relacher(TXT);
+          return dire('ko', 'Ce code a expiré ou a déjà servi. Cliquez sur « ' + TXT + ' » pour en recevoir un nouveau.');
+        }
+        if (res.s === 409 || err === 'deja_inscrit') { relacher(); return dire('ko', 'Un compte MyHostKit existe déjà avec cet e-mail. ' + lienConnexion('Connectez-vous') + '.', true); }
+        if (erreurSaisie(err)) return;
+        // Trop de démos en même temps, annonce devenue illisible : rien n'a été créé, démo sous 24 h.
+        if (err === 'plafond_global' || err === 'annonce_illisible' || err === 'pays') return repli(prenom, email, url, err);
+        relacher();
+        dire('ko', 'Un souci technique nous a interrompus. Votre compte a peut-être été créé&nbsp;: ' + lienConnexion('essayez de vous connecter') + ' avec votre e-mail et le mot de passe choisi, sinon écrivez-nous à contact@myhostkit.com.', true);
+      }).catch(function () {
+        // Coupure ou délai dépassé : le compte a peut-être été créé, on ne relance pas de démo 24 h.
+        relacher();
+        dire('ko', 'La connexion a été interrompue. Votre compte a peut-être été créé&nbsp;: ' + lienConnexion('essayez de vous connecter') + ' avec votre e-mail et le mot de passe choisi, sinon écrivez-nous à contact@myhostkit.com.', true);
       });
     });
   } catch (e) {}
