@@ -1,0 +1,84 @@
+/* Site clair (10/12/2026) : chargé après le style de chaque page du gabarit
+   « Minuit & Champagne ». Les couleurs sont déjà passées en clair dans les
+   pages ; ce fichier aligne les boutons et le texte sur l'accueil. */
+body{font-weight:400}
+body::after{display:none}
+h1,h2,h3{color:#0B1220}
+h1 em,h2 em{color:#8A6A2E}
+
+/* Boutons comme l'accueil : bleu nuit plein ou contour, coins arrondis */
+.btn{border:2px solid #0B1220;color:#0B1220;border-radius:12px;text-transform:none;letter-spacing:0;font-weight:600;font-size:16px;padding:15px 26px}
+.btn:hover{background:#fff;color:#0B1220;border-color:#0B1220}
+.btn-full,.art a.btn-full{background:#0B1220;border-color:#0B1220;color:#fff}
+.btn-full:hover,.art a.btn-full:hover{background:#1E2A44;border-color:#1E2A44;color:#fff}
+.nav .btn{padding:10px 18px;font-size:14px;letter-spacing:0}
+
+/* En-tête : fond crème quand on descend */
+.nav.shrunk{box-shadow:0 1px 0 #E6DFD2}
+.burger{border-color:#CFC6B5;border-radius:10px}
+
+/* Appareils de démonstration : ombre douce sur fond clair */
+.dev{box-shadow:0 40px 80px -30px rgba(11,18,32,.35),0 16px 32px -18px rgba(11,18,32,.22)}
+
+/* Champs de formulaire lisibles sur fond clair */
+.f-in,select.f-in,textarea.f-in{background:#fff;color:#1A2233;border-color:#CFC6B5}
+
+/* ─── Retours de relecture (10/12) ─── */
+/* Liens en forme de bouton dans les articles : texte bleu nuit, pas doré */
+.art a.btn{color:#0B1220}
+.art a.btn:hover{color:#0B1220}
+.art a.btn-full,.art a.btn-full:hover{color:#fff}
+
+/* Tableaux : en-têtes lisibles, traits visibles, cadre net */
+table th{color:#0B1220!important;font-weight:600!important;background:#F3EEE4}
+table th,table td{border-color:#DDD4C3!important}
+table th.us,table td.us{color:#7A5C24!important}
+table th.us{background:#EFE3C9}
+.tbl-wrap{border-color:#DDD4C3;border-radius:12px;background:#fff}
+footer{color:#4A5263}
+/* Téléphone : les tableaux tiennent dans l'écran (texte replié), et ceux
+   qui restent trop larges défilent dans leur cadre, avec une ombre au bord */
+@media(max-width:700px){
+  .tbl-wrap table{min-width:0}
+  table th{white-space:normal!important}
+  table th,table td{padding:10px 8px!important;font-size:13px!important}
+  .art :not(.tbl-wrap):not([style*=overflow])>table{display:block;overflow-x:auto;max-width:100%;min-width:0!important}
+  .tbl-wrap,.art :not(.tbl-wrap):not([style*=overflow])>table{
+    background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)) left/30px 100% no-repeat local,
+      linear-gradient(270deg,#fff 30%,rgba(255,255,255,0)) right/30px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%,rgba(11,18,32,.2),transparent) left/12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%,rgba(11,18,32,.2),transparent) right/12px 100% no-repeat scroll,#fff}
+}
+
+/* Formulaires : des cases qu'on voit */
+.f-lbl,.pf .f-lbl{color:#4A5263;font-size:12px}
+.f-in,.pf .f-in{background:#FAF7F1!important;border:1px solid #CFC6B5!important;border-radius:10px!important;padding:12px 14px!important;font-weight:400}
+.f-in:focus,.pf .f-in:focus{border-color:#0B1220!important;outline:3px solid #C7A468;outline-offset:1px}
+.seg{border-color:#CFC6B5;border-radius:10px;overflow:hidden}
+.seg input:checked+span{background:#0B1220!important;color:#fff!important}
+
+/* Tarifs : tranches en cartes bien délimitées */
+.choix button{border:1px solid #CFC6B5;border-radius:12px;background:#fff}
+.choix button:hover{border-color:#0B1220;background:#fff}
+.choix button small{color:#4A5263}
+#nExactBtn{background:#0B1220;color:#fff}
+
+/* Étapes numérotées des articles */
+.art .etapes li::before{background:#0B1220;border-color:#0B1220;color:#fff;border-radius:50%;font-weight:600}
+
+/* Pastille d'offre : une seule ligne de texte qui se replie normalement */
+.offer-pill{display:inline-block;line-height:1.5;color:#0B1220;border-color:#CFC6B5;background:#fff}
+.offer-pill b{color:#7A5C24}
+
+/* Bulle de réponse de l'assistant (marque blanche) : claire */
+.cb .bub.i{background:#F1E6CF;color:#1A2233}
+.cb .bub.i *{color:inherit}
+
+/* ─── 2e relecture (10/12) ─── */
+.tbl-wrap table,.tbl-wrap .grille,.art .tbl-wrap .grille{margin:0!important}
+.art div[style*=overflow] table td,.art div[style*=overflow] table th{text-align:left}
+.art div[style*=overflow] table td{color:#1A2233}
+.nav .btn{white-space:nowrap}
+.par-steps{margin-left:0!important;padding-left:0!important}
+.par-steps li{border-color:#DDD4C3!important;background:#fff}
+.nav-links{gap:clamp(14px,1.5vw,34px)!important}

@@ -173,18 +173,25 @@
     }
   }
 
-  var css = '#mhk-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#0B111E;color:#F2EDE1;border:1px solid rgba(199,164,104,.35);border-radius:16px;padding:18px 20px;font:300 14px/1.55 "DM Sans","Helvetica Neue",sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}' +
-    '#mhk-cc b{font-weight:500}#mhk-cc a{color:#C7A468}' +
+  var css = '#mhk-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1A2233;border:1px solid #E6DFD2;box-shadow:0 12px 34px rgba(11,18,32,.14);border-radius:16px;padding:18px 20px;font:400 14px/1.55 "DM Sans","Helvetica Neue",sans-serif}' +
+    '#mhk-cc b{font-weight:500}#mhk-cc a{color:#0B1220;font-weight:500}' +
     '#mhk-cc .r{display:flex;gap:10px;margin-top:14px}' +
-    '#mhk-cc button{flex:1;padding:11px 14px;border-radius:999px;font:500 14px "DM Sans",sans-serif;cursor:pointer;border:1px solid #C7A468}' +
-    '#mhk-cc .no{background:transparent;color:#F2EDE1}#mhk-cc .ok{background:#C7A468;color:#0B111E}' +
+    '#mhk-cc button{flex:1;padding:11px 14px;border-radius:999px;font:500 14px "DM Sans",sans-serif;cursor:pointer;border:2px solid #0B1220}' +
+    '#mhk-cc .no{background:transparent;color:#0B1220}#mhk-cc .ok{background:#0B1220;color:#fff}' +
     // Petits écrans (09/12/2026) : bandeau compact pour ne pas couvrir les boutons du haut de page.
     '@media(max-width:640px){#mhk-cc{left:8px;right:8px;bottom:8px;padding:12px 14px;font-size:12.5px;line-height:1.45;border-radius:12px}#mhk-cc b,#mhk-cc b+br{display:none}#mhk-cc .r{margin-top:8px}#mhk-cc button{padding:8px 10px;font-size:13px}}' +
-    '#mhk-cc-link{position:fixed;left:12px;bottom:10px;z-index:9998;font:400 12px "DM Sans",sans-serif;color:rgba(242,237,225,.55);background:rgba(11,17,30,.6);padding:4px 10px;border-radius:999px;text-decoration:none}';
+    '#mhk-cc-link{position:fixed;left:12px;bottom:10px;z-index:9998;font:400 12px "DM Sans",sans-serif;color:#4A5263;background:rgba(255,255,255,.85);border:1px solid #E6DFD2;padding:4px 10px;border-radius:999px;text-decoration:none}';
+
+  // Style injecté une seule fois, pour le bandeau comme pour le lien « Cookies »
+  // (avant le 10/12/2026, le lien restait sans style une fois le choix fait).
+  function style() {
+    if (document.getElementById('mhk-cc-style')) return;
+    var st = document.createElement('style'); st.id = 'mhk-cc-style'; st.textContent = css; document.head.appendChild(st);
+  }
 
   function bandeau() {
     if (document.getElementById('mhk-cc')) return;
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    style();
     var d = document.createElement('div'); d.id = 'mhk-cc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookies');
     // Seuls les traceurs réellement renseignés dans CFG sont cités.
     var noms = [];
@@ -201,6 +208,7 @@
 
   function lien() {
     if (document.getElementById('mhk-cc-link')) return;
+    style();
     var a = document.createElement('a'); a.id = 'mhk-cc-link'; a.href = '#'; a.textContent = 'Cookies';
     a.onclick = function (e) {
       e.preventDefault();

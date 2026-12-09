@@ -18,50 +18,59 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=DM+Sans:wght@300..500&display=swap"></noscript>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0B111E;--card:#0F1626;--t1:#F2EDE1;--t2:rgba(242,237,225,.72);--t3:rgba(242,237,225,.58);--gold:#C7A468;--gold40:rgba(199,164,104,.4);--gold15:rgba(199,164,104,.17);--line:rgba(242,237,225,.1)}
-body{min-height:100svh;background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;font-weight:300;padding:40px 22px 60px;display:flex;justify-content:center}
-.wrap{width:100%;max-width:480px}
-.logo{font-family:'Fraunces',Georgia,serif;font-size:19px;text-align:center;display:block;color:var(--t1);text-decoration:none;margin-bottom:38px}
+:root{--bg:#FAF7F1;--card:#FFFFFF;--t1:#1A2233;--t2:#4A5263;--t3:#5D6475;--nuit:#0B1220;--gold:#8A6A2E;--or:#C7A468;--gold40:rgba(199,164,104,.55);--gold15:#F4ECDD;--line:#E6DFD2;--champ:#CFC6B5}
+body{min-height:100svh;background:var(--bg);color:var(--t1);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-weight:400;font-size:17px;line-height:1.55;padding:40px 22px 60px;display:flex;justify-content:center}
+.logo{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:22px;text-align:center;display:block;color:var(--nuit);text-decoration:none;margin-bottom:34px;letter-spacing:-.01em}
 .logo em{font-style:italic;color:var(--gold)}
-h1{font-family:'Fraunces',Georgia,serif;font-weight:340;font-size:clamp(27px,7vw,34px);letter-spacing:-.015em;text-align:center;line-height:1.15;margin-bottom:12px}
-h1 em{font-style:italic;color:var(--gold)}
-.lede{text-align:center;color:var(--t2);font-size:15px;line-height:1.65;margin-bottom:34px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
-.plan{border:1px solid var(--line);background:var(--card);padding:18px 16px;cursor:pointer;text-align:left;color:var(--t1);font-family:inherit;transition:border-color .25s}
-.plan[aria-pressed="true"]{border-color:var(--gold)}
-.plan{cursor:default}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(30px,7vw,40px);letter-spacing:-.02em;text-align:center;line-height:1.12;margin-bottom:14px;color:var(--nuit)}
+h1 em{font-style:italic;color:var(--nuit);box-shadow:inset 0 -.18em 0 rgba(199,164,104,.45)}
+.lede{text-align:center;color:var(--t2);font-size:17px;line-height:1.6;margin-bottom:30px}
+label{display:block;font-size:16px;font-weight:500;color:var(--nuit);margin-bottom:8px}
+input[type=email]{width:100%;min-height:54px;background:#fff;border:1px solid var(--champ);border-radius:12px;color:var(--t1);font-family:inherit;font-size:17px;font-weight:400;padding:0 16px}
+input[type=email]:focus{outline:3px solid var(--or);outline-offset:1px;border-color:var(--nuit)}
+input::placeholder{color:var(--t3);opacity:1}
+.btn{display:block;width:100%;min-height:56px;background:var(--nuit);border:2px solid var(--nuit);border-radius:12px;color:#fff;font-family:inherit;font-size:17px;font-weight:500;line-height:1.3;padding:14px 20px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.btn:hover{background:#1E2A44;border-color:#1E2A44}
+.btn:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn:disabled{opacity:.6;cursor:default}
+.foot{text-align:center;font-size:15px;color:var(--t3);line-height:1.8}
+.foot a{color:var(--nuit);font-weight:500;text-underline-offset:3px}
+@media (max-width:640px){body{font-size:16px;padding:32px 18px 52px}.logo{font-size:20px;margin-bottom:28px}.lede{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.wrap{width:100%;max-width:520px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.plan{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 16px;text-align:left;color:var(--t1);font-family:inherit;cursor:default}
+.plan[aria-pressed="true"]{border-color:var(--nuit);box-shadow:0 0 0 1px var(--nuit)}
+.plan b{display:block;font-weight:500;font-size:16px;margin-bottom:6px;color:var(--nuit)}
+.plan .p{font-family:'Fraunces',Georgia,serif;font-size:26px;font-weight:500;color:var(--nuit);line-height:1.25}
+.plan .p small{display:block;margin-top:6px;font-size:14px;font-weight:400;color:var(--t3);font-family:'DM Sans',sans-serif;line-height:1.5}
 .plan-free .p{color:var(--gold)}
-.free-note{display:block;font-size:11.5px;color:var(--t3);line-height:1.5;margin-top:8px}
-.plan b{display:block;font-weight:400;font-size:14px;margin-bottom:6px}
-.plan .p{font-family:'Fraunces',Georgia,serif;font-size:26px;font-weight:320}
-.plan .p small{font-size:12px;color:var(--t3);font-family:'DM Sans',sans-serif}
-.field{margin-bottom:18px}
-label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.2em;color:var(--t3);margin-bottom:8px}
-input[type=email]{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--t1);font-family:inherit;font-size:16px;font-weight:300;padding:10px 2px 12px;border-radius:0}
-input[type=email]:focus{outline:none;border-color:var(--gold)}
-input::placeholder{color:var(--t3)}
-.hint{font-size:12.5px;color:var(--t3);margin-top:8px;line-height:1.6}
-.hint b{color:var(--t2);font-weight:500}
-.offer{border:1px solid var(--gold40);background:var(--gold15);padding:16px 18px;font-size:13.5px;line-height:1.65;color:var(--t2);margin-bottom:28px}
-.offer b{color:var(--gold);font-weight:500}
+.free-note{display:block;font-size:14px;color:var(--t3);line-height:1.5;margin-top:8px}
+.field{margin-bottom:20px}
+.hint{font-size:15px;color:var(--t3);margin-top:8px;line-height:1.55}
+.hint b{color:var(--t1);font-weight:500}
+.offer{border:1px solid var(--gold40);background:var(--gold15);border-radius:14px;padding:16px 18px;font-size:15.5px;line-height:1.6;color:var(--t2);margin-bottom:24px}
+.offer b{color:var(--t1);font-weight:500}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
 .qty-row{display:flex;align-items:center;gap:10px}
-.qty-btn{width:44px;height:44px;background:var(--card);border:1px solid var(--line);color:var(--t1);font-size:20px;cursor:pointer;font-family:inherit}
-.qty-btn:hover{border-color:var(--gold)}
-input[type=number]{width:70px;text-align:center;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--t1);font-family:'Fraunces',Georgia,serif;font-size:22px;padding:8px 2px;-moz-appearance:textfield}
+.qty-btn{width:48px;height:48px;background:#fff;border:1px solid var(--champ);border-radius:12px;color:var(--nuit);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.qty-btn:hover{border-color:var(--nuit)}
+.qty-btn:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+input[type=number]{width:76px;height:48px;text-align:center;background:#fff;border:1px solid var(--champ);border-radius:12px;color:var(--t1);font-family:'Fraunces',Georgia,serif;font-size:22px;padding:0 4px;-moz-appearance:textfield}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-input[type=number]:focus{outline:none;border-color:var(--gold)}
-.qty-total{margin-left:auto;font-family:'Fraunces',Georgia,serif;font-size:24px;color:var(--gold)}
-.qty-total small{font-size:12px;color:var(--t3);font-family:'DM Sans',sans-serif}
-.btn{width:100%;background:var(--gold);border:1px solid var(--gold);color:#0B111E;font-family:inherit;font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:.14em;padding:17px;cursor:pointer;margin-top:10px;transition:opacity .3s}
-.btn:hover{opacity:.9}
-.btn:disabled{opacity:.5;cursor:default}
-.msg{display:none;border:1px solid rgba(210,120,110,.4);color:#E0AFA6;background:rgba(210,120,110,.06);padding:13px 16px;font-size:13.5px;line-height:1.6;margin-top:16px}
+input[type=number]:focus{outline:3px solid var(--or);outline-offset:1px;border-color:var(--nuit)}
+.qty-total{margin-left:auto;font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:500;color:var(--nuit);white-space:nowrap}
+.qty-total small{font-size:14px;color:var(--t3);font-family:'DM Sans',sans-serif}
+.btn{margin-top:10px}
+.msg{display:none;border:1px solid rgba(162,65,47,.35);color:#A2412F;background:#FBF0EC;border-radius:12px;padding:13px 16px;font-size:15px;line-height:1.55;margin-top:16px}
+.msg a{color:#A2412F;font-weight:500;text-underline-offset:3px}
+.msg b{font-weight:600}
 .msg.show{display:block}
-.foot{margin-top:30px;text-align:center;font-size:13px;color:var(--t3);line-height:1.8}
-.foot a{color:var(--gold)}
-.steps{border:1px solid var(--gold15);padding:18px 20px;margin-top:34px;font-size:13.5px;color:var(--t2);line-height:1.8}
-.steps b{color:var(--t1);font-weight:500}
+.foot{margin-top:30px}
+.steps{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 20px;margin-top:28px;font-size:15.5px;color:var(--t2);line-height:1.75}
+.steps b{color:var(--nuit);font-weight:500}
+.steps a{color:var(--nuit);font-weight:500;text-underline-offset:3px}
+@media (max-width:420px){.plans{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/noel.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -72,7 +81,7 @@ input[type=number]:focus{outline:none;border-color:var(--gold)}
   <h1>Activez votre <em>abonnement.</em></h1>
   <p class="lede">Payez ici avec l'email de votre compte — l'application se débloque automatiquement, sans engagement.</p>
 
-  <div class="offer">🎁 <b>Pas encore essayé ?</b> Créez votre compte sur <a href="https://app.myhostkit.com/" style="color:var(--gold)">app.myhostkit.com</a> : <b>14 jours gratuits, sans carte bancaire</b>. Ici, vous activez l'abonnement quand vous décidez de continuer : le premier mois est prélevé au paiement, sans engagement, et vous arrêtez quand vous voulez depuis <a href="/gerer" style="color:var(--gold)">Gérer mon abonnement</a>.</div>
+  <div class="offer">🎁 <b>Pas encore essayé ?</b> Créez votre compte sur <a href="https://app.myhostkit.com/" style="color:var(--nuit);font-weight:500">app.myhostkit.com</a> : <b>14 jours gratuits, sans carte bancaire</b>. Ici, vous activez l'abonnement quand vous décidez de continuer : le premier mois est prélevé au paiement, sans engagement, et vous arrêtez quand vous voulez depuis <a href="/gerer" style="color:var(--nuit);font-weight:500">Gérer mon abonnement</a>.</div>
 
   <form id="payForm" novalidate>
     <div class="plans" role="group" aria-label="Votre formule">
