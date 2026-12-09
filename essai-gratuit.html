@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyHostKit : Airbnb, Booking, Abritel, ménages et voyageurs dans un seul outil</title>
+<meta name="description" content="Le logiciel français de location courte durée : un calendrier pour Airbnb, Booking et Abritel, le ménage suivi en photo, l'accueil des voyageurs. 14 jours gratuits, sans carte.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://www.myhostkit.com/essai-gratuit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyHostKit">
+<meta property="og:title" content="MyHostKit : Airbnb, Booking, Abritel, ménages et voyageurs dans un seul outil">
+<meta property="og:description" content="Un calendrier pour toutes vos plateformes, le ménage suivi en photo, l'accueil des voyageurs. 14 jours gratuits, sans carte.">
+<meta property="og:url" content="https://www.myhostkit.com/essai-gratuit">
+<meta property="og:image" content="https://www.myhostkit.com/og.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,300..500&display=swap">
+<link rel="preload" as="image" href="/app-calendrier.webp" type="image/webp">
+<style>
+/* Page d'arrivée des annonces (09/12/2026) : courte, un écran par idée. */
+:root{
+  --bg:#0B111E;--bg2:#0F1626;--bg3:#141C30;
+  --t1:#F2EDE1;--t2:rgba(242,237,225,.74);--t3:rgba(242,237,225,.58);
+  --gold:#C7A468;--gold40:rgba(199,164,104,.4);--gold15:rgba(199,164,104,.17);
+  --line:rgba(242,237,225,.1);
+  --serif:'Fraunces',Georgia,serif;--sans:'DM Sans','Helvetica Neue',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);background:var(--bg);color:var(--t1);line-height:1.6;font-size:17px;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(20px,5vw,44px)}
+h1,h2{font-family:var(--serif);font-weight:340;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:50;background:rgba(11,17,30,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:var(--serif);font-size:20px;text-decoration:none;color:var(--t1)}
+.logo em{font-style:italic;color:var(--gold)}
+.top a.mini{font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#0B111E;background:var(--gold);padding:10px 16px}
+
+.btn{display:inline-block;text-align:center;font-family:var(--sans);font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:.12em;padding:18px 30px;text-decoration:none;border:1px solid var(--gold);transition:background .3s,color .3s}
+.btn-full{background:var(--gold);color:#0B111E}
+.btn-full:hover{background:#D4B37B}
+.btn-line{color:var(--gold);background:transparent}
+.btn-line:hover{background:var(--gold15)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.rassure{margin-top:14px;font-size:14px;color:var(--t3)}
+.rassure a,.note a{color:var(--gold);text-underline-offset:4px}
+
+.hero{padding:46px 0 56px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,6.4vw,60px)}
+.hero .sous{margin-top:18px;color:var(--t2);font-size:clamp(17px,2.2vw,19px);max-width:34ch}
+.tel{justify-self:center;width:min(300px,78vw);border-radius:34px;padding:9px;background:#1B2438;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+.tel img{display:block;width:100%;height:auto;border-radius:26px}
+@media(min-width:880px){.hero .wrap{grid-template-columns:1.2fr .8fr}.hero{padding:80px 0 90px}}
+
+.bloc{padding:64px 0;border-top:1px solid var(--line)}
+.bloc h2{font-size:clamp(28px,4.4vw,40px);max-width:22ch}
+.trois{display:grid;gap:16px;margin-top:30px}
+@media(min-width:820px){.trois{grid-template-columns:repeat(3,1fr)}}
+.carte{background:var(--bg2);border:1px solid var(--line);padding:26px}
+.carte .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:15px}
+.carte h3{font-family:var(--serif);font-weight:380;font-size:23px;margin:6px 0 10px}
+.carte p{color:var(--t2);font-size:16px}
+
+.prix{display:grid;gap:14px;margin-top:26px}
+@media(min-width:720px){.prix{grid-template-columns:repeat(3,1fr)}}
+.palier{border:1px solid var(--gold40);padding:20px 22px}
+.palier b{display:block;font-family:var(--serif);font-weight:380;font-size:30px;color:var(--t1)}
+.palier span{color:var(--t3);font-size:14.5px}
+.note{margin-top:16px;color:var(--t3);font-size:15px}
+
+.demo{background:linear-gradient(140deg,rgba(199,164,104,.12),rgba(199,164,104,.02));}
+.demo .chapo{margin-top:12px;color:var(--t2);max-width:56ch}
+/* formulaire injecté par demo24.js (mode page : titre masqué) */
+#demo24-ici .d24{margin:22px 0 0;background:var(--bg)}
+
+.fin{text-align:center}
+.fin h2{margin-inline:auto}
+.fin .ctas{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;color:var(--t3)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer a{color:var(--t3);text-decoration:none}
+footer a:hover{color:var(--gold)}
+@media(max-width:560px){.ctas .btn{flex:1 1 100%;letter-spacing:.06em;padding:17px 14px;font-size:13.5px}}
+@media(max-width:879px){.tel{width:min(210px,58vw)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/" class="logo">MyHost<em>Kit</em></a>
+  <a class="mini" href="https://app.myhostkit.com/">Essai gratuit</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Airbnb, Booking, Abritel, ménages et voyageurs. <em>Un seul outil.</em></h1>
+    <p class="sous">Le logiciel français qui réunit vos réservations, organise le ménage et accueille vos voyageurs.</p>
+    <div class="ctas">
+      <a class="btn btn-full" href="https://app.myhostkit.com/">Essayer 14 jours gratuitement</a>
+      <a class="btn btn-line" href="#demo-logement-bloc">Voir une démo avec mon logement</a>
+    </div>
+    <p class="rassure">Sans carte bancaire · sans engagement · <a href="mailto:contact@myhostkit.com?subject=Installation%20de%20mes%20logements">installés pour vous sous 24&nbsp;h</a></p>
+  </div>
+  <div class="tel"><picture><source srcset="/app-calendrier.webp" type="image/webp"><img src="/app-calendrier.jpg" width="600" height="1299" alt="Le calendrier unifié de MyHostKit : les réservations Airbnb, Booking et Abritel de plusieurs logements sur un même mois"></picture></div>
+</div></section>
+
+<section class="bloc"><div class="wrap">
+  <h2>Trois espaces, <em>un seul abonnement</em></h2>
+  <div class="trois">
+    <div class="carte"><span class="num">1</span><h3>Espace hôte</h3><p>Vos réservations Airbnb, Booking et Abritel sur un seul calendrier. Reliées par API, une réservation ferme les dates sur les autres plateformes.</p></div>
+    <div class="carte"><span class="num">2</span><h3>Espace ménage</h3><p>Le ménage peut se créer tout seul à chaque départ. L'agent reçoit sa mission et envoie son rapport photo. Gratuit pour vos agents.</p></div>
+    <div class="carte"><span class="num">3</span><h3>Espace voyageur</h3><p>Livret d'accueil, Wi-Fi et consignes d'arrivée, sur le téléphone du voyageur, le temps de son séjour.</p></div>
+  </div>
+</div></section>
+
+<section class="bloc"><div class="wrap">
+  <h2>Un prix au logement, <em>dégressif</em></h2>
+  <div class="prix">
+    <div class="palier"><b>19,90&nbsp;€</b><span>par mois, le 1<sup>er</sup> logement</span></div>
+    <div class="palier"><b>9,90&nbsp;€</b><span>par mois et par logement, du 2<sup>e</sup> au 10<sup>e</sup></span></div>
+    <div class="palier"><b>8,90&nbsp;€</b><span>par mois et par logement, à partir du 11<sup>e</sup></span></div>
+  </div>
+  <p class="note">Exemple&nbsp;: 10 logements = 109&nbsp;€ par mois, 20 logements = 198&nbsp;€ par mois. 14 jours d'essai gratuit, sans carte.<br>Pas le temps de tout configurer&nbsp;? Envoyez vos liens d'annonces à <a href="mailto:contact@myhostkit.com?subject=Installation%20de%20mes%20logements">contact@myhostkit.com</a>&nbsp;: on installe vos logements sous 24&nbsp;h.</p>
+</div></section>
+
+<section class="bloc demo" id="demo-logement-bloc"><div class="wrap">
+  <h2>Pas encore prêt&nbsp;? <em>Voyez d'abord votre logement</em> dedans</h2>
+  <p class="chapo">Collez le lien de votre annonce. Sous 24&nbsp;h, vous recevez par e-mail une démo préparée avec votre logement. Gratuit, sans compte.</p>
+  <div id="demo24-ici"></div>
+  <noscript><p class="chapo">Écrivez-nous à <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a> avec le lien de votre annonce.</p></noscript>
+</div></section>
+
+<section class="bloc fin"><div class="wrap">
+  <h2>Prêt à <em>essayer</em>&nbsp;?</h2>
+  <div class="ctas">
+    <a class="btn btn-full" href="https://app.myhostkit.com/">Essayer 14 jours gratuitement</a>
+  </div>
+  <p class="rassure">Sans carte bancaire · sans engagement · logiciel français · <a href="https://www.hospia.eu/articles/entretien-myhostkit/" target="_blank" rel="noopener">vu dans Hospia</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MyHostKit · 60 rue François 1er, 75008 Paris · <a href="mailto:contact@myhostkit.com">contact@myhostkit.com</a></span>
+  <span><a href="/">Le site complet</a> · <a href="/tarifs">Tarifs</a> · <a href="/cgv">CGV</a> · <a href="/privacy">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a></span>
+</div></footer>
+
+<script src="/consent.js" defer></script>
+<script src="/demo24.js" defer></script>
+</body>
+</html>

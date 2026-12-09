@@ -172,6 +172,8 @@
     '#mhk-cc .r{display:flex;gap:10px;margin-top:14px}' +
     '#mhk-cc button{flex:1;padding:11px 14px;border-radius:999px;font:500 14px "DM Sans",sans-serif;cursor:pointer;border:1px solid #C7A468}' +
     '#mhk-cc .no{background:transparent;color:#F2EDE1}#mhk-cc .ok{background:#C7A468;color:#0B111E}' +
+    // Petits écrans (09/12/2026) : bandeau compact pour ne pas couvrir les boutons du haut de page.
+    '@media(max-width:640px){#mhk-cc{left:8px;right:8px;bottom:8px;padding:12px 14px;font-size:12.5px;line-height:1.45;border-radius:12px}#mhk-cc b,#mhk-cc b+br{display:none}#mhk-cc .r{margin-top:8px}#mhk-cc button{padding:8px 10px;font-size:13px}}' +
     '#mhk-cc-link{position:fixed;left:12px;bottom:10px;z-index:9998;font:400 12px "DM Sans",sans-serif;color:rgba(242,237,225,.55);background:rgba(11,17,30,.6);padding:4px 10px;border-radius:999px;text-decoration:none}';
 
   function bandeau() {
