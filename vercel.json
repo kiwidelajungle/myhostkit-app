@@ -50,6 +50,46 @@
       "source": "/ambassadeur.html",
       "destination": "/parrainage",
       "permanent": true
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo-de-mon-logement",
+      "permanent": true
+    },
+    {
+      "source": "/demo.html",
+      "destination": "/demo-de-mon-logement",
+      "permanent": true
+    },
+    {
+      "source": "/demo-pc",
+      "destination": "/telecharger",
+      "permanent": true
+    },
+    {
+      "source": "/demo-pc.html",
+      "destination": "/telecharger",
+      "permanent": true
+    },
+    {
+      "source": "/myhostkit-b2b-final",
+      "destination": "/marque-blanche",
+      "permanent": true
+    },
+    {
+      "source": "/myhostkit-b2b-final.html",
+      "destination": "/marque-blanche",
+      "permanent": true
+    },
+    {
+      "source": "/Codage_Site_MyHostKit",
+      "destination": "/marque-blanche",
+      "permanent": true
+    },
+    {
+      "source": "/Codage_Site_MyHostKit.html",
+      "destination": "/marque-blanche",
+      "permanent": true
     }
   ]
 }
