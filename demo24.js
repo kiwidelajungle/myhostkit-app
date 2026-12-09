@@ -354,8 +354,8 @@
         }
         if (res.s === 409 || err === 'deja_inscrit') { relacher(); return dire('ko', 'Un compte MyHostKit existe déjà avec cet e-mail. ' + lienConnexion('Connectez-vous') + '.', true); }
         if (erreurSaisie(err)) return;
-        // Trop de démos en même temps, annonce devenue illisible : rien n'a été créé, démo sous 24 h.
-        if (err === 'plafond_global' || err === 'annonce_illisible' || err === 'pays') return repli(prenom, email, url, err);
+        // Trop de démos en même temps, annonce devenue illisible, compte refusé par la base : rien n'a été créé, démo sous 24 h.
+        if (err === 'plafond_global' || err === 'annonce_illisible' || err === 'pays' || err === 'creation_impossible') return repli(prenom, email, url, err);
         relacher();
         dire('ko', 'Un souci technique nous a interrompus. Votre compte a peut-être été créé&nbsp;: ' + lienConnexion('essayez de vous connecter') + ' avec votre e-mail et le mot de passe choisi, sinon écrivez-nous à contact@myhostkit.com.', true);
       }).catch(function () {
