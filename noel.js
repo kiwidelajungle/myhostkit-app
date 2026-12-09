@@ -1,6 +1,5 @@
 /* MyHostKit — décor de Noël (décembre 2026).
-   Ajoute : neige légère, guirlande lumineuse en haut de l'écran,
-   pastille d'offre avec compte à rebours au-dessus du titre, encart
+   Ajoute : pastille d'offre (sans compte à rebours) au-dessus du titre, encart
    « code promo » sur la page d'activation. Aucun texte de page ni prix
    modifié. L'offre (-50 % pendant 2 mois, code NOEL) s'efface d'elle-même
    après l'échéance ; la remise elle-même est portée par Stripe.
@@ -148,7 +147,7 @@
         '<div class="xm-pill xm-offer" role="status"><span class="xm-ico" aria-hidden="true">🎄</span>' +
         '<span class="xm-txt"><b>Offre de Noël</b> · ' + OFFER.label + ' avec le code ' +
         '<button type="button" class="xm-code" title="Copier le code">' + OFFER.code + '</button>' +
-        '<span class="xm-sep">·</span><span class="xm-left">plus que <b class="xm-cd"></b></span></span></div>';
+        '<span class="xm-sep">·</span><span class="xm-left">jusqu’au 31 décembre</span></span></div>';
     } else {
       html =
         '<div class="xm-pill"><span class="xm-ico" aria-hidden="true">🎄</span>' +
@@ -170,7 +169,7 @@
       '<p>Vos deux premiers mois d\'abonnement sont à moitié prix. ' +
       'Sur la page de paiement, cliquez sur <b>« Ajouter un code promotionnel »</b> et saisissez :</p>' +
       '<div class="xm-box-row"><button type="button" class="xm-code big" title="Copier le code">' + OFFER.code + '</button>' +
-      '<span class="xm-left">Se termine dans <b class="xm-cd"></b></span></div>' +
+      '</div>' +
       '<small>Valable jusqu\'au 31 décembre 2026 inclus, pour les nouveaux abonnements.</small>' +
       '</div>'
     );
@@ -196,8 +195,7 @@
   }
 
   function init() {
-    garland();
-    snow();
+    // Site calme (09/12) : plus de neige, de guirlande ni de compte à rebours.
     pill();
     activationBox();
     tick();

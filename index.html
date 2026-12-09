@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google-site-verification" content="uAwggUkGItqcNKWT3WrpAN2MyuM2ISLA2rXM15Bmu_A" />
-<title>MyHostKit | Le logiciel de conciergerie, zéro tableur</title>
-<meta name="description" content="Airbnb, Booking et Abritel reliés par API sur un seul calendrier, ménages suivis en photo, bilans propriétaires en PDF. 14 jours sans carte.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyHostKit | Le logiciel de conciergerie 3 en 1, zéro tableur</title>
+<meta name="description" content="Espace hôte, espace ménage, espace voyageur : Airbnb, Booking et Abritel sur un seul calendrier, ménages suivis en photo, bilans propriétaires. 14 jours sans carte.">
 <link rel="canonical" href="https://www.myhostkit.com/">
+<meta name="google-site-verification" content="uAwggUkGItqcNKWT3WrpAN2MyuM2ISLA2rXM15Bmu_A" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyHostKit">
-<meta property="og:title" content="MyHostKit | Le logiciel de conciergerie, zéro tableur">
-<meta property="og:description" content="Airbnb, Booking et Abritel reliés par API sur un seul calendrier, ménages suivis en photo, bilans propriétaires en PDF. 14 jours sans carte.">
+<meta property="og:title" content="MyHostKit | Le logiciel de conciergerie 3 en 1, zéro tableur">
+<meta property="og:description" content="Espace hôte, espace ménage, espace voyageur : Airbnb, Booking et Abritel sur un seul calendrier, ménages suivis en photo, bilans propriétaires. 14 jours sans carte.">
 <meta property="og:url" content="https://www.myhostkit.com/">
 <meta property="og:image" content="https://www.myhostkit.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,1012 +28,252 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"MyHostKit","alternateName":"My Host Kit","url":"https://www.myhostkit.com/","inLanguage":"fr-FR","publisher":{"@type":"Organization","name":"MyHostKit","url":"https://www.myhostkit.com/"}}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MyHostKit", "applicationCategory": "BusinessApplication", "operatingSystem": "macOS, Windows, iOS, Web", "inLanguage": "fr-FR", "url": "https://www.myhostkit.com/", "description": "Logiciel de gestion pour conciergeries et agences de location saisonnière : channel manager Airbnb, Booking et Vrbo (Abritel), ménages suivis en photo, bilans et portail propriétaires, messages aux voyageurs.", "offers": {"@type": "Offer", "price": "19.90", "priceCurrency": "EUR", "description": "Par logement et par mois, dégressif : 19,90 € le premier logement, 9,90 € du 2e au 10e, 8,90 € à partir du 11e. 14 jours d'essai gratuit.", "url": "https://www.myhostkit.com/tarifs"}, "publisher": {"@type": "Organization", "name": "MyHostKit", "url": "https://www.myhostkit.com/"}}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:ital,opsz,wght@0,9..40,300..500;1,9..40,300..500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:ital,opsz,wght@0,9..40,300..500;1,9..40,300..500&family=IBM+Plex+Mono:wght@400&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:ital,opsz,wght@0,9..40,300..500;1,9..40,300..500&family=IBM+Plex+Mono:wght@400&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap">
 <style>
-/* ═══════════ MINUIT & CHAMPAGNE ═══════════ */
-:root{
-  --bg:#0B111E;--bg2:#0F1626;--bg3:#141C30;
-  --t1:#F2EDE1;--t2:rgba(242,237,225,.72);--t3:rgba(242,237,225,.58);
-  --gold:#C7A468;--gold40:rgba(199,164,104,.4);--gold15:rgba(199,164,104,.17);--gold08:rgba(199,164,104,.07);
-  --line:rgba(242,237,225,.1);
-  --beige:#F0EAE0;--navy:#16253C;
-  --cream:#FAF7F1;--ink:#1C2B45;--ink-soft:rgba(28,43,69,.55);
-  --ease:cubic-bezier(.22,1,.36,1);
-  --serif:'Fraunces',Georgia,serif;--sans:'DM Sans','Helvetica Neue',sans-serif;--mono:'IBM Plex Mono',monospace;
-  --track-tight:.14em;--track-wide:.22em;
-  --r-device:26px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font-family:var(--sans);background:var(--bg);color:var(--t1);line-height:1.65;font-size:16.5px;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:var(--gold);color:#0B111E}
-body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.028;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E")}
-a{color:inherit}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(22px,5vw,48px)}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--gold);color:#0B111E;padding:12px 20px;font-size:14px;text-decoration:none}
-.skip:focus{left:0}
+  :root{
+    --nuit:#0B1220;
+    --or:#C7A468;
+    --or-fonce:#8A6A2E;
+    --creme:#FAF7F1;
+    --carte:#FFFFFF;
+    --texte:#1A2233;
+    --doux:#4A5263;
+    --trait:#E6DFD2;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --sans:"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--creme);color:var(--texte);font-family:var(--sans);font-size:18px;line-height:1.55}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-h1,h2,h3{font-family:var(--serif);font-weight:340;font-variation-settings:'opsz' 100;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
-h1 em,h2 em{font-style:italic;font-weight:320;color:var(--gold)}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:var(--track-wide);color:var(--gold);font-weight:400;display:flex;align-items:center;gap:14px}
-.eyebrow::before{content:'';width:32px;height:1px;background:var(--gold40);flex-shrink:0}
-.chap{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:15px;letter-spacing:.02em}
+  /* En-tête */
+  header{background:var(--creme);border-bottom:1px solid var(--trait)}
+  .barre{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:22px;color:var(--nuit);letter-spacing:-.01em}
+  .logo img{width:34px;height:34px;border-radius:8px}
+  .logo em{color:var(--or-fonce);font-style:italic;font-weight:500}
+  .nav{display:flex;align-items:center;gap:24px;font-size:16px}
+  .nav a{text-decoration:none;color:var(--texte)}
+  .nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-family:var(--sans);font-size:17px;font-weight:600;text-decoration:none;border:2px solid var(--nuit);cursor:pointer;transition:background-color .15s, color .15s}
+  .btn-plein{background:var(--nuit);color:#fff}
+  .btn-plein:hover{background:#1E2A44;border-color:#1E2A44}
+  .btn-creux{background:transparent;color:var(--nuit)}
+  .btn-creux:hover{background:#fff}
+  .nav .btn{min-height:44px;padding:0 18px;font-size:15px;color:#fff;text-decoration:none}
+  .nav .btn:hover{text-decoration:none}
 
-.btn{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:var(--sans);font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:var(--track-tight);padding:17px 36px;text-decoration:none;cursor:pointer;transition:background .35s ease,color .35s ease;text-align:center}
-.btn:hover{background:var(--gold);color:#0B111E}
-.btn-full{background:var(--gold);color:#0B111E}
-.btn-full:hover{background:#D4B37B;border-color:#D4B37B;color:#0B111E}
-.lnk{color:var(--t2);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--gold40);transition:color .3s;font-size:14.5px}
-.lnk:hover{color:var(--gold)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  /* Menu téléphone (sans script) */
+  .menu-tel{display:none;position:relative}
+  .menu-tel summary{list-style:none;cursor:pointer;min-height:44px;padding:0 16px;display:flex;align-items:center;border:2px solid var(--nuit);border-radius:10px;font-weight:600;font-size:16px;color:var(--nuit)}
+  .menu-tel summary::-webkit-details-marker{display:none}
+  .menu-tel[open] summary{background:var(--nuit);color:#fff}
+  .menu-tel ul{position:absolute;right:0;top:54px;z-index:10;margin:0;padding:8px;list-style:none;width:250px;background:#fff;border:1px solid var(--trait);border-radius:14px;box-shadow:0 12px 30px rgba(11,18,32,.12)}
+  .menu-tel li a{display:block;padding:14px 12px;text-decoration:none;font-size:17px;border-radius:8px}
+  .menu-tel li a:hover{background:var(--creme)}
+  .menu-tel li a.essai{background:var(--nuit);color:#fff;text-align:center;font-weight:600;margin-top:6px}
 
-/* reveal */
-html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
-html.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}}
+  /* Haut de page : la démo */
+  .demo{padding:72px 0 64px;text-align:center}
+  .surtitre{display:inline-block;font-size:16px;font-weight:600;color:var(--doux);margin:0 0 18px;padding:6px 14px;border:1px solid var(--trait);border-radius:999px;background:#fff}
+  h1{font-family:var(--serif);font-weight:500;font-size:56px;line-height:1.08;letter-spacing:-.02em;color:var(--nuit);margin:0 auto 18px;max-width:780px}
+  h1 em{font-style:italic;color:var(--nuit);box-shadow:inset 0 -.18em 0 rgba(199,164,104,.45)}
+  .chapeau{font-size:20px;color:var(--doux);max-width:560px;margin:0 auto 36px}
+  .champ{max-width:700px;margin:0 auto;background:#fff;border:2px solid var(--nuit);border-radius:18px;padding:22px;text-align:left;box-shadow:0 10px 30px rgba(11,18,32,.08)}
+  .champ label{display:block;font-weight:600;font-size:17px;color:var(--nuit);margin-bottom:10px}
+  .ligne{display:flex;gap:12px}
+  .ligne input{flex:1;min-width:0;min-height:60px;padding:0 18px;font-family:var(--sans);font-size:18px;color:var(--texte);background:var(--creme);border:1px solid #CFC6B5;border-radius:12px}
+  .ligne input:focus{outline:3px solid var(--or);outline-offset:1px;border-color:var(--nuit)}
+  .ligne .btn{min-height:60px;font-size:18px;white-space:nowrap}
+  .rassure{margin:12px 0 0;font-size:16px;color:var(--doux)}
+  .sans-demo{margin:22px 0 0;font-size:17px}
+  .sans-demo a{color:var(--nuit);font-weight:600;text-underline-offset:4px}
 
-/* barre de progression */
-#sprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:110;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+  /* Les trois espaces */
+  .espaces{padding:24px 0 72px}
+  h2{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.15;letter-spacing:-.015em;color:var(--nuit);margin:0 0 28px;text-align:center}
+  .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .vignette{background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;margin:0}
+  .vignette img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--nuit)}
+  .vignette figcaption{padding:18px 20px 22px}
+  .vignette strong{display:block;font-family:var(--serif);font-weight:600;font-size:22px;color:var(--nuit);margin-bottom:4px}
+  .vignette span{color:var(--doux);font-size:17px}
 
-/* curseur lumineux (desktop) */
-#glow{position:fixed;z-index:95;width:34px;height:34px;border:1px solid var(--gold40);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(var(--gs,1));transition:transform .25s ease,opacity .3s;opacity:0;left:0;top:0}
-@media(pointer:coarse){#glow{display:none}}
-@media(prefers-reduced-motion:reduce){#glow{display:none}}
+  /* Prix */
+  .prix{background:#fff;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);padding:40px 0;text-align:center}
+  .prix p{margin:0;font-size:20px;color:var(--texte)}
+  .prix b{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--nuit)}
+  .prix .petit{margin-top:10px;font-size:16px;color:var(--doux)}
+  .prix a{color:var(--nuit);font-weight:600;text-underline-offset:4px}
+  .noel{display:inline-block;margin-top:16px;font-size:16px;color:var(--texte);background:#F4ECDD;border-radius:999px;padding:6px 14px}
 
-/* ═══════════ NAV ═══════════ */
-.nav{position:fixed;top:0;inset-inline:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px clamp(22px,5vw,48px);transition:padding .35s ease,background .35s ease,border-color .35s ease;border-bottom:1px solid transparent}
-.nav.shrunk{padding-block:12px;background:rgba(11,17,30,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.logo{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--t1);text-decoration:none;letter-spacing:-.01em}
-.logo em{font-style:italic;color:var(--gold)}
-.nav-links{display:none;gap:34px;list-style:none}
-.nav-links a{font-size:13.5px;color:var(--t3);text-decoration:none;letter-spacing:.02em;transition:color .3s}
-.nav-links a:hover{color:var(--t1)}
-.nav-right{display:flex;align-items:center;gap:14px}
-.nav-login{display:none;font-size:13.5px;letter-spacing:.01em;text-decoration:none;color:inherit;opacity:.72}
-.nav-login:hover{opacity:1}
-.nav .btn{padding:11px 22px;font-size:11.5px}
-.nav .btn.nav-cta{display:none}
-.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:none;border:1px solid var(--line);cursor:pointer;padding:0 11px}
-.burger span{display:block;height:1px;background:var(--t1);transition:transform .3s var(--ease),opacity .3s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.mnav{position:fixed;inset:0;z-index:99;background:rgba(11,17,30,.98);display:none;flex-direction:column;justify-content:center;padding:90px clamp(22px,8vw,60px) 40px}
-.mnav.open{display:flex}
-.mnav a{font-family:var(--serif);font-size:clamp(26px,7vw,34px);font-weight:340;color:var(--t1);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
-.mnav a:hover{color:var(--gold)}
-.mnav .btn{margin-top:34px;font-size:13px}
-@media(min-width:900px){
-  .nav-links{display:flex}
-  .nav .btn.nav-cta{display:inline-block}
-  .nav-login{display:inline-block}
-  .burger,.mnav{display:none}
-}
+  /* Appel final */
+  .final{padding:80px 0;text-align:center}
+  .final .chapeau{margin-bottom:28px}
+  .boutons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .confiance{margin:28px 0 0;font-size:16px;color:var(--doux)}
+  .confiance a{color:var(--doux)}
 
-/* ═══════════ DEVICES ═══════════ */
-.dev{background:var(--beige);border-radius:calc(var(--r-device) + 9px);padding:11px;box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 20px 40px -20px rgba(0,0,0,.5);outline:1px solid var(--gold15);outline-offset:-1px}
-.scr{background:var(--cream);border-radius:var(--r-device);overflow:hidden;color:var(--ink);--acc:#8A6B3F;--accv:#C7A468}
-.d-status{display:flex;justify-content:center;padding:9px 0 3px}
-.d-notch{width:64px;height:7px;border-radius:5px;background:var(--ink);opacity:.85}
-.d-head{padding:13px 15px 9px}
-.d-brand{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--acc);letter-spacing:-.01em;min-height:1.4em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.d-sub{font-size:10px;color:var(--ink-soft);margin-top:1px}
-.d-kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px 12px}
-.d-kpi{background:#fff;border:1px solid rgba(28,43,69,.09);border-radius:11px;padding:9px 10px}
-.d-k{font-size:7.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-soft)}
-.d-v{font-family:var(--serif);font-size:15px;margin-top:2px}
-.d-v small{font-size:9px;color:var(--acc);font-family:var(--sans)}
-.d-row{margin:7px 12px 0;background:#fff;border:1px solid rgba(28,43,69,.09);border-radius:11px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.d-row b{font-size:10.5px;font-weight:500;display:block}
-.d-row span{font-size:8.5px;color:var(--ink-soft);display:block}
-.d-dot{width:7px;height:7px;border-radius:50%;background:var(--accv);flex-shrink:0}
-.d-chip{font-size:8px;font-weight:500;border-radius:20px;padding:3px 8px;flex-shrink:0;white-space:nowrap}
-.d-chip.ok{background:rgba(74,124,89,.14);color:#3D6B4F}
-.d-chip.warm{background:rgba(199,164,104,.18);color:var(--acc)}
-.d-btn{margin:9px 12px 14px;background:var(--accv);color:#fff;text-align:center;border-radius:11px;padding:10px;font-size:10.5px;font-weight:500;letter-spacing:.04em}
-.d-note{margin:8px 12px 0;font-size:8.5px;color:var(--ink-soft);text-align:center}
-.d-cal{margin:6px 12px 0;background:#fff;border:1px solid rgba(28,43,69,.09);border-radius:11px;padding:10px}
-.d-cal-t{font-size:9px;font-weight:500;margin-bottom:7px;display:flex;justify-content:space-between}
-.d-cal-t i{font-style:normal;color:var(--ink-soft);font-weight:400}
-.d-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.d-c{aspect-ratio:1;border-radius:5px;background:rgba(28,43,69,.05);font-size:7px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
-.d-c.b{background:var(--accv);color:#fff}
-.d-c.b2{background:var(--ink);color:#fff}
-.d-bub{margin:7px 12px 0;max-width:78%;border-radius:12px;padding:8px 11px;font-size:9.5px;line-height:1.45}
-.d-bub.guest{background:#fff;border:1px solid rgba(28,43,69,.09)}
-.d-bub.ia{background:var(--accv);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.d-bub time{display:block;font-size:7px;opacity:.6;margin-top:3px}
-.d-bars{margin:7px 12px 0;background:#fff;border:1px solid rgba(28,43,69,.09);border-radius:11px;padding:10px}
-.d-bar{display:flex;align-items:center;gap:7px;margin-top:6px}
-.d-bar:first-child{margin-top:0}
-.d-bar b{font-size:8.5px;font-weight:400;width:64px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.d-bar .tr{flex:1;height:4px;border-radius:2px;background:rgba(28,43,69,.08);overflow:hidden}
-.d-bar .tr i{display:block;height:100%;background:var(--accv);width:var(--w)}
-.d-bar em{font-style:normal;font-size:8.5px;font-family:var(--serif);white-space:nowrap}
+  /* Pied de page */
+  footer{background:var(--nuit);color:#B9C0CC;font-size:13px;line-height:1.6;padding:40px 0 48px}
+  .pied{display:grid;grid-template-columns:260px 1fr;gap:32px}
+  footer .logo{color:#fff;font-size:17px}
+  footer .logo em{color:var(--or)}
+  .pied-info p{margin:10px 0 0}
+  .pied-info a{color:inherit}
+  .pied-liens{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .pied-liens a{color:#B9C0CC;text-decoration:none}
+  .pied-liens a:hover{color:#fff;text-decoration:underline}
 
-/* ═══════════ HERO — scène qui se déconstruit ═══════════ */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 90px;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:-30% -20% auto;height:90%;background:radial-gradient(ellipse 70% 50% at 30% 0%,rgba(199,164,104,.1),transparent 65%);pointer-events:none}
-.hero-grid{display:flex;flex-direction:column;gap:56px;width:100%}
-.hero-copy{max-width:640px}
-.hero h1{font-size:clamp(3.2rem,10vw,5.8rem);font-variation-settings:'opsz' 144;margin:26px 0 30px}
-.hero-sub{color:var(--t2);font-size:clamp(16px,2.2vw,18.5px);max-width:46ch;line-height:1.7;text-wrap:pretty}
-.hero-ctas{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-top:44px}
-.hero-proof-hint{font-size:13px;color:var(--t3)}
-.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-html.js .ln>span{display:inline-block;transform:translateY(112%);animation:rise 1s var(--ease) forwards;animation-delay:calc(var(--i)*130ms)}
-@keyframes rise{to{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){html.js .ln>span{animation:none;transform:none}}
-/* parallaxe de sortie pilotée par --p (0 → 1 en quittant le hero) */
-html.js.fx .hero-copy .ln:nth-child(1){transform:translateY(calc(var(--hp,0)*-90px))}
-html.js.fx .hero-copy .ln:nth-child(2){transform:translateY(calc(var(--hp,0)*-55px))}
-html.js.fx .hero-copy .ln:nth-child(3){transform:translateY(calc(var(--hp,0)*-25px))}
-html.js.fx .hero-copy>.hero-sub,html.js.fx .hero-copy>.hero-ctas,html.js.fx .hero-copy>.eyebrow{opacity:calc(1 - var(--hp,0)*1.6)}
-html.js.fx .hero-stage{transform:translateY(calc(var(--hp,0)*120px));opacity:calc(1 - var(--hp,0)*1.15)}
-.hero-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--t3);font-size:10px;letter-spacing:var(--track-wide);text-transform:uppercase;opacity:calc(1 - var(--hp,0)*3)}
-.hero-cue i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);display:block;overflow:hidden;position:relative}
-html.js .hero-cue i::after{content:'';position:absolute;left:0;top:-16px;width:1px;height:16px;background:var(--t1);animation:cue 1.8s ease-in infinite}
-@keyframes cue{to{top:100%}}
-@media(prefers-reduced-motion:reduce){html.js .hero-cue i::after{animation:none}}
-.tilt-wrap{perspective:1200px}
-.tilt{width:min(300px,72vw);transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-7deg)) rotateZ(-2.5deg)}
-html.js .float{animation:float 7s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media(prefers-reduced-motion:reduce){html.js .float{animation:none}}
-.hero-stage{position:relative;display:flex;justify-content:center}
-@media(min-width:900px){
-  .hero-grid{flex-direction:row;align-items:center;gap:40px}
-  .hero-copy{flex:1.15}
-  .hero-stage{flex:1;justify-content:flex-end;padding-right:24px}
-  .tilt{width:min(330px,26vw)}
-}
-
-/* ═══════════ MARQUEE ═══════════ */
-.marquee{--gap:5rem;display:flex;gap:var(--gap);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq-track{display:flex;gap:var(--gap);flex-shrink:0;min-width:100%;align-items:baseline;animation:mq 36s linear infinite;will-change:transform}
-@keyframes mq{to{transform:translateX(calc(-100% - var(--gap)))}}
-.marquee:hover .mq-track{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.mq-track{animation:none}}
-.mq-track span{font-family:var(--serif);font-weight:320;font-size:clamp(34px,5.5vw,60px);letter-spacing:-.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--gold40)}
-.mq-track span.solid{color:var(--gold);-webkit-text-stroke:0;font-style:italic}
-.mq-track i{font-style:normal;color:var(--gold40);font-size:.5em;align-self:center}
-
-/* ═══════════ PREUVES ═══════════ */
-.proofs{border-bottom:1px solid var(--line)}
-.proofs-grid{display:grid;grid-template-columns:1fr}
-.proof{padding:26px clamp(22px,5vw,34px);border-bottom:1px solid var(--line);transition:background .4s}
-.proof:hover{background:var(--gold08)}
-.proof:last-child{border-bottom:none}
-.proof b{display:block;font-weight:400;font-size:14.5px;color:var(--t1);letter-spacing:.01em}
-.proof span{font-size:13px;color:var(--t3);line-height:1.55;display:block;margin-top:3px}
-@media(min-width:768px){
-  .proofs-grid{grid-template-columns:repeat(4,1fr)}
-  .proof{border-bottom:none;border-right:1px solid var(--line);padding:34px 28px}
-  .proof:last-child{border-right:none}
-}
-
-/* ═══════════ DEUX PORTES ═══════════ */
-.portes{padding:clamp(80px,10vw,130px) 0}
-.portes-grid{display:grid;grid-template-columns:1fr;border:1px solid var(--gold15)}
-.porte{padding:clamp(34px,5vw,56px);padding-right:clamp(70px,8vw,96px);text-decoration:none;display:block;transition:background .4s ease;position:relative}
-.porte+.porte{border-top:1px solid var(--gold15)}
-.porte:hover{background:var(--gold08)}
-.porte .chap{display:block;margin-bottom:14px}
-.porte h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px;color:var(--t1)}
-.porte p{color:var(--t2);font-size:15px;max-width:44ch;text-wrap:pretty}
-.porte-go{position:absolute;top:clamp(34px,5vw,56px);right:clamp(28px,4vw,48px);color:var(--gold);font-size:22px;transition:transform .35s var(--ease)}
-.porte:hover .porte-go{transform:translateX(6px)}
-@media(min-width:768px){
-  .portes-grid{grid-template-columns:1fr 1fr}
-  .porte+.porte{border-top:none;border-left:1px solid var(--gold15)}
-}
-
-/* ═══════════ SECTIONS ═══════════ */
-.sec{padding:clamp(84px,11vw,150px) 0;border-top:1px solid var(--line)}
-.sec-head{margin-bottom:clamp(44px,6vw,72px)}
-.sec-head h2{font-size:clamp(28px,4.6vw,44px);margin-top:22px;max-width:18ch}
-.sec-head .lede{color:var(--t2);font-size:16.5px;max-width:56ch;margin-top:18px;text-wrap:pretty}
-.lede--aside{font-size:14.5px;color:var(--t3)}
-.split{display:flex;flex-direction:column;gap:clamp(40px,6vw,72px)}
-@media(min-width:900px) and (min-height:820px){.split>.s-l{position:sticky;top:110px}}
-@media(min-width:900px){
-  .split{flex-direction:row;align-items:flex-start}
-  .split>.s-l{flex:0 0 38%}
-  .split>.s-r{flex:1}
-}
-
-/* rôles */
-.roles{list-style:none}
-.role{padding:30px 0;border-bottom:1px solid var(--line)}
-.role:first-child{border-top:1px solid var(--line)}
-.role h3{font-size:clamp(19px,2.4vw,23px);margin-bottom:8px}
-.role p{color:var(--t2);font-size:15px;max-width:56ch;text-wrap:pretty}
-
-/* ═══════════ RAIL ÉPINGLÉ ═══════════ */
-.rail-head{padding:clamp(64px,9vw,110px) 0 0}
-.rail-zone{position:relative}
-.rail{display:flex;gap:clamp(24px,3.5vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;padding:34px clamp(22px,5vw,48px) 44px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail-item{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.rail-item .dev{width:clamp(216px,24vw,252px);transition:transform .5s var(--ease)}
-.rail-item:nth-child(odd) .dev{transform:rotate(-1.8deg)}
-.rail-item:nth-child(even) .dev{transform:rotate(1.6deg) translateY(12px)}
-.rail-item:nth-child(odd) .dev:hover{transform:rotate(0) translateY(-6px)}
-.rail-item:nth-child(even) .dev:hover{transform:rotate(0) translateY(6px)}
-.rail-cap{font-size:11px;color:var(--t3);letter-spacing:var(--track-tight);text-transform:uppercase}
-.rail-hint{text-align:center;font-size:12px;color:var(--t3);letter-spacing:var(--track-tight);text-transform:uppercase;padding-bottom:clamp(64px,9vw,110px)}
-/* desktop : scène épinglée, défilement horizontal piloté par le scroll */
-@media(min-width:900px){
-  html.js.fx .rail-zone{height:320vh}
-  html.js.fx .rail-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-  html.js.fx .rail{overflow:visible;scroll-snap-type:none;transform:translateX(calc(var(--rp,0)*var(--rmax,-1200px)));padding-bottom:34px;padding-right:36vw}
-  html.js.fx .rail-item .dev{width:clamp(270px,23vw,310px)}
-  html.js.fx .rail-hint{padding-bottom:0}
-}
-
-/* ═══════════ AUTOMATISATION — journée type ═══════════ */
-.auto-tl{position:relative;border-left:1px solid var(--gold15);margin-left:9px;padding-left:clamp(26px,4vw,46px);display:flex;flex-direction:column;gap:clamp(30px,4vw,44px)}
-.evt{position:relative}
-.evt::before{content:'';position:absolute;left:calc(clamp(26px,4vw,46px)*-1 - 4.5px);top:7px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.evt-time{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.06em}
-.evt-t{font-weight:400;font-size:16.5px;margin:5px 0 3px;font-family:var(--sans);color:var(--t1)}
-.evt-d{font-size:14px;color:var(--t2);max-width:52ch;text-wrap:pretty}
-.evt-tag{display:inline-block;margin-left:10px;font-size:9px;letter-spacing:var(--track-tight);text-transform:uppercase;color:var(--gold);border:1px solid var(--gold40);border-radius:20px;padding:2px 9px;vertical-align:2px}
-.auto-punch{margin-top:clamp(40px,6vw,60px);font-family:var(--serif);font-weight:340;font-size:clamp(21px,3vw,28px);letter-spacing:-.01em;max-width:26ch;text-wrap:balance}
-.auto-punch+.lnk{display:inline-block;margin-top:16px}
-/* mini-chat sombre */
-.cb{margin-top:16px;border:1px solid var(--line);background:var(--bg);padding:18px;max-width:440px;display:flex;flex-direction:column;gap:10px}
-.cb .bub{max-width:86%;padding:10px 14px;font-size:13.5px;line-height:1.5;border-radius:14px}
-.cb .bub.g{background:var(--bg3);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-.cb .bub.i{background:var(--gold);color:#0B111E;align-self:flex-end;border-bottom-right-radius:4px}
-.cb .bub time{font-size:10px;opacity:.65;display:block;margin-top:4px;font-family:var(--mono)}
-.cb .typing{display:inline-flex;gap:4px;padding:13px 15px;background:var(--gold15);border-radius:14px;border-bottom-right-radius:4px;align-self:flex-end}
-.cb .typing i{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:tp 1s ease-in-out infinite}
-.cb .typing i:nth-child(2){animation-delay:.15s}
-.cb .typing i:nth-child(3){animation-delay:.3s}
-@keyframes tp{50%{opacity:.3;transform:translateY(-2px)}}
-.cb .typing.gone{display:none}
-html.js .stp{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s var(--ease)}
-html.js .stp.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  html.js .stp{opacity:1;transform:none;transition:none}
-  .cb .typing{display:none}
-  .cb .typing i{animation:none}
-}
-/* rapport photo IA */
-.rep{margin-top:16px;border:1px solid var(--line);background:var(--bg);padding:18px;max-width:440px}
-.rep-h{font-size:10px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--t3);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.rep-h b{font-family:var(--mono);font-weight:400;color:var(--gold);font-size:10px;letter-spacing:.04em}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.th{aspect-ratio:1;border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(160deg,#25334F,#141C30);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
-.th::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(199,164,104,.28),transparent 55%)}
-html.js .rep.scan .th::after{content:'';position:absolute;left:0;right:0;top:-45%;height:45%;background:linear-gradient(180deg,transparent,rgba(199,164,104,.4),transparent);animation:scan 1.1s ease-in-out 2}
-@keyframes scan{to{top:100%}}
-@media(prefers-reduced-motion:reduce){html.js .rep.scan .th::after{animation:none;display:none}}
-.vl{margin-top:14px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2)}
-.vl .ok::before{content:'✓';color:var(--gold);margin-right:9px}
-.vl .warn{color:var(--t3)}
-.vl .warn i{font-style:normal;font-size:9px;letter-spacing:var(--track-tight);text-transform:uppercase;color:var(--gold);border:1px solid var(--gold40);border-radius:20px;padding:2px 8px;margin-right:9px}
-.vl .final{border-top:1px solid var(--line);padding-top:10px;margin-top:5px;display:flex;justify-content:space-between;align-items:center;color:var(--t1)}
-.vl .final b{font-weight:400}
-.vl .final span{font-family:var(--mono);font-size:10px;color:var(--t3)}
-
-/* ═══════════ CHANNEL MANAGER ═══════════ */
-.cm-flow{border:1px solid var(--gold15);padding:clamp(30px,4vw,46px) clamp(22px,3vw,38px);display:flex;flex-direction:column;align-items:center;gap:16px;background:var(--bg2);margin-top:38px}
-.cm-node{border:1px solid var(--line);padding:16px 26px;text-align:center;min-width:min(240px,100%)}
-.cm-node-app{border-color:var(--gold40)}
-.cm-node b{font-weight:400;font-size:15px;display:block}
-.cm-node span{font-size:12.5px;color:var(--t3);display:block;margin-top:3px}
-.cm-line{position:relative;width:1px;height:34px;background:var(--gold15)}
-html.js .cm-line::after{content:'';position:absolute;left:-1.5px;top:-8px;width:4px;height:8px;background:var(--gold);border-radius:2px;animation:pulse 2.6s ease-in infinite}
-html.js .cm-line--late::after{animation-delay:1.3s}
-@keyframes pulse{0%{top:-8px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
-@media(prefers-reduced-motion:reduce){html.js .cm-line::after{animation:none;display:none}}
-.cm-lbl{font-size:10.5px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--gold)}
-.cm-otas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.cm-ota{border:1px solid var(--line);padding:7px 16px;font-size:12.5px;color:var(--t2)}
-.cm-pts{list-style:none;display:flex;flex-direction:column}
-.cm-pt{padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
-.cm-pt:first-child{border-top:1px solid var(--line)}
-.cm-tick{color:var(--gold);flex-shrink:0;font-size:15px;line-height:1.6}
-.cm-pt b{display:block;font-weight:400;font-size:15.5px;margin-bottom:4px}
-.cm-pt p{font-size:14px;color:var(--t2);max-width:52ch;text-wrap:pretty}
-.cm-note{margin-top:26px;padding-left:18px;border-left:1px solid var(--gold40);font-size:13.5px;color:var(--t3);max-width:56ch;line-height:1.7;text-wrap:pretty}
-/* journal en direct */
-.cm-log{margin-top:26px;border:1px solid var(--line);background:var(--bg);padding:18px 20px;font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--t3);min-height:110px}
-.cm-log b{color:var(--gold);font-weight:400}
-.cm-log .new{color:var(--t1)}
-.cm-log-t{font-family:var(--sans);font-size:10px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--t3);display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.cm-log-t::before{content:'';width:6px;height:6px;border-radius:50%;background:#7E9C7B;animation:blink 2s ease-in-out infinite}
-@keyframes blink{50%{opacity:.3}}
-@media(prefers-reduced-motion:reduce){.cm-log-t::before{animation:none}}
-
-/* ═══════════ MIGRATION ═══════════ */
-.mig-punch{font-family:var(--serif);font-weight:340;font-size:clamp(20px,2.8vw,26px);letter-spacing:-.01em;line-height:1.4;max-width:30ch;text-wrap:balance;margin-bottom:clamp(34px,5vw,50px)}
-.mig-punch em{font-style:italic;color:var(--gold)}
-.mig-facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gold15);margin-top:clamp(40px,6vw,60px)}
-.mig-fact{padding:22px 20px;border-bottom:1px solid var(--gold15)}
-.mig-fact:nth-child(odd){border-right:1px solid var(--gold15)}
-.mig-fact:nth-last-child(-n+2){border-bottom:none}
-.mig-fact b{display:block;font-family:var(--serif);font-weight:340;font-size:clamp(19px,2.6vw,24px);color:var(--gold);margin-bottom:3px}
-.mig-fact span{font-size:12.5px;color:var(--t3);line-height:1.5;display:block}
-@media(min-width:768px){
-  .mig-facts{grid-template-columns:repeat(4,1fr)}
-  .mig-fact{border-bottom:none;border-right:1px solid var(--gold15);padding:26px 22px}
-  .mig-fact:last-child{border-right:none}
-}
-
-/* ═══════════ MANIFESTE BEIGE — mots au scroll ═══════════ */
-.beige-zone{position:relative}
-html.js.fx .beige-zone{height:220vh}
-.beige{background:var(--beige);color:var(--navy);padding:clamp(76px,10vw,130px) 0;text-align:center}
-html.js.fx .beige-zone .beige{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:0}
-.beige p.mark{font-family:var(--serif);font-weight:340;font-size:clamp(30px,5.6vw,58px);line-height:1.18;letter-spacing:-.015em;max-width:20ch;margin-inline:auto;text-wrap:balance}
-.beige p.mark em{font-style:italic;color:#8A6B3F}
-.beige .sub{margin-top:22px;font-size:15px;color:rgba(22,37,60,.78)}
-html.js.fx .beige .w{opacity:min(1,max(.08,calc(var(--bp,0)*7 - var(--wi))));display:inline-block;transform:translateY(min(0px,max(-14px,calc((var(--wi) - var(--bp,0)*7)*8px))))}
-html.js.fx .beige .sub{opacity:min(1,max(0,calc(var(--bp,0)*7 - 6.3)))}
-
-/* ═══════════ CONFIGURATEUR ═══════════ */
-.cfg{display:flex;flex-direction:column;gap:clamp(36px,5vw,64px)}
-.cfg-ctrls label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:var(--track-wide);color:var(--t3);margin-bottom:10px}
-.cfg-name{width:100%;max-width:380px;background:transparent;border:none;border-bottom:1px solid var(--gold40);color:var(--t1);font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);font-weight:340;padding:6px 2px 12px;transition:border-color .3s}
-.cfg-name:focus:not(:focus-visible){outline:none}
-.cfg-name:focus{border-color:var(--gold)}
-.cfg-name::placeholder{color:var(--t3);font-style:italic}
-.cfg-swatches{display:flex;gap:14px;margin-top:34px}
-.sw{width:34px;height:34px;border-radius:50%;border:1px solid rgba(242,237,225,.55);cursor:pointer;padding:0;transition:transform .25s var(--ease),box-shadow .25s}
-.sw:hover{transform:scale(1.12)}
-.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold);transform:scale(1.06)}
-.cfg-cta{margin-top:44px}
-.phone-zone{display:flex;justify-content:center}
-.phone-zone .dev{width:min(280px,74vw)}
-@media(min-width:900px){.cfg{flex-direction:row;align-items:center}.cfg-ctrls{flex:1}.phone-zone{flex:1}}
-
-/* ═══════════ PRIX ═══════════ */
-.price-hero{display:flex;flex-direction:column;border:1px solid var(--gold15)}
-.price-col{padding:clamp(28px,4vw,44px);border-bottom:1px solid var(--gold15)}
-.price-col:last-child{border-bottom:none}
-.price-col .who{font-size:12px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--t3)}
-.price-col .amt{font-family:var(--serif);font-weight:320;font-size:clamp(38px,6vw,62px);line-height:1.1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
-.price-col .per{font-size:13px;color:var(--t3);display:block;min-height:2.6em}
-.price-col .bar{height:2px;background:rgba(242,237,225,.16);margin-top:22px;position:relative}
-.price-col .bar i{position:absolute;inset:0 auto 0 0;background:rgba(242,237,225,.35);width:0;transition:width 1.3s var(--ease) .25s}
-.price-hero.in .bar i{width:var(--w)}
-@media(prefers-reduced-motion:reduce){.price-col .bar i{width:var(--w);transition:none}}
-.price-col.us .amt{color:var(--gold)}
-.price-col.us .bar i{background:var(--gold)}
-.price-note{font-size:12.5px;color:var(--t3);margin-top:16px;text-wrap:pretty}
-.offer-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border:1px solid var(--gold40);background:linear-gradient(120deg,rgba(199,164,104,.12),rgba(199,164,104,.04));padding:18px 22px;margin:26px 0;font-size:15px;color:var(--t2)}
-.offer-banner b{color:var(--gold);font-weight:500;font-size:17px}
-.offer-banner a{margin-left:auto;color:var(--gold);white-space:nowrap}
-.offer-mini{display:inline-block;margin:8px 0 4px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#0B111E;background:var(--gold);border-radius:999px;padding:4px 11px;font-weight:600}
-.offer-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold40);border-radius:999px;padding:9px 18px;font-size:13px;color:var(--gold);text-decoration:none;transition:background .25s}
-.offer-pill:hover{background:rgba(199,164,104,.1)}
-@media(min-width:768px){
-  .price-hero{flex-direction:row}
-  .price-col{flex:1;border-bottom:none;border-right:1px solid var(--gold15)}
-  .price-col:last-child{border-right:none}
-}
-.tbl-wrap{overflow-x:auto;margin-top:clamp(40px,6vw,64px);border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th{padding:16px 18px;text-align:left;font-size:10.5px;font-weight:400;color:var(--t3);text-transform:uppercase;letter-spacing:var(--track-tight);border-bottom:1px solid var(--line);white-space:nowrap}
-th.us{color:var(--gold)}
-th:not(:first-child),td:not(:first-child){text-align:center}
-td{padding:15px 18px;font-size:14px;color:var(--t2);border-bottom:1px solid var(--line)}
-tr:last-child td{border-bottom:none}
-td:first-child{color:var(--t1)}
-td.us{color:var(--gold)}
-.no{color:var(--t3)}
-
-/* ═══════════ SIMULATEUR ═══════════ */
-.sim{display:flex;flex-direction:column;gap:clamp(30px,4vw,50px)}
-.ctrl{border:1px solid var(--line);padding:22px;background:var(--bg2)}
-.ctrl+.ctrl{margin-top:14px}
-.ctrl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:12px}
-.ctrl-top label{font-size:13.5px;color:var(--t2)}
-.ctrl-val{font-family:var(--serif);font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(242,237,225,.18)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--bg);border:1.5px solid var(--gold);cursor:pointer}
-input[type=range]::-moz-range-track{height:2px;background:rgba(242,237,225,.18)}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:1.5px solid var(--gold);cursor:pointer}
-.ctrl-rng{display:flex;justify-content:space-between;margin-top:4px;font-size:11.5px;color:var(--t3)}
-.sim-out{border:1px solid var(--gold40);padding:clamp(28px,4vw,42px);background:linear-gradient(170deg,var(--gold08),transparent 55%)}
-.sim-lbl{font-size:11px;letter-spacing:var(--track-wide);text-transform:uppercase;color:var(--t3)}
-.sim-num{font-family:var(--serif);font-weight:320;font-size:clamp(40px,6vw,58px);margin:10px 0 2px;font-variant-numeric:tabular-nums;line-height:1.1}
-.sim-num small{font-size:.42em;color:var(--t3);font-family:var(--sans)}
-.sim-detail{font-size:13.5px;color:var(--t3)}
-.sim-year{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
-.sim-year span{font-size:13.5px;color:var(--t2)}
-.sim-year b{font-family:var(--serif);font-weight:340;font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums}
-.sim-note{font-size:12.5px;color:var(--t3);margin-top:20px;line-height:1.7;text-wrap:pretty}
-.sim-out .btn{width:100%;margin-top:26px}
-@media(min-width:900px){.sim{flex-direction:row;align-items:stretch}.sim>div{flex:1}}
-
-/* ═══════════ SUR MESURE ═══════════ */
-.steps{counter-reset:st;list-style:none;border-top:1px solid var(--line)}
-.steps li{counter-increment:st;display:flex;gap:clamp(18px,3vw,34px);padding:28px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,34px);color:var(--gold);line-height:1.15;flex-shrink:0;width:2.4ch}
-.steps b{display:block;font-weight:400;font-size:16.5px;margin-bottom:4px}
-.steps p{font-size:14.5px;color:var(--t2);max-width:56ch;text-wrap:pretty}
-
-/* ═══════════ FONDATEUR ═══════════ */
-.founder{background:var(--bg2)}
-.founder-grid{display:flex;flex-direction:column;gap:38px;align-items:flex-start}
-.monogram{width:104px;height:104px;border:1px solid var(--gold40);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:38px;color:var(--gold);flex-shrink:0}
-.founder blockquote{font-family:var(--serif);font-weight:340;font-size:clamp(20px,3vw,27px);line-height:1.45;max-width:34ch;letter-spacing:-.01em;text-wrap:pretty}
-.founder .sig{margin-top:26px;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px}
-.founder .sig small{display:block;font-family:var(--sans);font-style:normal;color:var(--t3);font-size:12.5px;letter-spacing:var(--track-tight);text-transform:uppercase;margin-top:6px}
-@media(min-width:768px){.founder-grid{flex-direction:row;gap:64px}}
-
-/* ═══════════ FAQ ═══════════ */
-.faq{max-width:780px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:first-of-type{border-top:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font-size:16px;font-weight:400;color:var(--t1)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:22px;color:var(--gold);font-weight:300;transition:transform .3s var(--ease)}
-.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-.faq .a{padding:0 0 26px;color:var(--t2);font-size:14.5px;max-width:62ch;line-height:1.75;text-wrap:pretty}
-
-/* ═══════════ CONTACT ═══════════ */
-.contact-grid{display:flex;flex-direction:column;gap:clamp(40px,6vw,72px)}
-.form{border:1px solid var(--gold15);padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:20px;background:var(--bg2)}
-.f-row{display:flex;flex-direction:column;gap:20px}
-.f-field{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
-.f-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:var(--track-wide);color:var(--t3)}
-.lbl-optional{text-transform:none;letter-spacing:0}
-.f-in{background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--t1);font-family:var(--sans);font-size:16px;font-weight:300;padding:8px 2px 12px;width:100%;min-width:0;transition:border-color .3s;border-radius:0;-webkit-appearance:none;appearance:none}
-.f-in:focus:not(:focus-visible){outline:none}
-.f-in:focus{border-color:var(--gold)}
-.f-in::placeholder{color:var(--t3)}
-select.f-in{cursor:pointer;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C7A468' fill='none' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
-select.f-in.empty{color:var(--t3)}
-select.f-in option{background:#141C30;color:var(--t1)}
-textarea.f-in{resize:vertical;min-height:96px;line-height:1.6}
-.f-hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
-.f-msg{display:none;padding:14px 18px;font-size:13.5px;line-height:1.6;border:1px solid}
-.f-msg.ok{display:block;border-color:rgba(140,180,140,.4);color:#B8D2B2;background:rgba(140,180,140,.06)}
-.f-msg.ko{display:block;border-color:rgba(210,120,110,.4);color:#E0AFA6;background:rgba(210,120,110,.06)}
-.form .btn{margin-top:6px;width:100%}
-.form .btn:disabled{opacity:.45;cursor:default}
-.f-note{font-size:12.5px;color:var(--t3);text-align:center;line-height:1.7}
-.f-note a{color:var(--t2)}
-.after{list-style:none;display:flex;flex-direction:column}
-.after li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--t2);line-height:1.6;text-wrap:pretty}
-.after li:first-child{border-top:1px solid var(--line)}
-.after .n{font-family:var(--serif);font-style:italic;color:var(--gold);flex-shrink:0;font-size:17px}
-.aside-sig{margin-top:34px;display:flex;gap:16px;align-items:center}
-.aside-sig .monogram{width:52px;height:52px;font-size:20px}
-.aside-sig p{font-size:13px;color:var(--t3);line-height:1.6;max-width:30ch}
-@media(min-width:900px){
-  .contact-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:start}
-  .f-row-2{flex-direction:row}
-}
-@media(min-width:900px) and (hover:hover) and (pointer:fine){.f-in{font-size:15px}}
-
-/* ═══════════ FOOTER ═══════════ */
-footer{border-top:1px solid var(--line);padding:40px 0 46px}
-.foot{display:flex;flex-direction:column;gap:22px}
-.foot-info{font-size:12px;color:var(--t3);line-height:1.8}
-.foot-links{display:flex;gap:22px;flex-wrap:wrap}
-.foot-links a{font-size:12.5px;color:var(--t3);text-decoration:none;transition:color .3s}
-.foot-links a:hover{color:var(--gold)}
-@media(min-width:768px){.foot{flex-direction:row;justify-content:space-between;align-items:center}}
-
-/* ═══ accueil : trois publics ═══ */
-@media(min-width:900px){.portes-grid.three{grid-template-columns:repeat(3,1fr)}}
-.porte .porte-tag{display:inline-block;margin-top:18px;font-size:11px;text-transform:uppercase;letter-spacing:var(--track-wide);color:var(--gold)}
-.grille{width:100%;border-collapse:collapse;font-size:14.5px}
-.grille th,.grille td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);color:var(--t2)}
-.grille th{font-size:11px;text-transform:uppercase;letter-spacing:var(--track-wide);color:var(--t3);font-weight:400}
-.grille td.n{font-family:var(--serif);font-size:20px;color:var(--t1);white-space:nowrap}
-.exemples{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gold15);margin-top:28px}
-.exemple{padding:22px 20px;border-bottom:1px solid var(--gold15)}
-.exemple b{display:block;font-family:var(--serif);font-size:26px;font-weight:340;color:var(--gold)}
-.exemple span{font-size:13px;color:var(--t3)}
-@media(min-width:768px){.exemples{grid-template-columns:repeat(4,1fr)}.exemple{border-bottom:none;border-right:1px solid var(--gold15)}.exemple:last-child{border-right:none}}
-.tbl-wrap.grille-wrap{margin-top:0}
+  /* Ordinateur moyen */
+  @media (max-width:900px){
+    .nav .lien{display:none}
+    .menu-tel{display:block}
+    .nav .btn{display:none}
+  }
+  /* Téléphone */
+  @media (max-width:640px){
+    body{font-size:17px}
+    .wrap{padding:0 18px}
+    .logo{font-size:20px}
+    .logo img{width:30px;height:30px}
+    .demo{padding:40px 0 44px}
+    .surtitre{font-size:15px;border-radius:14px}
+    .noel{border-radius:14px}
+    h1{font-size:36px}
+    .chapeau{font-size:18px;margin-bottom:26px}
+    .champ{padding:16px;border-radius:16px}
+    .ligne{flex-direction:column}
+    .ligne .btn{width:100%}
+    .espaces{padding:12px 0 52px}
+    h2{font-size:28px;margin-bottom:20px}
+    .grille{grid-template-columns:1fr;gap:14px}
+    .vignette{display:grid;grid-template-columns:120px 1fr;align-items:center}
+    .vignette img{height:100%;aspect-ratio:auto;min-height:120px}
+    .vignette figcaption{padding:14px 16px}
+    .vignette strong{font-size:19px}
+    .vignette span{font-size:16px}
+    .prix{padding:32px 0}
+    .prix p{font-size:18px}
+    .prix b{font-size:23px}
+    .final{padding:56px 0}
+    .boutons .btn{width:100%}
+    .pied{grid-template-columns:1fr;gap:20px}
+  }
+  @media (prefers-reduced-motion:reduce){ .btn{transition:none} }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MyHostKit", "applicationCategory": "BusinessApplication", "operatingSystem": "macOS, Windows, iOS, Web", "inLanguage": "fr-FR", "url": "https://www.myhostkit.com/", "description": "Logiciel de gestion pour conciergeries et agences de location saisonnière : channel manager Airbnb, Booking et Vrbo (Abritel), ménages suivis en photo, bilans et portail propriétaires, messages aux voyageurs.", "offers": {"@type": "Offer", "price": "19.90", "priceCurrency": "EUR", "description": "Par logement et par mois, dégressif : 19,90 € le premier logement, 9,90 € du 2e au 10e, 8,90 € à partir du 11e. 14 jours d'essai gratuit.", "url": "https://www.myhostkit.com/tarifs"}, "publisher": {"@type": "Organization", "name": "MyHostKit", "url": "https://www.myhostkit.com/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelles plateformes sont synchronisées ?", "acceptedAnswer": {"@type": "Answer", "text": "Airbnb, Booking et Vrbo (Abritel). Deux modes : l'import iCal, opérationnel en cinq minutes, et le channel manager par API : disponibilités, tarifs et restrictions partent en direct, et une date réservée n'est plus réservable ailleurs en quelques minutes. La connexion se fait depuis l'app, sans passer par un autre outil."}}, {"@type": "Question", "name": "Je suis déjà sur un autre outil. Changer, c'est risqué ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, parce qu'il n'y a rien à déménager : vos annonces, vos avis et vos réservations restent sur Airbnb et Booking. Vous connectez d'abord les calendriers en iCal pendant que votre outil actuel continue de tourner, et vous ne le résiliez qu'une fois la bascule faite et vérifiée. Le développeur vous accompagne pendant la transition."}}, {"@type": "Question", "name": "Mes femmes de ménage doivent installer quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "L'application, gratuite pour elles, sur leur téléphone. Elles y voient leurs missions, font leur rapport photo et reçoivent la validation. Vous pouvez aussi trouver un agent d'entretien directement dans l'app."}}, {"@type": "Question", "name": "Et mes propriétaires ?", "acceptedAnswer": {"@type": "Answer", "text": "Rien à installer : un lien vers leur portail, avec le calendrier de leur bien et leurs bilans. Le bilan de fin de mois se calcule à partir des réservations, avec votre commission et le ménage déduit, et s'envoie en un clic."}}, {"@type": "Question", "name": "Sur quels appareils ?", "acceptedAnswer": {"@type": "Answer", "text": "Le logiciel sur Mac et Windows, l'application sur iPhone, et le web sur app.myhostkit.com depuis n'importe quel navigateur. Le même compte partout. L'application Android n'existe pas encore : sur Android, ouvrez le site depuis le navigateur."}}, {"@type": "Question", "name": "Y a-t-il un engagement ?", "acceptedAnswer": {"@type": "Answer", "text": "Aucun. Le prix se calcule au logement et par mois, l'essai de 14 jours est gratuit et sans carte, et vous arrêtez quand vous voulez depuis votre espace. Vos données restent exportables."}}, {"@type": "Question", "name": "Comment sont payées les réservations directes et la caution ?", "acceptedAnswer": {"@type": "Answer", "text": "Par un lien de paiement sécurisé, sur votre propre compte de paiement. La caution est une empreinte bancaire : le montant est autorisé sur la carte du voyageur, jamais débité tant que vous ne le décidez pas, et libéré après le séjour. La caution ne porte aucune commission."}}, {"@type": "Question", "name": "Et si vous arrêtez l'activité demain ?", "acceptedAnswer": {"@type": "Answer", "text": "Question légitime. Vos annonces et vos réservations sont sur les plateformes, pas chez nous, et vos données s'exportent à tout moment. Les conditions de réversibilité sont écrites dans les conditions générales."}}]}</script>
-<link rel="stylesheet" href="/noel.css">
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
-<div id="sprog" aria-hidden="true"></div>
-<div id="glow" aria-hidden="true"></div>
 
-<nav class="nav" id="topnav" aria-label="Navigation principale">
-  <a href="#top" class="logo">MyHost<em>Kit</em></a>
-  <ul class="nav-links">
-    <li><a href="#app">L'application</a></li>
-    <li><a href="#channel-manager">Channel manager</a></li>
-    <li><a href="/tarifs">Tarifs</a></li>
-    <li><a href="/telecharger">Logiciel PC</a></li>
-    <li><a href="/marque-blanche">Marque blanche</a></li>
-    <li><a href="/guides">Guides</a></li>
-    <li><a href="#faq">Questions</a></li>
-    <li><a href="https://app.myhostkit.com/" style="color:var(--gold)">Essai gratuit · 14 jours</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="/partenaire" class="nav-login">Partenaires</a>
-    <a href="#contact" class="btn nav-cta">Une démo</a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+<header>
+  <div class="wrap barre">
+    <a class="logo" href="/" aria-label="MyHostKit, accueil">
+      <img src="/apple-touch-icon.png" alt="" width="34" height="34">
+      <span>MyHost<em>Kit</em></span>
+    </a>
+    <nav class="nav" aria-label="Menu principal">
+      <a class="lien" href="/tarifs">Tarifs</a>
+      <a class="lien" href="/guides">Guides</a>
+      <a class="lien" href="/telecharger">Logiciel PC</a>
+      <a class="lien" href="/marque-blanche">Marque blanche</a>
+      <a class="lien" href="https://app.myhostkit.com/?connexion=1">Se connecter</a>
+      <a class="btn btn-plein" href="https://app.myhostkit.com/">Essai gratuit</a>
+      <details class="menu-tel">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="/tarifs">Tarifs</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/telecharger">Logiciel PC</a></li>
+          <li><a href="/marque-blanche">Marque blanche</a></li>
+          <li><a href="https://app.myhostkit.com/?connexion=1">Se connecter</a></li>
+          <li><a class="essai" href="https://app.myhostkit.com/">Essai gratuit</a></li>
+        </ul>
+      </details>
+    </nav>
   </div>
-</nav>
-<div class="mnav" id="mnav">
-  <a href="#app">L'application</a>
-  <a href="#channel-manager">Channel manager</a>
-  <a href="/tarifs">Tarifs</a>
-  <a href="/telecharger">Logiciel PC</a>
-  <a href="/marque-blanche">Marque blanche</a>
-  <a href="/partenaire">Espace partenaire</a>
-  <a href="/guides">Guides</a>
-  <a href="#faq">Questions</a>
-  <a href="https://app.myhostkit.com/" style="color:var(--gold)">Essai gratuit · 14 jours</a>
-  <a href="#contact" class="btn btn-full">Demander une démo</a>
-</div>
-
-<main id="main">
-<!-- ═══ HERO ═══ -->
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Conciergeries · Agences · Écoles</p>
-      <h1>
-        <span class="ln"><span style="--i:0">Le logiciel de conciergerie.</span></span>
-        <span class="ln"><span style="--i:1">Un seul outil.</span></span>
-        <span class="ln"><span style="--i:2"><em>Zéro tableur.</em></span></span>
-      </h1>
-      <p class="hero-sub">MyHostKit est un logiciel français de location saisonnière&nbsp;: réservations Airbnb, Booking et Abritel sur un seul calendrier, ménages suivis en photo, messages aux voyageurs, bilans pour vos propriétaires. Sur ordinateur, sur iPhone et sur le web.</p>
-      <div class="hero-ctas">
-        <a href="https://app.myhostkit.com/" class="btn btn-full">Essayer 14 jours gratuitement</a>
-        <a class="lnk" href="/demo-de-mon-logement">Pas encore prêt&nbsp;? Voir d'abord une démo avec votre logement&nbsp;→</a>
-        <a class="lnk" href="/tarifs">Voir mon tarif&nbsp;→</a>
-        <p class="hero-proof-hint">Sans carte bancaire, sans engagement. Vous ne payez que si vous continuez.</p>
-      </div>
-    </div>
-    <div class="hero-stage" aria-hidden="true">
-      <div class="tilt-wrap float">
-        <div class="tilt dev" id="heroTilt">
-          <div class="scr">
-            <div class="d-status"><div class="d-notch"></div></div>
-            <div class="d-head">
-              <div class="d-brand">Ma conciergerie</div>
-              <div class="d-sub">Bonjour Anaïs, samedi 12 septembre</div>
-            </div>
-            <div class="d-kpis">
-              <div class="d-kpi"><div class="d-k">Revenus du mois</div><div class="d-v">4 260 € <small>▲</small></div></div>
-              <div class="d-kpi"><div class="d-k">Occupation</div><div class="d-v">87 %</div></div>
-            </div>
-            <div class="d-row"><div><b>Villa des Oliviers</b><span>Départ demain · ménage planifié</span></div><div class="d-dot"></div></div>
-            <div class="d-row"><div><b>Studio Vieux-Port</b><span>Arrivée ce soir · code envoyé</span></div><div class="d-dot"></div></div>
-            <div class="d-row"><div><b>Loft Saint-Michel</b><span>Réservation Airbnb synchronisée</span></div><div class="d-dot"></div></div>
-            <div class="d-btn">Nouvelle réservation</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="hero-cue" aria-hidden="true"><i></i>Défiler</div>
 </header>
 
-<!-- ═══ MARQUEE ═══ -->
-<div class="marquee" aria-hidden="true">
-  <div class="mq-track">
-    <span class="solid">Channel manager</span><i>◆</i><span>Ménage automatisé</span><i>◆</i><span>Portail propriétaire</span><i>◆</i><span>Concierge IA</span><i>◆</i><span>Réservations directes</span><i>◆</i>
-  </div>
-  <div class="mq-track" aria-hidden="true">
-    <span class="solid">Channel manager</span><i>◆</i><span>Ménage automatisé</span><i>◆</i><span>Portail propriétaire</span><i>◆</i><span>Concierge IA</span><i>◆</i><span>Réservations directes</span><i>◆</i>
-  </div>
-</div>
+<main>
 
-<!-- ═══ PREUVES ═══ -->
-<section class="proofs" aria-label="Ce que fait le logiciel">
-  <div class="proofs-grid">
-    <div class="proof rv" style="--i:0"><b>Channel manager</b><span>Airbnb, Booking et Vrbo (Abritel) connectés par API, plus l'iCal pour démarrer.</span></div>
-    <div class="proof rv" style="--i:1"><b>Ménage automatisé</b><span>Une mission par départ si vous l'activez, rapport photo noté par l'IA, validation à distance.</span></div>
-    <div class="proof rv" style="--i:2"><b>Propriétaires</b><span>Bilans en PDF, portail pour chaque propriétaire.</span></div>
-    <div class="proof rv" style="--i:3"><b>En direct</b><span>Vous parlez au développeur, jamais à un commercial.</span></div>
-  </div>
-</section>
-
-<!-- ═══ TROIS PUBLICS ═══ -->
-<section class="portes" id="pourqui">
-  <div class="wrap">
-    <div class="portes-grid three">
-      <a href="#app" class="porte rv" style="--i:0">
-        <span class="chap">Conciergeries</span>
-        <h2>Pensé pour 10 à 30 logements</h2>
-        <p>Vous gérez des biens pour des propriétaires, avec une équipe de ménage et des arrivées chaque samedi. Ménages, bilans, portail et caution compris dès le premier logement, et un prix qui baisse à chaque palier : 109 € par mois à 10 logements, 287 € à 30.</p>
-        <span class="porte-tag">Tarif au logement, dégressif, tout compris</span>
-        <span class="porte-go" aria-hidden="true">→</span>
-      </a>
-      <a href="#app" class="porte rv" style="--i:1">
-        <span class="chap">Agences immobilières</span>
-        <h2>Le service location saisonnière</h2>
-        <p>Vos mandats de gestion saisonnière dans un outil séparé de la transaction : calendrier multi-plateformes, ménages, comptes rendus aux propriétaires, export pour le comptable.</p>
-        <span class="porte-tag">Même tarif public, sans engagement</span>
-        <span class="porte-go" aria-hidden="true">→</span>
-      </a>
-      <a href="/marque-blanche" class="porte rv" style="--i:2">
-        <span class="chap">Écoles et formateurs</span>
-        <h2>L'app à votre marque pour vos élèves</h2>
-        <p>Vous formez des conciergeries ? Proposez-leur le logiciel sous votre nom, avec vos couleurs, et un tarif par logement équipé. Une académie l'a déjà fait.</p>
-        <span class="porte-tag">Marque blanche</span>
-        <span class="porte-go" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 01 · L'APPLICATION ═══ -->
-<section class="sec" id="app">
-  <div class="wrap split">
-    <div class="s-l sec-head rv">
-      <p class="eyebrow"><span class="chap">01</span>&nbsp;L'application</p>
-      <h2>Tout ce qu'une conciergerie fait chaque jour, <em>au même endroit.</em></h2>
-      <p class="lede">Hôte, équipe de ménage, voyageur, propriétaire : chacun a son interface, et tout se coordonne sans vous. Sur ordinateur pour le pilotage, sur iPhone pour le terrain, sur le web depuis n'importe où.</p>
-    </div>
-    <div class="s-r">
-      <ul class="cm-pts">
-        <li class="cm-pt rv" style="--i:0"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Un calendrier pour toutes les plateformes</b><p>Airbnb, Booking, Vrbo (Abritel) et vos réservations directes, une couleur par canal. Une réservation tombe, les dates se ferment ailleurs.</p></div></li>
-        <li class="cm-pt rv" style="--i:1"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Le ménage créé à chaque départ, si vous l'activez</b><p>Un réglage sur la fiche du logement : chaque séjour confirmé crée sa mission, proposée à vos agents préférés, les vôtres ou ceux que vous avez trouvés dans l'application. Rapport photo depuis le téléphone, note de qualité par l'IA, validation sans vous déplacer.</p></div></li>
-        <li class="cm-pt rv" style="--i:2"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Bilans propriétaires en PDF</b><p>Commission, ménage déduit, montant à reverser : vous générez le bilan du mois depuis l'application et l'envoyez en un clic. Chaque propriétaire a son portail avec son calendrier et ses bilans.</p></div></li>
-        <li class="cm-pt rv" style="--i:3"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Messages aux voyageurs</b><p>Confirmation, instructions d'arrivée, bienvenue, demande d'avis : des modèles à votre ton, envoyés seuls une fois activés. Un concierge IA répond la nuit, et le voyageur peut vous écrire directement depuis son application.</p></div></li>
-        <li class="cm-pt rv" style="--i:4"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Réservations directes, paiement et caution</b><p>Une page de réservation par logement, un lien de paiement sécurisé, et une empreinte bancaire pour la caution : rien n'est débité tant que vous ne le décidez pas.</p></div></li>
-        <li class="cm-pt rv" style="--i:5"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Comptes et revenus</b><p>Volume, commission et nuits par logement et par plateforme, relevé prêt pour l'URSSAF, export en un clic pour votre comptable.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 02 · L'AUTOMATISATION ═══ -->
-<section class="sec" id="automatisation">
-  <div class="wrap split">
-    <div class="s-l sec-head rv">
-      <p class="eyebrow"><span class="chap">02</span>&nbsp;L'automatisation</p>
-      <h2>Pendant que vous <em>dormez.</em></h2>
-      <p class="lede">Une journée type avec le logiciel. Une fois vos automatismes activés, chaque événement ci-dessous se produit sans que personne ne touche à rien.</p>
-    </div>
-    <div class="s-r">
-      <div class="auto-tl">
-        <div class="evt rv" style="--i:0">
-          <span class="evt-time">02:34</span>
-          <p class="evt-t">Un voyageur écrit en pleine nuit<span class="evt-tag">Concierge IA</span></p>
-          <p class="evt-d">Personne n'est réveillé, et pourtant il obtient le code de la porte. Si la question dépasse l'IA, son message vous attend dans la rubrique Messages au réveil.</p>
+  <section class="demo">
+    <div class="wrap">
+      <p class="surtitre">Logiciel 3 en 1 pour hôtes et conciergeries</p>
+      <h1>Voyez <em>votre logement</em> dans MyHostKit</h1>
+      <p class="chapeau">Collez le lien de votre annonce. Votre logement est créé en une minute.</p>
+      <form class="champ" action="/demo-de-mon-logement" method="get">
+        <label for="lien">Le lien de votre annonce Airbnb, Booking ou Abritel</label>
+        <div class="ligne">
+          <input id="lien" name="lien" type="text" inputmode="url" autocomplete="url" required placeholder="https://www.airbnb.fr/rooms/…">
+          <button class="btn btn-plein" type="submit">Voir mon logement</button>
         </div>
-        <div class="evt rv" style="--i:1">
-          <span class="evt-time">07:02</span>
-          <p class="evt-t">Une réservation Booking tombe<span class="evt-tag">Channel manager</span></p>
-          <p class="evt-d">Les dates ne sont plus réservables sur Airbnb ni sur Vrbo en quelques minutes. Fini la double réservation due à un calendrier en retard.</p>
-        </div>
-        <div class="evt rv" style="--i:2">
-          <span class="evt-time">09:12</span>
-          <p class="evt-t">Le départ déclenche le ménage<span class="evt-tag">Option du logement</span></p>
-          <p class="evt-d">Le ménage automatique est activé sur la fiche de la villa : la mission est créée pour le bon logement, à la bonne heure, et proposée à vos agents préférés. Sans un appel, sans un message.</p>
-        </div>
-        <div class="evt rv" style="--i:3">
-          <span class="evt-time">11:30</span>
-          <p class="evt-t">Le rapport photo arrive<span class="evt-tag">Analysé par l'IA</span></p>
-          <p class="evt-d">L'agent d'entretien envoie ses photos et peut les faire analyser : l'IA note le logement et signale ce qui reste à revoir. Vous validez depuis votre bureau.</p>
-        </div>
-        <div class="evt rv" style="--i:4">
-          <span class="evt-time">11:31</span>
-          <p class="evt-t">Le prochain séjour se prépare seul<span class="evt-tag">Automatique</span></p>
-          <p class="evt-d">Si vos messages automatiques sont activés, instructions d'arrivée, Wi-Fi et code d'accès partent vers le prochain voyageur.</p>
-        </div>
-        <div class="evt rv" style="--i:5">
-          <span class="evt-time">Fin du mois</span>
-          <p class="evt-t">Les bilans propriétaires sont prêts<span class="evt-tag">Automatique</span></p>
-          <p class="evt-d">Pour chaque propriétaire, le montant des séjours, votre commission, le ménage déduit, le solde à reverser. Vous relisez, vous envoyez.</p>
-        </div>
-      </div>
-      <p class="auto-punch rv">Votre matinée : zéro appel, zéro message, zéro tableur.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 03 · CHANNEL MANAGER ═══ -->
-<section class="sec" id="channel-manager">
-  <div class="wrap split">
-    <div class="s-l sec-head rv">
-      <p class="eyebrow"><span class="chap">03</span>&nbsp;Channel manager</p>
-      <h2>Les calendriers se synchronisent <em>seuls.</em></h2>
-      <p class="lede">Pas un simple import iCal : un channel manager connecté par API aux plateformes de réservation, avec une connexion officielle depuis l'app.</p>
-      <div class="cm-flow rv" aria-hidden="true">
-        <div class="cm-node cm-node-app"><b>Votre logiciel</b><span>Réservation créée, déplacée ou annulée</span></div>
-        <div class="cm-line"></div>
-        <p class="cm-lbl">Push immédiat</p>
-        <div class="cm-line"></div>
-        <div class="cm-node"><b>Channel manager</b><span>Disponibilités · Tarifs · Restrictions</span></div>
-        <div class="cm-line cm-line--late"></div>
-        <p class="cm-lbl">Diffusion</p>
-        <div class="cm-line cm-line--late"></div>
-        <div class="cm-otas">
-          <span class="cm-ota">Airbnb</span><span class="cm-ota">Booking.com</span><span class="cm-ota">Vrbo (Abritel)</span>
-        </div>
-      </div>
-    </div>
-    <div class="s-r">
-      <ul class="cm-pts">
-        <li class="cm-pt rv" style="--i:0"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Disponibilités à jour en quelques minutes</b><p>Une réservation tombe ou s'annule&nbsp;? Seules les dates concernées sont mises à jour, sur toutes les plateformes connectées.</p></div></li>
-        <li class="cm-pt rv" style="--i:1"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Tarifs et restrictions pilotés depuis l'app</b><p>Prix par nuit, tarifs saisonniers, séjour minimum, fermetures à la vente : tout part vers les plateformes en un seul appel.</p></div></li>
-        <li class="cm-pt rv" style="--i:2"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Avis et messagerie des plateformes</b><p>Les avis Airbnb remontent dans l'app et vous y répondez. Les messages des plateformes arrivent au même endroit.</p></div></li>
-        <li class="cm-pt rv" style="--i:3"><span class="cm-tick" aria-hidden="true">✓</span><div><b>iCal en complément</b><p>Pour démarrer en cinq minutes sans configuration, l'import iCal classique reste disponible sur chaque logement.</p></div></li>
-      </ul>
-      <p class="cm-note rv">Testé de bout en bout : création, déplacement, annulation. À chaque événement, seules les dates concernées sont poussées vers les plateformes. Pas de resynchronisation massive, pas de calendrier qui dérive. <a href="/channel-manager" style="color:var(--gold)">Tout sur le channel manager pour conciergerie&nbsp;→</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ ASSISTANT D'INSTALLATION ═══ -->
-<section class="sec" id="assistant">
-  <div class="wrap split">
-    <div class="s-l sec-head rv">
-      <p class="eyebrow">Nouveau&nbsp;· Assistant d'installation</p>
-      <h2>Un assistant installe vos logements <em>avec vous.</em></h2>
-      <p class="lede">Vous lui dites ce que vous louez. Il crée la fiche, la prépare pour Airbnb, Booking et Abritel, et vous dit quoi faire à chaque étape. S'il ne peut pas résoudre, notre équipe reprend le dossier.</p>
-      <p style="margin-top:22px"><a href="/assistant-installation" class="btn">Voir ce que fait l'assistant</a></p>
-    </div>
-    <div class="s-r">
-      <ul class="cm-pts">
-        <li class="cm-pt rv" style="--i:0"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Le logement créé en discutant</b><p>Nom, adresse, capacité, prix, photos : vous répondez à quelques questions, ou vous collez le texte de votre annonce. Un bouton, et le logement est créé et prêt pour les plateformes.</p></div></li>
-        <li class="cm-pt rv" style="--i:1"><span class="cm-tick" aria-hidden="true">✓</span><div><b>La prochaine étape, pas un mode d'emploi</b><p>Il sait où en est chaque logement et vous donne la suite : quel écran, quel bouton, ce que vous verrez ensuite.</p></div></li>
-        <li class="cm-pt rv" style="--i:2"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Le lien pour le propriétaire</b><p>Vous gérez une annonce Airbnb en co-hôte&nbsp;? Il prépare le lien et le message à envoyer au propriétaire, qui autorise sans partager son mot de passe.</p></div></li>
-        <li class="cm-pt rv" style="--i:3"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Jamais de mot de passe, rien sans vous</b><p>Il ne demande ni mot de passe ni code, et ne crée rien avant votre validation.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ MIGRATION ═══ -->
-<section class="sec" id="migration">
-  <div class="wrap">
-    <div class="split">
-      <div class="s-l sec-head rv">
-        <p class="eyebrow">La migration</p>
-        <h2>Déjà équipés ailleurs ? Vos annonces ne bougent pas.</h2>
-        <p class="lede">Le vrai frein au changement, c'est la peur de tout recréer. Ici, il n'y a rien à recréer : vos annonces, vos avis et vos réservations restent sur Airbnb et Booking. On ne fait que reconnecter les calendriers.</p>
-      </div>
-      <div class="s-r">
-        <p class="mig-punch rv">Migrer ne veut pas dire déménager. <em>Rien</em> n'est supprimé, rien n'est recréé, rien n'est coupé.</p>
-        <ol class="steps">
-          <li class="rv" style="--i:0"><div><b>Ajoutez vos logements</b><p>Quelques minutes par logement : nom, adresse, codes d'accès, Wi-Fi, photos. C'est la seule saisie du processus.</p></div></li>
-          <li class="rv" style="--i:1"><div><b>Connectez les calendriers, sans rien couper</b><p>Vous collez le lien iCal Airbnb ou Booking de chaque logement : synchronisation en cinq minutes, réservations existantes importées. Votre installation actuelle continue de tourner en parallèle.</p></div></li>
-          <li class="rv" style="--i:2"><div><b>Basculez quand vous êtes prêts</b><p>Le channel manager prend le relais : disponibilités, tarifs et restrictions pilotés depuis l'app, en direct sur chaque plateforme. Vous résiliez votre ancien outil seulement une fois que tout tourne, jamais avant.</p></div></li>
-        </ol>
-      </div>
-    </div>
-    <div class="mig-facts rv">
-      <div class="mig-fact"><b>5 min</b><span>par logement pour la connexion iCal</span></div>
-      <div class="mig-fact"><b>0</b><span>annonce à recréer, avis conservés</span></div>
-      <div class="mig-fact"><b>100 %</b><span>des réservations à venir importées</span></div>
-      <div class="mig-fact"><b>0</b><span>coupure pendant la bascule</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ MANIFESTE ═══ -->
-<section class="beige">
-  <div class="wrap">
-    <p class="mark">Le logiciel coordonne. <em>Vous</em> décidez.</p>
-    <p class="sub">Chaque information est saisie une fois, au bon endroit, et tout le reste en découle.</p>
-  </div>
-</section>
-
-<!-- ═══ 04 · TARIFS ═══ -->
-<section class="sec" id="prix" style="border-top:none">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow"><span class="chap">04</span>&nbsp;Tarifs</p>
-      <h2>Au logement, dégressif, sans engagement.</h2>
-      <p class="lede">Le premier logement à 19,90&nbsp;€ TTC par mois, puis moins cher à chaque palier. Vous testez 14 jours gratuitement, sans carte bancaire : rien n'est prélevé.</p>
-    </div>
-    <div class="price-hero rv">
-      <div class="price-col"><span class="who">Hostaway</span><div class="amt">≈&nbsp;800&nbsp;€</div><span class="per">par mois pour vingt logements, sur devis (fourchette constatée en 2025)</span><div class="bar"><i style="--w:100%"></i></div></div>
-      <div class="price-col us"><span class="who">MyHostKit</span><div class="amt">198&nbsp;€</div><span class="offer-mini">14 jours d'essai gratuit</span><span class="per">par mois pour vingt logements, tout compris</span><div class="bar"><i style="--w:25%"></i></div></div>
-    </div>
-    <div class="offer-banner rv">🎁 <b>14 jours d'essai gratuit, sans carte bancaire</b>, puis sans engagement. <a href="https://app.myhostkit.com/">Créer mon compte&nbsp;→</a> ou <a href="/tarifs">voir mon tarif exact&nbsp;→</a></div>
-    <p class="rv" style="margin:-12px 0 26px;font-size:15px;line-height:1.6;color:var(--t2)">🛠️ Pas le temps de tout configurer ? Envoyez vos liens d'annonces à <a style="color:var(--gold)" href="mailto:contact@myhostkit.com?subject=Installation%20de%20mes%20logements">contact@myhostkit.com</a> : on installe vos logements pour vous sous 24 h.</p>
-    <div class="tbl-wrap grille-wrap rv">
-      <table class="grille">
-        <caption class="visually-hidden">Grille tarifaire par logement et par mois</caption>
-        <thead><tr><th scope="col">Logements</th><th scope="col">Par logement et par mois, TTC</th></tr></thead>
-        <tbody>
-          <tr><td>Le premier</td><td class="n">19,90&nbsp;€</td></tr>
-          <tr><td>Du 2ᵉ au 10ᵉ</td><td class="n">9,90&nbsp;€</td></tr>
-          <tr><td>À partir du 11ᵉ</td><td class="n">8,90&nbsp;€</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="exemples rv">
-      <div class="exemple"><b>19,90&nbsp;€</b><span>1 logement</span></div>
-      <div class="exemple"><b>99&nbsp;€</b><span>9 logements</span></div>
-      <div class="exemple"><b>198&nbsp;€</b><span>20 logements</span></div>
-      <div class="exemple"><b>465&nbsp;€</b><span>50 logements</span></div>
-    </div>
-    <p class="price-note rv">Prix TTC : TVA non applicable (art. 293 B du CGI), le prix affiché est celui que vous payez. Application gratuite pour les agents d'entretien, portail propriétaire inclus, pas de frais d'installation. Les réservations directes payées par le lien de l'app portent une commission décrite dans les <a href="/cgv">conditions générales</a> ; la caution n'en porte aucune. Déjà utilisateur ? <a href="/activer">Activez votre abonnement&nbsp;→</a></p>
-  </div>
-</section>
-
-<!-- ═══ 05 · ÉCOLES ═══ -->
-<section class="sec" id="ecoles">
-  <div class="wrap split">
-    <div class="s-l sec-head rv">
-      <p class="eyebrow"><span class="chap">05</span>&nbsp;Écoles et formateurs</p>
-      <h2>Vous formez des conciergeries ? Donnez-leur <em>votre</em> logiciel.</h2>
-      <p class="lede">Le même logiciel, sous votre nom et vos couleurs, de l'inscription à la facture. Vos élèves créent leur compte avec un code d'accès à votre marque, et vous facturez au logement équipé.</p>
-    </div>
-    <div class="s-r">
-      <ul class="cm-pts">
-        <li class="cm-pt rv" style="--i:0"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Déjà en ligne pour une académie</b><p>Une école de conciergerie accueille déjà ses élèves sous sa marque, dans l'application en ligne sur l'App Store, avec un contrat de douze mois.</p></div></li>
-        <li class="cm-pt rv" style="--i:1"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Votre marque pour vos élèves</b><p>Votre logo, vos couleurs, vos codes d'accès : vos élèves voient votre nom dans l'app.</p></div></li>
-        <li class="cm-pt rv" style="--i:2"><span class="cm-tick" aria-hidden="true">✓</span><div><b>Rien à développer, rien à héberger</b><p>Mises à jour, synchronisation, hébergement : tout est géré. Vous vous concentrez sur votre formation et votre communauté.</p></div></li>
-      </ul>
-      <p class="cm-note rv" style="margin-top:28px"><a class="btn" href="/marque-blanche">Voir l'offre marque blanche&nbsp;→</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FONDATEUR ═══ -->
-<section class="sec founder">
-  <div class="wrap founder-grid">
-    <div class="monogram rv" aria-hidden="true">RM</div>
-    <div class="rv" style="--i:1">
-      <blockquote>« On a conçu et développé MyHostKit de bout en bout : l'app, le logiciel, le channel manager. Quand vous écrivez ici, on vous lit et on vous répond nous-mêmes. Pas de commercial, pas de chatbot. »</blockquote>
-      <p class="sig">Rayane Mazouni<small>Fondateur, MyHostKit, Paris</small></p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FAQ ═══ -->
-<section class="portes" id="comprendre">
-  <div class="wrap">
-    <p class="eyebrow">Comprendre avant de choisir</p>
-    <div class="portes-grid three" style="margin-top:28px">
-      <a class="porte" href="/pms-channel-manager-crm-differences"><span class="chap">Vocabulaire</span><h2>PMS, channel manager, CRM : les différences</h2><p>Cinq outils que les éditeurs mélangent. Qui en a besoin, et ce que l'on peut ne pas acheter.</p><span class="porte-go">→</span></a>
-      <a class="porte" href="/ical-ou-channel-manager"><span class="chap">Synchronisation</span><h2>iCal ou channel manager ?</h2><p>Délai, tarifs, double réservation : ce que chaque méthode fait vraiment, et où l'iCal devient dangereux.</p><span class="porte-go">→</span></a>
-      <a class="porte" href="/commission-conciergerie-airbnb"><span class="chap">Modèle économique</span><h2>Commission de conciergerie : combien, sur quelle base</h2><p>Les pourcentages pratiqués, l'exemple chiffré, le relevé mensuel qui fait durer un mandat.</p><span class="porte-go">→</span></a>
-    </div>
-    <p style="margin-top:18px;font-size:14px;color:var(--t3)">Aussi : <a href="/logiciel-location-saisonniere" style="color:var(--gold)">logiciel de location saisonnière</a> · <a href="/double-reservation-airbnb-booking" style="color:var(--gold)">double réservation Airbnb et Booking</a> · <a href="/meilleur-logiciel-conciergerie-2026" style="color:var(--gold)">meilleur logiciel de conciergerie 2026</a> · <a href="/combien-coute-channel-manager" style="color:var(--gold)">prix des channel managers</a> · <a href="/alternative-guesty" style="color:var(--gold)">alternatives à Guesty</a> · <a href="/alternative-lodgify" style="color:var(--gold)">alternatives à Lodgify</a> · <a href="/smoobu-ou-lodgify" style="color:var(--gold)">Smoobu ou Lodgify</a></p>
-  </div>
-</section>
-<section class="sec" id="faq">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">Questions</p>
-      <h2>Les questions directes.</h2>
-    </div>
-    <div class="faq rv">
-      <details>
-        <summary>Quelles plateformes sont synchronisées ?</summary>
-        <div class="a">Airbnb, Booking et Vrbo (Abritel). Deux modes : l'import iCal, opérationnel en cinq minutes, et le channel manager par API : disponibilités, tarifs et restrictions partent en direct, et une date réservée n'est plus réservable ailleurs en quelques minutes. La connexion se fait depuis l'app, sans passer par un autre outil.</div>
-      </details>
-      <details>
-        <summary>Je suis déjà sur un autre outil. Changer, c'est risqué ?</summary>
-        <div class="a">Non, parce qu'il n'y a rien à déménager : vos annonces, vos avis et vos réservations restent sur Airbnb et Booking. Vous connectez d'abord les calendriers en iCal pendant que votre outil actuel continue de tourner, et vous ne le résiliez qu'une fois la bascule faite et vérifiée. Le développeur vous accompagne pendant la transition.</div>
-      </details>
-      <details>
-        <summary>Mes femmes de ménage doivent installer quelque chose ?</summary>
-        <div class="a">L'application, gratuite pour elles, sur leur téléphone. Elles y voient leurs missions, font leur rapport photo et reçoivent la validation. Vous pouvez aussi trouver un agent d'entretien directement dans l'app.</div>
-      </details>
-      <details>
-        <summary>Et mes propriétaires ?</summary>
-        <div class="a">Rien à installer : un lien vers leur portail, avec le calendrier de leur bien et leurs bilans. Le bilan de fin de mois se calcule à partir des réservations, avec votre commission et le ménage déduit, et s'envoie en un clic.</div>
-      </details>
-      <details>
-        <summary>Sur quels appareils ?</summary>
-        <div class="a">Le logiciel sur Mac et Windows, l'application sur iPhone, et le web sur app.myhostkit.com depuis n'importe quel navigateur. Le même compte partout. L'application Android n'existe pas encore : sur Android, ouvrez le site depuis le navigateur.</div>
-      </details>
-      <details>
-        <summary>Y a-t-il un engagement ?</summary>
-        <div class="a">Aucun. Le prix se calcule au logement et par mois, l'essai de 14 jours est gratuit et sans carte, et vous arrêtez quand vous voulez depuis votre espace. Vos données restent exportables.</div>
-      </details>
-      <details>
-        <summary>Comment sont payées les réservations directes et la caution ?</summary>
-        <div class="a">Par un lien de paiement sécurisé, sur votre propre compte de paiement. La caution est une empreinte bancaire : le montant est autorisé sur la carte du voyageur, jamais débité tant que vous ne le décidez pas, et libéré après le séjour. La caution ne porte aucune commission.</div>
-      </details>
-      <details>
-        <summary>Et si vous arrêtez l'activité demain ?</summary>
-        <div class="a">Question légitime. Vos annonces et vos réservations sont sur les plateformes, pas chez nous, et vos données s'exportent à tout moment. Les conditions de réversibilité sont écrites dans les conditions générales.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CONTACT ═══ -->
-<section class="sec" id="contact">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">Contact</p>
-      <h2>On installe vos logements pour vous, sous 24&nbsp;h.</h2>
-      <p class="lede">Sans engagement. Dites-nous qui vous êtes, combien de logements vous gérez, et collez les liens de vos annonces : on prépare votre compte avec vos biens, pas avec un compte d'exemple.</p>
-    </div>
-    <div class="contact-grid">
-      <form class="form rv" id="leadForm" novalidate>
-        <div class="f-row f-row-2">
-          <div class="f-field">
-            <label class="f-lbl" for="lf-name">Votre nom</label>
-            <input class="f-in" id="lf-name" name="name" type="text" placeholder="Prénom Nom" required autocomplete="name">
-          </div>
-          <div class="f-field">
-            <label class="f-lbl" for="lf-email">Email</label>
-            <input class="f-in" id="lf-email" name="email" type="email" placeholder="vous@exemple.fr" required autocomplete="email">
-          </div>
-        </div>
-        <div class="f-row f-row-2">
-          <div class="f-field">
-            <label class="f-lbl" for="lf-profile">Vous êtes</label>
-            <select class="f-in empty" id="lf-profile" name="profile">
-              <option value="">Choisir…</option>
-              <option>Une conciergerie</option>
-              <option>Une agence immobilière</option>
-              <option>Une école ou un organisme de formation</option>
-              <option>Autre</option>
-            </select>
-          </div>
-          <div class="f-field">
-            <label class="f-lbl" for="lf-phone">Téléphone <span class="lbl-optional">(optionnel)</span></label>
-            <input class="f-in" id="lf-phone" name="phone" type="tel" placeholder="+33 6 12 34 56 78" autocomplete="tel">
-          </div>
-        </div>
-        <div class="f-field">
-          <label class="f-lbl" for="lf-message">Votre situation en quelques mots</label>
-          <textarea class="f-in" id="lf-message" name="message" placeholder="Ex. : nous gérons douze villas dans le Var, sur Airbnb et Abritel, avec deux femmes de ménage."></textarea>
-        </div>
-        <div class="f-field">
-          <label class="f-lbl" for="lf-links">Liens de vos annonces <span class="lbl-optional">(Airbnb, Booking, Abritel, votre site…)</span></label>
-          <textarea class="f-in" id="lf-links" name="links" rows="3" placeholder="https://www.airbnb.fr/rooms/…&#10;https://www.booking.com/hotel/…"></textarea>
-          <p class="f-note" style="margin:6px 0 0;text-align:left">Pour trouver un lien : ouvrez votre annonce, touchez « Partager », puis « Copier le lien ». Un lien par ligne. Avec ces liens, on prépare vos logements sans rien vous redemander.</p>
-        </div>
-        <div class="f-hp" aria-hidden="true">
-          <label for="lf-website">Site web</label>
-          <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <div class="f-msg" id="fMsg" role="status"></div>
-        <button class="btn btn-full" id="fBtn" type="submit">Faire installer mes logements</button>
-        <p class="f-note">Réponse personnelle sous 24&nbsp;h ouvrées. Pas de séquence d'emails automatique, pas de relance insistante.<br>Ou directement : <a href="mailto:contact@myhostkit.com?subject=D%C3%A9mo%20MyHostKit">contact@myhostkit.com</a></p>
+        <p class="rassure">Gratuit. Sans carte bancaire.</p>
       </form>
-      <div class="rv" style="--i:1">
-        <ul class="after">
-          <li><span class="n" aria-hidden="true">01</span>Vous décrivez votre activité en deux minutes.</li>
-          <li><span class="n" aria-hidden="true">02</span>Réponse personnelle par mail sous 24&nbsp;h, avec vos logements déjà préparés dans le logiciel.</li>
-          <li><span class="n" aria-hidden="true">03</span>Vous testez 14 jours gratuitement (et si vous voulez, on installe vos logements pour vous sous 24 h), puis vous activez si vous continuez, sans engagement.</li>
-        </ul>
-        <div class="aside-sig">
-          <div class="monogram" aria-hidden="true">RM</div>
-          <p>Chaque message est lu par une personne de l'équipe, pas par un robot, et reçoit une vraie réponse.<br>L'équipe MyHostKit</p>
-        </div>
+
+      <p class="sans-demo"><a href="https://app.myhostkit.com/">ou essayer 14 jours sans démo</a></p>
+    </div>
+  </section>
+
+  <section class="espaces" aria-labelledby="t-espaces">
+    <div class="wrap">
+      <h2 id="t-espaces">Trois espaces, un seul logiciel</h2>
+      <div class="grille">
+        <figure class="vignette">
+          <img src="/accueil/produit-2-espace-hote.jpg" alt="Tableau de bord de l'espace hôte" loading="lazy" style="object-position:30% 30%">
+          <figcaption><strong>Espace hôte</strong><span>Airbnb, Booking et Abritel dans un seul calendrier. Bilans pour vos propriétaires.</span></figcaption>
+        </figure>
+        <figure class="vignette">
+          <img src="/accueil/produit-4-espace-menage.jpg" alt="Missions et rapport photo de l'espace ménage" loading="lazy" style="object-position:50% 30%">
+          <figcaption><strong>Espace ménage</strong><span>Une mission à chaque départ, si vous l'activez. Rapport photo de l'agent.</span></figcaption>
+        </figure>
+        <figure class="vignette">
+          <img src="/accueil/produit-1-espace-voyageur.jpg" alt="Livret d'accueil de l'espace voyageur" loading="lazy" style="object-position:15% 40%">
+          <figcaption><strong>Espace voyageur</strong><span>Livret d'accueil : Wi-Fi et consignes d'arrivée, pendant le séjour.</span></figcaption>
+        </figure>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="prix" aria-label="Prix">
+    <div class="wrap">
+      <p><b>19,90 €</b> par mois pour le 1er logement, puis <b>9,90 €</b> du 2e au 10e.</p>
+      <p class="petit">8,90 € dès le 11e. Aucun frais par utilisateur. <a href="/tarifs">Voir les tarifs</a></p>
+      <p class="noel" id="offre-noel">Noël : −50 % pendant 2 mois avec le code NOEL, jusqu'au 31 décembre.</p>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="wrap">
+      <h2 id="t-final">Essayez avec vos vrais logements</h2>
+      <p class="chapeau">14 jours gratuits. Sans carte bancaire, sans engagement.</p>
+      <div class="boutons">
+        <a class="btn btn-plein" href="https://app.myhostkit.com/">Essayer 14 jours gratuitement</a>
+        <a class="btn btn-creux" href="/demo-de-mon-logement">Voir mon logement dedans</a>
+      </div>
+      <p class="confiance">Sur iPhone, sur le web, sur Mac et Windows. Conçu et développé en France. Vu dans <a href="https://www.hospia.eu/articles/entretien-myhostkit/">Hospia</a>.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div class="foot-info">
-      <span class="logo" style="font-size:15px">MyHost<em>Kit</em></span><br>
-      © 2026 MyHostKit | SIRET 100&nbsp;324&nbsp;060&nbsp;00019<br>60 rue François 1er, 75008 Paris · Conçu et développé en France<br>Vu dans <a href="https://www.hospia.eu/articles/entretien-myhostkit/" style="color:inherit;text-decoration:underline">Hospia : notre entretien</a>
+  <div class="wrap pied">
+    <div class="pied-info">
+      <span class="logo">MyHost<em>Kit</em></span>
+      <p>© 2026 MyHostKit · SIRET 100&nbsp;324&nbsp;060&nbsp;00019<br>60 rue François 1er, 75008 Paris<br>Conçu et développé en France<br>Vu dans <a href="https://www.hospia.eu/articles/entretien-myhostkit/">Hospia : notre entretien</a></p>
     </div>
-    <div class="foot-links">
-      <a href="https://www.myhostkit.com/cgv" target="_blank" rel="noopener">CGV</a>
-      <a href="https://www.myhostkit.com/privacy" target="_blank" rel="noopener">Confidentialité</a>
-      <a href="https://www.myhostkit.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a>
-      <a href="https://apps.apple.com/fr/app/concierge-ia-myhostkit/id6767543687" target="_blank" rel="noopener">App Store</a>
-      <a href="https://www.linkedin.com/company/myhostkit-saas/" target="_blank" rel="noopener">LinkedIn</a>
+    <nav class="pied-liens" aria-label="Liens du site">
+      <a href="https://www.myhostkit.com/cgv">CGV</a>
+      <a href="https://www.myhostkit.com/privacy">Confidentialité</a>
+      <a href="https://www.myhostkit.com/mentions-legales">Mentions légales</a>
+      <a href="https://apps.apple.com/fr/app/concierge-ia-myhostkit/id6767543687">App Store</a>
+      <a href="https://www.linkedin.com/company/myhostkit-saas/">LinkedIn</a>
       <a href="/logiciel-conciergerie">Logiciel de conciergerie</a>
       <a href="/logiciel-conciergerie-nice">Conciergerie à Nice</a>
       <a href="/logiciel-conciergerie-cannes">Conciergerie à Cannes</a>
@@ -1049,7 +289,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
       <a href="/commission-conciergerie-airbnb">Commission de conciergerie</a>
       <a href="/contrat-conciergerie-airbnb-clauses">Contrat de conciergerie</a>
       <a href="/observatoire-conciergeries-2026">Observatoire des conciergeries</a>
-      <a href="/myhostkit-ou-smoobu">MyHostKit ou Smoobu</a><a href="/myhostkit-ou-guesty">MyHostKit ou Guesty</a><a href="/myhostkit-ou-lodgify">MyHostKit ou Lodgify</a>
+      <a href="/myhostkit-ou-smoobu">MyHostKit ou Smoobu</a>
+      <a href="/myhostkit-ou-guesty">MyHostKit ou Guesty</a>
+      <a href="/myhostkit-ou-lodgify">MyHostKit ou Lodgify</a>
       <a href="/myhostkit-ou-superhote">MyHostKit ou Superhote</a>
       <a href="/myhostkit-ou-hostaway">MyHostKit ou Hostaway</a>
       <a href="/a-propos">À propos</a>
@@ -1070,136 +312,14 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
       <a href="/gerer">Gérer mon abonnement</a>
       <a href="/marque-blanche">Marque blanche</a>
       <a href="/partenaire">Espace partenaire</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
-(function(){
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = matchMedia('(pointer:fine)').matches;
-
-  /* ── Barre de progression ── */
-  var sprog = document.getElementById('sprog');
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - innerHeight;
-    sprog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0).toFixed(4) + ')';
-    document.getElementById('topnav').classList.toggle('shrunk', scrollY > 24);
-  }
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  /* ── Apparitions ── */
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {rootMargin:'0px 0px -10% 0px', threshold:.12});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-
-  /* ── Menu mobile ── */
-  var burger = document.getElementById('burger');
-  var mnav = document.getElementById('mnav');
-  function closeMenu(){
-    burger.setAttribute('aria-expanded','false');
-    mnav.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  burger.addEventListener('click', function(){
-    var open = burger.getAttribute('aria-expanded') === 'true';
-    burger.setAttribute('aria-expanded', String(!open));
-    mnav.classList.toggle('open', !open);
-    document.body.style.overflow = open ? '' : 'hidden';
-  });
-  mnav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
-
-  /* ── Curseur lumineux ── */
-  var glow = document.getElementById('glow');
-  if (glow && fine && !reduced) {
-    var gx = 0, gy = 0, tx = 0, ty = 0, gRunning = false, gSeen = false;
-    function gLoop(){
-      var dx = tx - gx, dy = ty - gy;
-      if (Math.abs(dx) + Math.abs(dy) < .3) { gRunning = false; return; }
-      gx += dx * .18; gy += dy * .18;
-      glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
-      requestAnimationFrame(gLoop);
-    }
-    addEventListener('mousemove', function(e){
-      tx = e.clientX; ty = e.clientY;
-      if (!gSeen) { gSeen = true; gx = tx; gy = ty; glow.style.opacity = '1'; }
-      var on = e.target.closest && e.target.closest('a,button,input,summary');
-      glow.style.setProperty('--gs', on ? '1.8' : '1');
-      if (!gRunning) { gRunning = true; requestAnimationFrame(gLoop); }
-    }, {passive:true});
-  }
-
-  /* ── Formulaire ── */
-  var LEAD_ENDPOINT = 'https://illovwqvszjuasftwkxh.supabase.co/functions/v1/website-lead';
-  var form = document.getElementById('leadForm');
-  var btn = document.getElementById('fBtn');
-  var msg = document.getElementById('fMsg');
-  var sel = document.getElementById('lf-profile');
-  sel.addEventListener('change', function(){ sel.classList.toggle('empty', !sel.value); });
-  function showMsg(kind, text){
-    msg.className = 'f-msg ' + kind;
-    msg.textContent = '';
-    setTimeout(function(){ msg.textContent = text; }, 60);
-  }
-  function fieldError(field, text){
-    showMsg('ko', text);
-    field.setAttribute('aria-invalid','true');
-    field.setAttribute('aria-describedby','fMsg');
-    field.focus();
-    field.addEventListener('input', function h(){
-      field.removeAttribute('aria-invalid');
-      field.removeAttribute('aria-describedby');
-      field.removeEventListener('input', h);
-    });
-  }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var nameF = document.getElementById('lf-name'), emailF = document.getElementById('lf-email');
-    var name = nameF.value.trim(), email = emailF.value.trim();
-    if (name.length < 2) { fieldError(nameF, 'Indiquez votre nom.'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError(emailF, 'Indiquez un email valide.'); return; }
-    btn.disabled = true;
-    btn.textContent = 'Envoi en cours…';
-    msg.className = 'f-msg';
-    fetch(LEAD_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        origine: window.mhkOrigineTexte || '',
-        name: name,
-        email: email,
-        phone: document.getElementById('lf-phone').value.trim(),
-        profile: sel.value,
-        message: document.getElementById('lf-message').value.trim(),
-        links: document.getElementById('lf-links').value.trim(),
-        website: document.getElementById('lf-website').value
-      })
-    }).then(function(r){
-      if (r.ok) {
-        form.reset();
-        sel.classList.add('empty');
-        showMsg('ok', 'Message bien reçu. Vous aurez une réponse personnelle sous 24 h ouvrées, à l’adresse indiquée.');
-        btn.textContent = 'Envoyé ✓';
-      } else if (r.status === 429) {
-        showMsg('ko', 'Trop de demandes envoyées. Réessayez dans une heure ou écrivez à contact@myhostkit.com.');
-        btn.disabled = false;
-        btn.textContent = 'Faire installer mes logements';
-      } else { throw new Error('http ' + r.status); }
-    }).catch(function(){
-      showMsg('ko', 'L’envoi a échoué. Écrivez-nous directement : contact@myhostkit.com');
-      btn.disabled = false;
-      btn.textContent = 'Faire installer mes logements';
-    });
-  });
-})();
+// Offre de Noël : la ligne disparaît d'elle-même après le 31/12/2026 à minuit (heure de Paris).
+(function(){ if (Date.now() > Date.parse('2026-12-31T22:59:59Z')) { var n = document.getElementById('offre-noel'); if (n) n.remove(); } })();
 </script>
 <script src="/consent.js" defer></script>
-<script src="/noel.js" defer></script>
 </body>
 </html>

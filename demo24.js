@@ -161,6 +161,18 @@
     }
     form.elements.lien.addEventListener('input', majSup);
     form.elements.lien.addEventListener('change', majSup);
+    // Lien collé sur l'accueil (?lien=) : champ pré-rempli, puis retiré de l'adresse.
+    try {
+      var q = new URLSearchParams(location.search), pre = (q.get('lien') || '').trim();
+      if (pre) {
+        q.delete('lien');
+        history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash);
+        if (!form.elements.lien.value) { form.elements.lien.value = pre.slice(0, 500); majSup(); }
+        setTimeout(function () {
+          try { form.scrollIntoView({ block: 'start' }); form.elements.prenom.focus({ preventScroll: true }); } catch (x) {}
+        }, 0);
+      }
+    } catch (x) {}
     // Après l'envoi du code, changer une donnée renvoie à l'étape 1.
     ['prenom', 'email', 'mdp', 'lien', 'ical', 'nom', 'ville', 'pays', 'airbnb'].forEach(function (n) {
       form.elements[n].addEventListener('input', function () {
