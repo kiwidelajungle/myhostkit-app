@@ -54,7 +54,12 @@
       '.d24 .d24-sup p{grid-column:1/-1;margin:0;font-size:14px;color:var(--t2,rgba(242,237,225,.74))}' +
       '.d24 input[type=file]{padding:10px;font-size:14px}' +
       '.d24 .d24-msg a{color:var(--gold,#C7A468)}' +
-      '@media(max-width:640px){.d24 form,.d24 .d24-sup{grid-template-columns:1fr}.d24 button{justify-self:stretch}}';
+      '.d24 .d24-autres{grid-column:1/-1;display:flex;flex-direction:column;gap:14px}' +
+      '.d24 .d24-autre{display:grid;grid-template-columns:1fr 1fr auto;gap:10px 14px;align-items:end;border-left:2px solid rgba(199,164,104,.4);padding-left:14px}' +
+      '.d24 button.d24-plus,.d24 button.d24-retirer{grid-column:auto;background:none;border:0;color:var(--gold,#C7A468);text-transform:none;letter-spacing:0;font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:5px}' +
+      '.d24 button.d24-plus{grid-column:1/-1;justify-self:start}' +
+      '.d24 button.d24-retirer{padding:13px 0;font-size:14px}' +
+      '@media(max-width:640px){.d24 form,.d24 .d24-sup,.d24 .d24-autre{grid-template-columns:1fr}.d24 button{justify-self:stretch}.d24 button.d24-plus,.d24 button.d24-retirer{justify-self:start}}';
     document.head.appendChild(css);
 
     // 1) Lien sous le bouton d'essai du haut de page
@@ -89,9 +94,11 @@
         '<label class="d24-large">Même logement sur Airbnb ? (facultatif)<input name="airbnb" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500"></label>' +
       '</div>' +
       '<label class="d24-large">Lien iCal de votre calendrier (facultatif)<input name="ical" type="url" inputmode="url" placeholder="https://…ics" maxlength="1000"><span class="d24-aide">Pour voir aussi vos vraies réservations. Il se trouve dans le calendrier de votre espace hôte, à l’option «&nbsp;exporter&nbsp;» ou «&nbsp;synchroniser&nbsp;» le calendrier.</span></label>' +
+      '<div class="d24-autres"><p class="d24-aide d24-autres-note" hidden>Annonces Airbnb : lues comme la première. Booking ou Abritel : créées avec un nom provisoire, à compléter dans l’app.</p></div>' +
+      '<button type="button" class="d24-plus">+ Ajouter un autre logement</button>' +
       '<label class="d24-large d24-code">Code reçu par e-mail<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><span class="d24-aide">On vient de vous l’envoyer. Il vérifie que l’adresse est bien la vôtre (pensez aux courriers indésirables).</span></label>' +
       '<div class="d24-pot" aria-hidden="true"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
-      '<button type="submit">Créer ma démo</button>' +
+      '<button type="submit" class="d24-envoi">Créer ma démo</button>' +
       '<p class="d24-msg" role="status" aria-live="polite"></p>' +
       '<p class="d24-note">On lit seulement la page publique de votre annonce. Aucune connexion à votre compte Airbnb, Booking ou Abritel, rien n’est modifié chez eux. <a href="/privacy">Confidentialité</a>.</p>' +
       '</form>';
@@ -111,7 +118,7 @@
 
     var form = sec.querySelector('form');
     var msg = sec.querySelector('.d24-msg');
-    var btn = sec.querySelector('button');
+    var btn = sec.querySelector('button.d24-envoi');
     var sup = sec.querySelector('.d24-sup');
     var blocCode = sec.querySelector('.d24-code');
     var TXT = btn.textContent;
@@ -161,6 +168,34 @@
     }
     form.elements.lien.addEventListener('input', majSup);
     form.elements.lien.addEventListener('change', majSup);
+    // Autres logements : jusqu'à 4 de plus (5 en tout). Airbnb est lu comme le premier ;
+    // Booking et Abritel sont créés avec un nom provisoire, à compléter dans l'app.
+    var MAX_AUTRES = 4, boiteAutres = sec.querySelector('.d24-autres'), plus = sec.querySelector('.d24-plus');
+    function lignesAutres() { return Array.prototype.slice.call(boiteAutres.querySelectorAll('.d24-autre')); }
+    function renumeroter() {
+      lignesAutres().forEach(function (l, i) {
+        var n = 'Logement ' + (i + 2);
+        l.querySelectorAll('.d24-num').forEach(function (s) { s.textContent = n; });
+        l.querySelector('.d24-retirer').setAttribute('aria-label', 'Retirer le ' + n.toLowerCase());
+      });
+      plus.style.display = lignesAutres().length >= MAX_AUTRES ? 'none' : '';
+      boiteAutres.querySelector('.d24-autres-note').hidden = !lignesAutres().length;
+    }
+    function retourEtape1() { if (btn.disabled) return; if (attente) { attente = null; blocCode.classList.remove('vu'); form.elements.code.value = ''; relacher(TXT); } }
+    plus.addEventListener('click', function () {
+      if (btn.disabled || lignesAutres().length >= MAX_AUTRES) return;
+      var l = document.createElement('div');
+      l.className = 'd24-autre';
+      l.innerHTML =
+        '<label><span><span class="d24-num"></span> : lien de l’annonce</span><input class="d24-autre-lien" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500"></label>' +
+        '<label><span><span class="d24-num"></span> : lien iCal (facultatif)</span><input class="d24-autre-ical" type="url" inputmode="url" placeholder="https://…ics" maxlength="1000"></label>' +
+        '<button type="button" class="d24-retirer">Retirer</button>';
+      boiteAutres.appendChild(l);
+      l.querySelector('.d24-retirer').addEventListener('click', function () { if (btn.disabled) return; l.remove(); renumeroter(); retourEtape1(); plus.focus(); });
+      l.querySelectorAll('input').forEach(function (x) { x.addEventListener('input', retourEtape1); });
+      renumeroter(); retourEtape1();
+      l.querySelector('input').focus();
+    });
     // Lien collé sur l'accueil (?lien=) : champ pré-rempli, puis retiré de l'adresse.
     try {
       var q = new URLSearchParams(location.search), pre = (q.get('lien') || '').trim();
@@ -222,7 +257,9 @@
     // Repli : démo préparée à la main sous 24 h (jamais le mot de passe).
     function repli(prenom, email, url, raison) {
       var f = form.elements;
-      var liens = [url, avecHttps(f.airbnb.value), avecHttps(f.ical.value)].filter(Boolean).join('\n');
+      var liens = [url, avecHttps(f.airbnb.value), avecHttps(f.ical.value)].concat(
+        lignesAutres().map(function (l) { return [avecHttps(l.querySelector('.d24-autre-lien').value), avecHttps(l.querySelector('.d24-autre-ical').value)].filter(Boolean).join(' · iCal : '); })
+      ).filter(Boolean).join('\n');
       btn.disabled = true; btn.textContent = 'Envoi en cours…';
       return fetch(ENDPOINT, {
         method: 'POST',
@@ -238,7 +275,7 @@
         })
       }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
-        form.reset(); majSup(); attente = null; blocCode.classList.remove('vu');
+        form.reset(); lignesAutres().forEach(function (l) { l.remove(); }); renumeroter(); majSup(); attente = null; blocCode.classList.remove('vu');
         dire('ok', 'On n’a pas pu lire votre annonce automatiquement, ' + esc(prenom) + '. On prépare votre démo à la main&nbsp;: vous la recevez sous 24' + NB + 'h à ' + esc(email) + '. Pensez à regarder vos courriers indésirables.', true);
         btn.textContent = 'Demande envoyée';
         try { if (window.gtag) window.gtag('event', 'generate_lead', { method: 'demo_24h' }); } catch (x) {}
@@ -280,6 +317,21 @@
       if (!M[err]) return false;
       relacher(); erreur(M[err][0], M[err][1]); return true;
     }
+    // Erreur sur un des autres logements (indice renvoyé par le serveur).
+    function erreurAutre(d, autres) {
+      var a = autres[d && d.indice];
+      if (!a) return false;
+      var T = {
+        autre_lien: [a._champ, 'collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel.'],
+        autre_double: [a._champ, 'ce logement est déjà dans le formulaire.'],
+        autre_ical_double: [a._ical, 'ce lien iCal est déjà utilisé pour un autre logement.'],
+        autre_ical: [a._ical, 'ce lien iCal n’est pas reconnu (ou laissez-le vide).'],
+        autre_illisible: [a._champ, 'on n’arrive pas à lire cette annonce. Retirez-la : vous l’ajouterez dans l’app.'],
+        autre_ical_illisible: [a._ical, 'ce lien iCal ne renvoie pas de calendrier (ou laissez-le vide).']
+      }[d.error];
+      if (!T) return false;
+      relacher(); erreur(T[0], 'Logement ' + a._n + ' : ' + T[1]); return true;
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -299,6 +351,17 @@
         if (f.nom.value.trim().length < 2) return erreur(f.nom, 'Indiquez le nom de votre logement.');
         if (f.ville.value.trim().length < 2) return erreur(f.ville, 'Indiquez la ville du logement.');
       }
+      var autres = [];
+      var lignes = lignesAutres();
+      for (var j = 0; j < lignes.length; j++) {
+        var iL = lignes[j].querySelector('.d24-autre-lien'), iI = lignes[j].querySelector('.d24-autre-ical');
+        var uL = avecHttps(iL.value), uI = avecHttps(iI.value);
+        if (!uL && !uI) continue; // ligne vide : ignorée
+        var vL = lienAnnonce(uL);
+        if (vL === 'hote') return erreur(iL, 'Logement ' + (j + 2) + ' : ce lien est celui de votre espace hôte. Collez l’adresse de l’annonce publique.');
+        if (vL !== 'ok') return erreur(iL, 'Logement ' + (j + 2) + ' : collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel.');
+        autres.push({ lien: uL, ical: uI, _champ: iL, _ical: iI, _n: j + 2 });
+      }
       var code = (f.code.value || '').replace(/\D/g, '');
       if (attente && code.length !== 6) return erreur(f.code, 'Entrez le code à 6 chiffres reçu par e-mail.');
       var inv = form.querySelectorAll('[aria-invalid]'); for (var k = 0; k < inv.length; k++) inv[k].removeAttribute('aria-invalid');
@@ -308,7 +371,8 @@
         // Nom et pays tapés seulement sans lien Airbnb (sinon on lit tout sur Airbnb).
         nom_logement: autre && !bis ? f.nom.value.trim() : '', ville: autre && !bis ? f.ville.value.trim() : '',
         pays: autre && !bis ? f.pays.value : '', logements: f.nb.value, website: f.website.value,
-        os: o.os, op: o.op, oc: o.oc
+        os: o.os, op: o.op, oc: o.oc,
+        autres: autres.map(function (a) { return { lien: a.lien, ical: a.ical }; })
       };
 
       // ── Étape 1 : vérification de l'annonce et envoi du code ──
@@ -316,18 +380,19 @@
         btn.disabled = true; btn.textContent = 'Vérification…';
         dire('', 'On lit votre annonce et on vous envoie un code par e-mail.');
         corps.etape = 'code';
-        appeler(corps, 45000).then(function (res) {
+        appeler(corps, 45000 + 15000 * autres.length).then(function (res) {
           var d = res.d, err = d.error;
           if (d.ok && d.attente) {
             attente = d.attente;
             blocCode.classList.add('vu');
             relacher('Valider le code');
-            dire('ok', 'Votre logement' + (d.nom ? ' « ' + d.nom + ' »' : '') + ' est prêt à être installé. Entrez le code à 6 chiffres envoyé à ' + email + '.');
+            var nbA = (d.autres && d.autres.length) || 0;
+            dire('ok', (nbA ? 'Vos ' + (nbA + 1) + ' logements sont prêts à être installés' : 'Votre logement' + (d.nom ? ' « ' + d.nom + ' »' : '') + ' est prêt à être installé') + '. Entrez le code à 6 chiffres envoyé à ' + email + '.');
             f.code.focus();
             return;
           }
           if (res.s === 409 || err === 'deja_inscrit') { relacher(); return dire('ko', 'Un compte MyHostKit existe déjà avec cet e-mail. ' + lienConnexion('Connectez-vous') + ' (ou utilisez « mot de passe oublié »).', true); }
-          if (erreurSaisie(err)) return;
+          if (erreurAutre(d, autres) || erreurSaisie(err)) return;
           if (err === 'plafond') { relacher(); return dire('ko', 'Trop d’essais depuis cette connexion. Réessayez dans une heure, ou écrivez-nous à contact@myhostkit.com avec le lien de votre annonce.'); }
           // Annonce illisible, pays non pris en charge, envoi du code impossible, trop
           // de demandes en même temps, panne : démo préparée sous 24 h (rien n'a été créé).
@@ -343,7 +408,7 @@
       Promise.all([jetonNavigateur(), Promise.all(fichiers.map(reduire))]).then(function (r) {
         corps.etape = 'creer'; corps.attente = attente; corps.code = code;
         corps.empreinte = r[0]; corps.photos = r[1].filter(Boolean);
-        return appeler(corps, 150000);
+        return appeler(corps, 150000 + 25000 * autres.length);
       }).then(function (res) {
         var d = res.d, err = d.error;
         if (d.ok) {
@@ -351,7 +416,7 @@
           try { if (window.mhkConversion) window.mhkConversion('inscription'); } catch (x) {}
           try { if (window.gtag) window.gtag('event', 'sign_up', { method: 'demo_instantanee' }); } catch (x) {}
           if (d.acces) {
-            dire('ok', d.logement ? 'C’est prêt' + (d.nom ? ' : « ' + d.nom + ' » est dans MyHostKit' : '') + '. On vous y emmène…' : 'Votre compte est prêt. On vous y emmène…');
+            dire('ok', d.logements > 1 ? 'C’est prêt : vos ' + d.logements + ' logements sont dans MyHostKit. On vous y emmène…' : d.logement ? 'C’est prêt' + (d.nom ? ' : « ' + d.nom + ' » est dans MyHostKit' : '') + '. On vous y emmène…' : 'Votre compte est prêt. On vous y emmène…');
             setTimeout(function () { location.href = versApp({}, 'acces=' + d.acces); }, 400);
           } else {
             dire('ok', 'Votre compte est prêt. ' + lienConnexion('Connectez-vous') + ' avec votre e-mail et le mot de passe choisi.', true);
@@ -365,7 +430,7 @@
           return dire('ko', 'Ce code a expiré ou a déjà servi. Cliquez sur « ' + TXT + ' » pour en recevoir un nouveau.');
         }
         if (res.s === 409 || err === 'deja_inscrit') { relacher(); return dire('ko', 'Un compte MyHostKit existe déjà avec cet e-mail. ' + lienConnexion('Connectez-vous') + '.', true); }
-        if (erreurSaisie(err)) return;
+        if (erreurAutre(d, autres) || erreurSaisie(err)) return;
         // Trop de démos en même temps, annonce devenue illisible, compte refusé par la base : rien n'a été créé, démo sous 24 h.
         if (err === 'plafond_global' || err === 'annonce_illisible' || err === 'pays' || err === 'creation_impossible') return repli(prenom, email, url, err);
         relacher();
