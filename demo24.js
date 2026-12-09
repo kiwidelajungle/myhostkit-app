@@ -10,7 +10,11 @@
     var NB = ' ';
     var art = document.querySelector('article.art .wrap') || document.querySelector('article .wrap');
     var hero = document.querySelector('.hero-cta');
-    if (!art || !hero || document.getElementById('demo-logement')) return;
+    // Page dédiée /demo-de-mon-logement (lien de l'accueil) : le formulaire va
+    // dans #demo24-ici, sans le lien du haut ni le titre (la page a le sien).
+    var ici = document.getElementById('demo24-ici');
+    if (document.getElementById('demo-logement')) return;
+    if (!ici && (!art || !hero)) return;
 
     var css = document.createElement('style');
     css.textContent =
@@ -30,15 +34,18 @@
       '.d24 .d24-note{grid-column:1/-1;font-size:13px!important;color:var(--t3,rgba(242,237,225,.58))!important;margin:0!important;max-width:70ch}' +
       '.d24 .d24-msg{grid-column:1/-1;font-size:15px;margin:0}' +
       '.d24 .d24-msg.ok{color:#9FD3A8}.d24 .d24-msg.ko{color:#E9A193}' +
+      '.d24.d24-page{margin:28px 0 8px}.d24.d24-page h2,.d24.d24-page .d24-sous{display:none}' +
       '@media(max-width:640px){.d24 form{grid-template-columns:1fr}.d24 button{justify-self:stretch}}';
     document.head.appendChild(css);
 
     // 1) Lien sous le bouton d'essai du haut de page
+    if (!ici) {
     var lien = document.createElement('a');
     lien.className = 'd24-lien';
     lien.href = '#demo-logement';
     lien.textContent = 'Pas encore prêt ? Recevez d’abord une démo avec votre propre logement →';
     hero.appendChild(lien);
+    }
 
     // 2) Le bloc formulaire
     var sec = document.createElement('section');
@@ -55,13 +62,21 @@
       '<div class="d24-pot" aria-hidden="true"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<button type="submit">Recevoir ma démo</button>' +
       '<p class="d24-msg" role="status" aria-live="polite"></p>' +
-      '<p class="d24-note">On utilise seulement les informations publiques de votre annonce et votre e-mail, pour préparer la démo et vous l’envoyer. Aucune connexion à votre compte Airbnb, Booking ou Abritel. <a href="/privacy">Confidentialité</a>.</p>' +
+      '<p class="d24-note">On utilise seulement les informations publiques de votre annonce et votre e-mail, pour préparer la démo et vous l’envoyer. Aucune connexion à votre compte Airbnb, Booking ou Abritel. Si votre logement n\u2019est que sur Booking ou Abritel, on pourra vous demander quelques photos par e-mail. <a href="/privacy">Confidentialité</a>.</p>' +
       '</form>';
 
-    // Assez haut pour être vu sans tout lire : avant le 2e intertitre de l'article.
-    var h2s = art.querySelectorAll('h2');
-    var avant = h2s.length > 1 ? h2s[1] : (art.querySelector('.cta') || null);
-    if (avant && avant.parentNode) avant.parentNode.insertBefore(sec, avant); else art.appendChild(sec);
+    if (ici) {
+      sec.className += ' d24-page';
+      ici.appendChild(sec);
+    } else {
+      // Assez haut pour être vu sans tout lire : avant le 2e intertitre de l'article.
+      var h2s = art.querySelectorAll('h2');
+      var avant = h2s.length > 1 ? h2s[1] : (art.querySelector('.cta') || null);
+      if (avant && avant.parentNode) avant.parentNode.insertBefore(sec, avant); else art.appendChild(sec);
+    }
+    // Arrivée par un lien …#demo-logement : le bloc est ajouté après le
+    // chargement, le navigateur n'a donc pas pu y descendre tout seul.
+    if (location.hash === '#demo-logement') setTimeout(function () { sec.scrollIntoView(); }, 60);
 
     var form = sec.querySelector('form');
     var msg = sec.querySelector('.d24-msg');
@@ -72,6 +87,28 @@
       dire('ko', t); champ.setAttribute('aria-invalid', 'true'); champ.focus();
       champ.addEventListener('input', function h() { champ.removeAttribute('aria-invalid'); champ.removeEventListener('input', h); });
     }
+    // Lien d'annonce publique (09/12/2026, après relecture) : on vérifie le
+    // domaine et la forme du chemin, et on repère les liens de l'espace hôte
+    // (extranet Booking, tableau de bord Airbnb), inutilisables sans connexion.
+    function lienAnnonce(brut) {
+      var u;
+      try { u = new URL(brut); } catch (x) { return 'non'; }
+      var h = u.hostname.toLowerCase().replace(/^www\./, ''), ch = u.pathname;
+      if (/(^|\.)airbnb\.[a-z.]+$/.test(h)) {
+        if (/^\/(hosting|manage-your-space|multicalendar|users|account-settings|progress)/i.test(ch)) return 'hote';
+        return /^\/(rooms\/(plus\/)?\d+|h\/[^\/]+|slink\/[^\/]+)/i.test(ch) ? 'ok' : 'non';
+      }
+      if (h === 'abnb.me') return ch.length > 1 ? 'ok' : 'non';
+      if (/(^|\.)booking\.com$/.test(h)) {
+        if (/^(admin|account|secure|partner|join)\./.test(h) || /extranet|hoteladmin/i.test(ch)) return 'hote';
+        return /^\/(hotel\/[a-z]{2}\/[^\/]+|share-[^\/]+)/i.test(ch) ? 'ok' : 'non';
+      }
+      if (/(^|\.)(abritel\.fr|vrbo\.com|homeaway\.[a-z.]+)$/.test(h)) {
+        if (/owner|dashboard|\/p\/|login|signin/i.test(ch) && !/\d{5,}/.test(ch)) return 'hote';
+        return /\d{5,}/.test(ch) ? 'ok' : 'non';
+      }
+      return 'non';
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
@@ -79,8 +116,9 @@
       if (prenom.length < 2) return erreur(f.prenom, 'Indiquez votre prénom.');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur(f.email, 'Indiquez une adresse e-mail valide.');
       if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-      if (!/(airbnb\.[a-z.]+\/(rooms|h|slink)\/|airbnb\.[a-z.]+\/.+\d{5,}|abnb\.me\/|booking\.com\/hotel\/|abritel\.[a-z]+\/|vrbo\.com\/)/i.test(url))
-        return erreur(f.lien, 'Collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).');
+      var verdict = lienAnnonce(url);
+      if (verdict === 'hote') return erreur(f.lien, 'Ce lien est celui de votre espace hôte. Ouvrez votre annonce comme un voyageur (bouton «\u00a0Partager\u00a0» ou page publique) et collez son adresse.');
+      if (verdict !== 'ok') return erreur(f.lien, 'Collez le lien de l\u2019annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).');
       var inv = form.querySelectorAll('[aria-invalid]'); for (var k = 0; k < inv.length; k++) inv[k].removeAttribute('aria-invalid');
       btn.disabled = true; btn.textContent = 'Envoi en cours…'; dire('', '');
       fetch(ENDPOINT, {
