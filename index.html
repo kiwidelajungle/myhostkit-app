@@ -102,6 +102,13 @@
   .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .vignette{background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;margin:0}
   .vignette img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--nuit)}
+  .vignette .zoom{display:block;position:relative;cursor:zoom-in;line-height:0}
+  .vignette .zoom img{display:block}
+  .vignette .loupe{position:absolute;right:10px;bottom:10px;line-height:1;font-size:13px;font-weight:600;color:#0B1220;background:#fff;border:1px solid var(--trait);border-radius:999px;padding:6px 10px 6px 26px;box-shadow:0 2px 8px rgba(11,18,32,.12)}
+  .vignette .loupe::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-6px;border:2px solid #0B1220;border-radius:50%}
+  .vignette .loupe::after{content:"";position:absolute;left:19px;top:50%;width:2px;height:6px;margin-top:1px;background:#0B1220;transform:rotate(-45deg)}
+  .vignette .zoom:hover .loupe,.vignette .zoom:focus-visible .loupe{background:#F3EEE4}
+  .vignette .zoom:focus-visible{outline:3px solid #C7A468;outline-offset:-3px}
   .vignette figcaption{padding:18px 20px 22px}
   .vignette strong{display:block;font-family:var(--serif);font-weight:600;font-size:22px;color:var(--nuit);margin-bottom:4px}
   .vignette span{color:var(--doux);font-size:17px}
@@ -156,7 +163,11 @@
     h2{font-size:28px;margin-bottom:20px}
     .grille{grid-template-columns:1fr;gap:14px}
     .vignette{display:grid;grid-template-columns:120px 1fr;align-items:center}
+    .vignette .zoom{height:100%}
     .vignette img{height:100%;aspect-ratio:auto;min-height:120px}
+    .vignette .loupe{right:6px;bottom:6px;font-size:0;padding:0;width:28px;height:28px}
+    .vignette .loupe::before{left:7px}
+    .vignette .loupe::after{left:16px}
     .vignette figcaption{padding:14px 16px}
     .vignette strong{font-size:19px}
     .vignette span{font-size:16px}
@@ -225,15 +236,15 @@
       <h2 id="t-espaces">Trois espaces, un seul logiciel</h2>
       <div class="grille">
         <figure class="vignette">
-          <img src="/accueil/produit-2-espace-hote.jpg" alt="Tableau de bord de l'espace hôte" loading="lazy" style="object-position:30% 30%">
+          <a class="zoom" href="/accueil/produit-2-espace-hote.jpg" data-legende="Espace hôte : tableau de bord" aria-label="Agrandir la capture : Tableau de bord de l'espace hôte"><img src="/accueil/produit-2-espace-hote.jpg" alt="Tableau de bord de l'espace hôte" loading="lazy" style="object-position:30% 30%"><span class="loupe" aria-hidden="true">Agrandir</span></a>
           <figcaption><strong>Espace hôte</strong><span>Airbnb, Booking et Abritel dans un seul calendrier. Bilans pour vos propriétaires.</span></figcaption>
         </figure>
         <figure class="vignette">
-          <img src="/accueil/produit-4-espace-menage.jpg" alt="Missions et rapport photo de l'espace ménage" loading="lazy" style="object-position:50% 30%">
+          <a class="zoom" href="/accueil/produit-4-espace-menage.jpg" data-legende="Espace ménage : missions et rapport photo" aria-label="Agrandir la capture : Missions et rapport photo de l'espace ménage"><img src="/accueil/produit-4-espace-menage.jpg" alt="Missions et rapport photo de l'espace ménage" loading="lazy" style="object-position:50% 30%"><span class="loupe" aria-hidden="true">Agrandir</span></a>
           <figcaption><strong>Espace ménage</strong><span>Une mission à chaque départ, si vous l'activez. Rapport photo de l'agent.</span></figcaption>
         </figure>
         <figure class="vignette">
-          <img src="/accueil/produit-1-espace-voyageur.jpg" alt="Livret d'accueil de l'espace voyageur" loading="lazy" style="object-position:15% 40%">
+          <a class="zoom" href="/accueil/produit-1-espace-voyageur.jpg" data-legende="Espace voyageur : livret d'accueil" aria-label="Agrandir la capture : Livret d'accueil de l'espace voyageur"><img src="/accueil/produit-1-espace-voyageur.jpg" alt="Livret d'accueil de l'espace voyageur" loading="lazy" style="object-position:15% 40%"><span class="loupe" aria-hidden="true">Agrandir</span></a>
           <figcaption><strong>Espace voyageur</strong><span>Livret d'accueil : Wi-Fi et consignes d'arrivée, pendant le séjour.</span></figcaption>
         </figure>
       </div>
@@ -320,6 +331,7 @@
 // Offre de Noël : la ligne disparaît d'elle-même après le 31/12/2026 à minuit (heure de Paris).
 (function(){ if (Date.now() > Date.parse('2026-12-31T22:59:59Z')) { var n = document.getElementById('offre-noel'); if (n) n.remove(); } })();
 </script>
+<script src="/agrandir.js" defer></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
