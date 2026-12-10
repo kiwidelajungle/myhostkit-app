@@ -79,11 +79,8 @@
     sec.innerHTML =
       '<h2>Votre logement dans MyHostKit, tout de suite</h2>' +
       '<p class="d24-sous">Collez le lien de votre annonce&nbsp;: en une minute, votre logement est dans MyHostKit, avec son nom et ses photos, et vous êtes dedans. Vous voyez l’espace hôte, le suivi du ménage et l’accueil des voyageurs avec <b>votre</b> logement. C’est votre essai gratuit de 14 jours, sans carte, sans engagement.</p>' +
+      // Le lien d'annonce d'abord : c'est ce que promettent l'accueil et les annonces.
       '<form novalidate>' +
-      '<label>Prénom<input name="prenom" autocomplete="given-name" maxlength="60" required></label>' +
-      '<label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
-      '<label>Mot de passe (8 caractères minimum)<input name="mdp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>' +
-      '<label>Combien de logements gérez-vous ?<select name="nb"><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 15</option><option>16 et plus</option></select></label>' +
       '<label class="d24-large">Lien de votre annonce (Airbnb, Booking ou Abritel)<input name="lien" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500" required></label>' +
       '<div class="d24-sup">' +
         '<p>Booking et Abritel ne laissent pas lire leurs annonces automatiquement. Dites-nous en deux mots, ou collez le lien Airbnb du même logement s’il y est.</p>' +
@@ -93,9 +90,13 @@
         '<label>Photos (facultatif, jusqu’à 6)<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>' +
         '<label class="d24-large">Même logement sur Airbnb ? (facultatif)<input name="airbnb" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500"></label>' +
       '</div>' +
-      '<label class="d24-large">Lien iCal de votre calendrier (facultatif)<input name="ical" type="url" inputmode="url" placeholder="https://…ics" maxlength="1000"><span class="d24-aide">Pour voir aussi vos vraies réservations. Il se trouve dans le calendrier de votre espace hôte, à l’option «&nbsp;exporter&nbsp;» ou «&nbsp;synchroniser&nbsp;» le calendrier.</span></label>' +
       '<div class="d24-autres"><p class="d24-aide d24-autres-note" hidden>Annonces Airbnb : lues comme la première. Booking ou Abritel : créées avec un nom provisoire, à compléter dans l’app.</p></div>' +
       '<button type="button" class="d24-plus">+ Ajouter un autre logement</button>' +
+      '<label>Prénom<input name="prenom" autocomplete="given-name" maxlength="60" required></label>' +
+      '<label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
+      '<label>Mot de passe (8 caractères minimum)<input name="mdp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>' +
+      '<label>Combien de logements gérez-vous ?<select name="nb"><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 15</option><option>16 et plus</option></select></label>' +
+      '<label class="d24-large">Lien iCal de votre calendrier (facultatif)<input name="ical" type="url" inputmode="url" placeholder="https://…ics" maxlength="1000"><span class="d24-aide">Pour voir aussi vos vraies réservations. Il se trouve dans le calendrier de votre espace hôte, à l’option «&nbsp;exporter&nbsp;» ou «&nbsp;synchroniser&nbsp;» le calendrier.</span></label>' +
       '<label class="d24-large d24-code">Code reçu par e-mail<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><span class="d24-aide">On vient de vous l’envoyer. Il vérifie que l’adresse est bien la vôtre (pensez aux courriers indésirables).</span></label>' +
       '<div class="d24-pot" aria-hidden="true"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<button type="submit" class="d24-envoi">Créer ma démo</button>' +
