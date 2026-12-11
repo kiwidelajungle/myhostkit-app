@@ -59,6 +59,16 @@
       '.d24 button.d24-plus,.d24 button.d24-retirer{grid-column:auto;background:none;border:0;color:#0B1220;font-weight:600;text-transform:none;letter-spacing:0;font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:5px}' +
       '.d24 button.d24-plus{grid-column:1/-1;justify-self:start}' +
       '.d24 button.d24-retirer{padding:13px 0;font-size:14px}' +
+      '.d24 form.d24-etape0 .d24-apres,.d24 form.d24-etape0 .d24-sup,.d24 form.d24-etape0 .d24-code{display:none!important}' +
+      '.d24 .d24-apercu{scroll-margin-top:90px;grid-column:1/-1;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:#FAF7F1;border:1px solid #E6DFD2;border-radius:14px;padding:12px}' +
+      '.d24 .d24-apercu[hidden]{display:none}' +
+      '.d24 .d24-apercu img{width:150px;height:110px;object-fit:cover;border-radius:10px;display:block;background:#EFE8DC}' +
+      '.d24 .d24-apercu.sans-photo{grid-template-columns:1fr}' +
+      '.d24 .d24-apercu b{display:block;font-size:17px;color:var(--t1,#1A2233);font-weight:600;margin:0 0 4px}' +
+      '.d24 .d24-apercu span{display:block;font-size:14px;color:var(--t2,#4A5263)}' +
+      '.d24 .d24-apercu p{margin:8px 0 0;font-size:14.5px;color:#2F6B45}' +
+      '@media(max-width:640px){.d24 .d24-apercu{grid-template-columns:1fr}.d24 .d24-apercu img{width:100%;height:180px}' +
+      '}' +
       '@media(max-width:640px){.d24 form,.d24 .d24-sup,.d24 .d24-autre{grid-template-columns:1fr}.d24 button{justify-self:stretch}.d24 button.d24-plus,.d24 button.d24-retirer{justify-self:start}}';
     document.head.appendChild(css);
 
@@ -80,8 +90,9 @@
       '<h2>Votre logement dans MyHostKit, tout de suite</h2>' +
       '<p class="d24-sous">Collez le lien de votre annonce&nbsp;: en une minute, votre logement est dans MyHostKit, avec son nom et ses photos, et vous êtes dedans. Vous voyez l’espace hôte, le suivi du ménage et l’accueil des voyageurs avec <b>votre</b> logement. C’est votre essai gratuit de 14 jours, sans carte, sans engagement.</p>' +
       // Le lien d'annonce d'abord : c'est ce que promettent l'accueil et les annonces.
-      '<form novalidate>' +
+      '<form novalidate class="d24-etape0">' +
       '<label class="d24-large">Lien de votre annonce (Airbnb, Booking ou Abritel)<input name="lien" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500" required></label>' +
+      '<div class="d24-apercu" hidden aria-live="polite"></div>' +
       '<div class="d24-sup">' +
         '<p>Booking et Abritel ne laissent pas lire leurs annonces automatiquement. Dites-nous en deux mots, ou collez le lien Airbnb du même logement s’il y est.</p>' +
         '<label>Nom du logement<input name="nom" maxlength="100"></label>' +
@@ -90,16 +101,16 @@
         '<label>Photos (facultatif, jusqu’à 6)<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>' +
         '<label class="d24-large">Même logement sur Airbnb ? (facultatif)<input name="airbnb" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500"></label>' +
       '</div>' +
-      '<div class="d24-autres"><p class="d24-aide d24-autres-note" hidden>Annonces Airbnb : lues comme la première. Booking ou Abritel : créées avec un nom provisoire, à compléter dans l’app.</p></div>' +
-      '<button type="button" class="d24-plus">+ Ajouter un autre logement</button>' +
-      '<label>Prénom<input name="prenom" autocomplete="given-name" maxlength="60" required></label>' +
-      '<label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
-      '<label>Mot de passe (8 caractères minimum)<input name="mdp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>' +
-      '<label>Combien de logements gérez-vous ?<select name="nb"><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 15</option><option>16 et plus</option></select></label>' +
-      '<label class="d24-large">Lien iCal de votre calendrier (facultatif)<input name="ical" type="url" inputmode="url" placeholder="https://…ics" maxlength="1000"><span class="d24-aide">Pour voir aussi vos vraies réservations. Il se trouve dans le calendrier de votre espace hôte, à l’option «&nbsp;exporter&nbsp;» ou «&nbsp;synchroniser&nbsp;» le calendrier.</span></label>' +
+      '<label class="d24-apres">Prénom<input name="prenom" autocomplete="given-name" maxlength="60" required></label>' +
+      '<label class="d24-apres">E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
+      '<label class="d24-apres">Mot de passe (8 caractères minimum)<input name="mdp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>' +
+      '<label class="d24-apres">Combien de logements gérez-vous ?<select name="nb"><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 15</option><option>16 et plus</option></select></label>' +
+      '<label class="d24-large d24-apres">Lien iCal de votre calendrier (facultatif)<input name="ical" type="url" inputmode="url" placeholder="https://…ics" maxlength="1000"><span class="d24-aide">Pour voir aussi vos vraies réservations. Il se trouve dans le calendrier de votre espace hôte, à l’option «&nbsp;exporter&nbsp;» ou «&nbsp;synchroniser&nbsp;» le calendrier.</span></label>' +
+      '<div class="d24-autres d24-apres"><p class="d24-aide d24-autres-note" hidden>Annonces Airbnb : lues comme la première. Booking ou Abritel : créées avec un nom provisoire, à compléter dans l’app.</p></div>' +
+      '<button type="button" class="d24-plus d24-apres">+ Ajouter un autre logement</button>' +
       '<label class="d24-large d24-code">Code reçu par e-mail<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><span class="d24-aide">On vient de vous l’envoyer. Il vérifie que l’adresse est bien la vôtre (pensez aux courriers indésirables).</span></label>' +
       '<div class="d24-pot" aria-hidden="true"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
-      '<button type="submit" class="d24-envoi">Créer ma démo</button>' +
+      '<button type="submit" class="d24-envoi">Voir mon logement</button>' +
       '<p class="d24-msg" role="status" aria-live="polite"></p>' +
       '<p class="d24-note">On lit seulement la page publique de votre annonce. Aucune connexion à votre compte Airbnb, Booking ou Abritel, rien n’est modifié chez eux. <a href="/privacy">Confidentialité</a>.</p>' +
       '</form>';
@@ -122,7 +133,8 @@
     var btn = sec.querySelector('button.d24-envoi');
     var sup = sec.querySelector('.d24-sup');
     var blocCode = sec.querySelector('.d24-code');
-    var TXT = btn.textContent;
+    var TXT = 'Créer ma démo', TXT_APERCU = btn.textContent;
+    var boiteApercu = sec.querySelector('.d24-apercu');
     var attente = null;          // identifiant du code envoyé (étape 2)
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function dire(k, t, html) { msg.className = 'd24-msg ' + k; if (html) msg.innerHTML = t; else msg.textContent = t; }
@@ -130,14 +142,14 @@
       dire('ko', t); champ.setAttribute('aria-invalid', 'true'); champ.focus();
       champ.addEventListener('input', function h() { champ.removeAttribute('aria-invalid'); champ.removeEventListener('input', h); });
     }
-    function relacher(texte) { btn.disabled = false; btn.textContent = texte || (attente ? 'Valider le code' : TXT); }
+    function relacher(texte) { btn.disabled = false; btn.textContent = texte || (attente ? 'Valider le code' : form.classList.contains('d24-etape0') ? TXT_APERCU : TXT); }
     // Lien d'annonce publique : domaine et forme du chemin ; on repère les liens
     // de l'espace hôte (extranet Booking, tableau de bord Airbnb).
     function lienAnnonce(brut) {
       var u;
       try { u = new URL(brut); } catch (x) { return 'non'; }
       var h = u.hostname.toLowerCase().replace(/^www\./, ''), ch = u.pathname;
-      if (/(^|\.)airbnb\.[a-z.]+$/.test(h)) {
+      if (/(^|\.)airbnb\.(com|fr|be|ch|ca|de|es|it|pt|nl|at|ie|lu|dk|se|no|fi|pl|gr|cz|co\.uk|com\.au|co\.nz|mx|com\.mx|com\.br)$/.test(h)) {
         if (/^\/(hosting|manage-your-space|multicalendar|users|account-settings|progress)/i.test(ch)) return 'hote';
         return /^\/(rooms\/(plus\/)?\d+|h\/[^\/]+|slink\/[^\/]+)/i.test(ch) ? 'ok' : 'non';
       }
@@ -146,14 +158,14 @@
         if (/^(admin|account|secure|partner|join)\./.test(h) || /extranet|hoteladmin/i.test(ch)) return 'hote';
         return /^\/(hotel\/[a-z]{2}\/[^\/]+|share-[^\/]+)/i.test(ch) ? 'ok' : 'non';
       }
-      if (/(^|\.)(abritel\.fr|vrbo\.com|homeaway\.[a-z.]+)$/.test(h)) {
+      if (/(^|\.)(abritel\.fr|vrbo\.com|homeaway\.(com|fr|co\.uk|es|de|it|pt|com\.au))$/.test(h)) {
         if (/owner|dashboard|\/p\/|login|signin/i.test(ch) && !/\d{5,}/.test(ch)) return 'hote';
         return /\d{5,}/.test(ch) ? 'ok' : 'non';
       }
       return 'non';
     }
     function avecHttps(v) { v = (v || '').trim(); return v && !/^https?:\/\//i.test(v) ? 'https://' + v : v; }
-    function estAirbnb(url) { try { var h = new URL(url).hostname.toLowerCase(); return /(^|\.)airbnb\.[a-z.]+$/.test(h) || h === 'abnb.me'; } catch (x) { return false; } }
+    function estAirbnb(url) { try { var h = new URL(url).hostname.toLowerCase(); return /(^|\.)airbnb\.(com|fr|be|ch|ca|de|es|it|pt|nl|at|ie|lu|dk|se|no|fi|pl|gr|cz|co\.uk|com\.au|co\.nz|mx|com\.mx|com\.br)$/.test(h) || h === 'abnb.me'; } catch (x) { return false; } }
     var PAYS_BOOKING = { fr: 'FR', re: 'RE', gp: 'GP', mq: 'MQ', gf: 'GF', yt: 'YT', be: 'BE', lu: 'LU', ch: 'CH', ca: 'CA', ma: 'MA', tn: 'TN' };
     // Booking / Abritel : on demande ce qu'on ne peut pas lire ; nom et pays pré-remplis depuis un lien Booking.
     function majSup() {
@@ -205,10 +217,12 @@
         history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash);
         if (!form.elements.lien.value) { form.elements.lien.value = pre.slice(0, 500); majSup(); }
         setTimeout(function () {
-          try { form.scrollIntoView({ block: 'start' }); form.elements.prenom.focus({ preventScroll: true }); } catch (x) {}
+          try { form.scrollIntoView({ block: 'start' }); } catch (x) {}
+          apercu();
         }, 0);
       }
     } catch (x) {}
+    form.elements.lien.addEventListener('input', function () { boiteApercu.hidden = true; boiteApercu.innerHTML = ''; });
     // Après l'envoi du code, changer une donnée renvoie à l'étape 1.
     ['prenom', 'email', 'mdp', 'lien', 'ical', 'nom', 'ville', 'pays', 'airbnb'].forEach(function (n) {
       form.elements[n].addEventListener('input', function () {
@@ -276,7 +290,7 @@
         })
       }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
-        form.reset(); lignesAutres().forEach(function (l) { l.remove(); }); renumeroter(); majSup(); attente = null; blocCode.classList.remove('vu');
+        form.reset(); boiteApercu.hidden = true; boiteApercu.innerHTML = ''; lignesAutres().forEach(function (l) { l.remove(); }); renumeroter(); majSup(); attente = null; blocCode.classList.remove('vu');
         dire('ok', 'On n’a pas pu lire votre annonce automatiquement, ' + esc(prenom) + '. On prépare votre démo à la main&nbsp;: vous la recevez sous 24' + NB + 'h à ' + esc(email) + '. Pensez à regarder vos courriers indésirables.', true);
         btn.textContent = 'Demande envoyée';
         try { if (window.gtag) window.gtag('event', 'generate_lead', { method: 'demo_24h' }); } catch (x) {}
@@ -334,9 +348,58 @@
       relacher(); erreur(T[0], 'Logement ' + a._n + ' : ' + T[1]); return true;
     }
 
+    // ── Étape 0 (11/12/2026) : le lien seul. On montre le logement (nom, ville,
+    //    1re photo) avant de demander quoi que ce soit ; rien n'est créé. Puis
+    //    la suite du formulaire s'ouvre (prénom, e-mail, mot de passe, code).
+    function lienVerifie(champ) {
+      var url = avecHttps(champ.value), v = lienAnnonce(url);
+      if (v === 'hote') { erreur(champ, 'Ce lien est celui de votre espace hôte. Ouvrez votre annonce comme un voyageur (bouton « Partager » ou page publique) et collez son adresse.'); return null; }
+      if (v !== 'ok') { erreur(champ, 'Collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).'); return null; }
+      return url;
+    }
+    function ouvrirSuite(texte, cls) {
+      form.classList.remove('d24-etape0');
+      majSup();
+      btn.disabled = false; btn.textContent = TXT;
+      dire(cls || '', texte || '');
+      var cible = sup.classList.contains('vu') ? form.elements.nom : form.elements.prenom;
+      try { cible.focus({ preventScroll: true }); } catch (x) { cible.focus(); }
+      try { boiteApercu.hidden ? form.elements.lien.scrollIntoView({ block: 'start' }) : boiteApercu.scrollIntoView({ block: 'start' }); } catch (x) {}
+    }
+    function carte(d) {
+      var infos = [d.ville, d.type, d.capacite ? d.capacite + ' voyageurs' : '', d.chambres ? d.chambres + (d.chambres > 1 ? ' chambres' : ' chambre') : ''].filter(Boolean).map(esc).join(' · ');
+      boiteApercu.hidden = false;
+      boiteApercu.className = 'd24-apercu' + (d.photo ? '' : ' sans-photo');
+      boiteApercu.innerHTML = (d.photo ? '<img src="' + esc(d.photo) + '" alt="" referrerpolicy="no-referrer" loading="eager">' : '') +
+        '<div><b>' + esc(d.nom) + '</b>' + (infos ? '<span>' + infos + '</span>' : '') +
+        '<p>Votre logement est prêt à entrer dans MyHostKit' + (d.photos > 1 ? ', avec ses ' + d.photos + ' photos' : '') + '. Créez votre accès pour le voir dans l’espace hôte, le planning du ménage et l’espace voyageur.</p></div>';
+      var img = boiteApercu.querySelector('img');
+      if (img) img.onerror = function () { img.remove(); boiteApercu.className = 'd24-apercu sans-photo'; };
+      boiteApercu.hidden = false;
+    }
+    function apercu() {
+      if (btn.disabled || !form.classList.contains('d24-etape0')) return;
+      var url = lienVerifie(form.elements.lien);
+      if (!url) return;
+      form.elements.lien.removeAttribute('aria-invalid');
+      btn.disabled = true; btn.textContent = 'Lecture de votre annonce…';
+      dire('', 'On lit la page publique de votre annonce.');
+      appeler({ etape: 'apercu', lien: url }, 35000).then(function (res) {
+        var d = res.d;
+        if (d.ok && d.lu && d.nom) { carte(d); return ouvrirSuite('Annonce trouvée : « ' + d.nom + ' ». Créez votre accès ci-dessous.', 'ok'); }
+        if (d.ok) return ouvrirSuite('');            // Booking, Abritel : on décrit le logement ci-dessous
+        if (d.error === 'lien') { relacher(TXT_APERCU); return erreur(form.elements.lien, 'Collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).'); }
+        // Annonce non lue, trop d'essais, panne : la suite reste possible (installation ou démo sous 24 h).
+        ouvrirSuite('On n’a pas pu afficher votre annonce tout de suite. Complétez la suite : on installe votre logement, ou on prépare votre démo à la main sous 24' + NB + 'h.');
+      }).catch(function () {
+        ouvrirSuite('On n’a pas pu afficher votre annonce tout de suite. Complétez la suite : on installe votre logement, ou on prépare votre démo à la main sous 24' + NB + 'h.');
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (btn.disabled) return;
+      if (form.classList.contains('d24-etape0')) return apercu();
       var f = form.elements;
       var prenom = f.prenom.value.trim(), email = f.email.value.trim(), mdp = f.mdp.value;
       var url = avecHttps(f.lien.value), ical = avecHttps(f.ical.value), bis = avecHttps(f.airbnb.value);
