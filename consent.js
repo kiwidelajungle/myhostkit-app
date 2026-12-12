@@ -196,13 +196,10 @@
     if (document.getElementById('mhk-cc')) return;
     style();
     var d = document.createElement('div'); d.id = 'mhk-cc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookies');
-    // Seuls les traceurs réellement renseignés dans CFG sont cités.
-    var noms = [];
-    if (CFG.metaPixel) noms.push('Meta');
-    if (CFG.tiktokPixel) noms.push('TikTok');
-    if (CFG.linkedinPartner) noms.push('LinkedIn');
-    if (CFG.googleAds) noms.push('Google');
-    d.innerHTML = '<b>Cookies publicitaires</b><br>Avec votre accord, nous utilisons des traceurs (' + noms.join(', ') + ') pour mesurer l\'efficacité de nos publicités. Vous pouvez refuser : le site fonctionne pareil. <a href="/privacy.html#cookies">En savoir plus</a>' +
+    // 12/12/2026 : texte court, comme partout ailleurs (demande de Rayane). La finalité et le refus
+    // restent au 1er niveau ; les partenaires (Meta, TikTok, LinkedIn, Google) sont nommés dans
+    // « En savoir plus » (/privacy.html#cookies).
+    d.innerHTML = '<b>Cookies</b><br>Nous utilisons des cookies pour mesurer nos publicités. Vous pouvez les refuser, le site fonctionne pareil. <a href="/privacy.html#cookies">En savoir plus</a>' +
       '<div class="r"><button class="no" type="button">Refuser</button><button class="ok" type="button">Accepter</button></div>';
     document.body.appendChild(d);
     d.querySelector('.no').onclick = function () { ecrire(false); d.remove(); };
