@@ -60,6 +60,7 @@
       '.d24 button.d24-plus{grid-column:1/-1;justify-self:start}' +
       '.d24 button.d24-retirer{padding:13px 0;font-size:14px}' +
       '.d24 form.d24-etape0 .d24-apres,.d24 form.d24-etape0 .d24-sup,.d24 form.d24-etape0 .d24-code{display:none!important}' +
+      '.d24 input[name=lien]{scroll-margin-top:90px}' +
       '.d24 .d24-apercu{scroll-margin-top:90px;grid-column:1/-1;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:#FAF7F1;border:1px solid #E6DFD2;border-radius:14px;padding:12px}' +
       '.d24 .d24-apercu[hidden]{display:none}' +
       '.d24 .d24-apercu img{width:150px;height:110px;object-fit:cover;border-radius:10px;display:block;background:#EFE8DC}' +
@@ -164,7 +165,14 @@
       }
       return 'non';
     }
-    function avecHttps(v) { v = (v || '').trim(); return v && !/^https?:\/\//i.test(v) ? 'https://' + v : v; }
+    // 12/12/2026 : sur téléphone, « Partager » copie souvent une phrase entière
+    // (« Découvrez ce logement sur Airbnb : https://… ») ; on en garde le premier lien.
+    function avecHttps(v) {
+      v = (v || '').trim();
+      var m = v.match(/https?:\/\/[^\s<>"'«»]+/i) || (/\s/.test(v) ? v.match(/(?:[a-z0-9-]+\.)*(?:airbnb|abnb|booking|abritel|vrbo|homeaway)\.[a-z.]{2,8}\/[^\s<>"'«»]*/i) : null);
+      if (m) v = m[0].replace(/[).,;:!?]+$/, '');
+      return v && !/^https?:\/\//i.test(v) ? 'https://' + v : v;
+    }
     function estAirbnb(url) { try { var h = new URL(url).hostname.toLowerCase(); return /(^|\.)airbnb\.(com|fr|be|ch|ca|de|es|it|pt|nl|at|ie|lu|dk|se|no|fi|pl|gr|cz|co\.uk|com\.au|co\.nz|mx|com\.mx|com\.br)$/.test(h) || h === 'abnb.me'; } catch (x) { return false; } }
     var PAYS_BOOKING = { fr: 'FR', re: 'RE', gp: 'GP', mq: 'MQ', gf: 'GF', yt: 'YT', be: 'BE', lu: 'LU', ch: 'CH', ca: 'CA', ma: 'MA', tn: 'TN' };
     // Booking / Abritel : on demande ce qu'on ne peut pas lire ; nom et pays pré-remplis depuis un lien Booking.
@@ -353,6 +361,7 @@
     //    la suite du formulaire s'ouvre (prénom, e-mail, mot de passe, code).
     function lienVerifie(champ) {
       var url = avecHttps(champ.value), v = lienAnnonce(url);
+      if (v === 'ok' && url !== champ.value.trim()) champ.value = url;
       if (v === 'hote') { erreur(champ, 'Ce lien est celui de votre espace hôte. Ouvrez votre annonce comme un voyageur (bouton « Partager » ou page publique) et collez son adresse.'); return null; }
       if (v !== 'ok') { erreur(champ, 'Collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).'); return null; }
       return url;

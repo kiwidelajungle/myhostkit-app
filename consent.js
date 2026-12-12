@@ -178,9 +178,12 @@
     '#mhk-cc .r{display:flex;gap:10px;margin-top:14px}' +
     '#mhk-cc button{flex:1;padding:11px 14px;border-radius:999px;font:500 14px "DM Sans",sans-serif;cursor:pointer;border:2px solid #0B1220}' +
     '#mhk-cc .no{background:transparent;color:#0B1220}#mhk-cc .ok{background:#0B1220;color:#fff}' +
-    // Petits écrans (09/12/2026) : bandeau compact pour ne pas couvrir les boutons du haut de page.
-    '@media(max-width:640px){#mhk-cc{left:8px;right:8px;bottom:8px;padding:12px 14px;font-size:12.5px;line-height:1.45;border-radius:12px}#mhk-cc b,#mhk-cc b+br{display:none}#mhk-cc .r{margin-top:8px}#mhk-cc button{padding:8px 10px;font-size:13px}}' +
-    '#mhk-cc-link{position:fixed;left:12px;bottom:10px;z-index:9998;font:400 12px "DM Sans",sans-serif;color:#4A5263;background:rgba(255,255,255,.85);border:1px solid #E6DFD2;padding:4px 10px;border-radius:999px;text-decoration:none}';
+    // Petits écrans (09/12/2026) : bandeau compact. 12/12/2026 : en HAUT de l'écran sur téléphone ;
+    // posé en bas, il recouvrait le bouton « Voir mon logement » de la page démo (Safari iPhone, Android).
+    '@media(max-width:640px){#mhk-cc{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;padding:12px 14px;font-size:12.5px;line-height:1.45;border-radius:12px}#mhk-cc b,#mhk-cc b+br{display:none}#mhk-cc .r{margin-top:8px}#mhk-cc button{padding:8px 10px;font-size:13px}}' +
+    '#mhk-cc-link{position:fixed;left:12px;bottom:10px;z-index:9998;font:400 12px "DM Sans",sans-serif;color:#4A5263;background:rgba(255,255,255,.85);border:1px solid #E6DFD2;padding:4px 10px;border-radius:999px;text-decoration:none}' +
+    // Pas de lien « Cookies » pendant que le bandeau est affiché (12/12/2026).
+    'body:has(#mhk-cc) #mhk-cc-link{display:none}';
 
   // Style injecté une seule fois, pour le bandeau comme pour le lien « Cookies »
   // (avant le 10/12/2026, le lien restait sans style une fois le choix fait).
