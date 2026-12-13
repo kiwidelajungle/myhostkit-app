@@ -83,7 +83,7 @@
     }
 
     // 2) Le bloc formulaire
-    var PAYS = [['FR', 'France'], ['RE', 'La Réunion'], ['GP', 'Guadeloupe'], ['MQ', 'Martinique'], ['GF', 'Guyane'], ['YT', 'Mayotte'], ['BE', 'Belgique'], ['LU', 'Luxembourg'], ['CH', 'Suisse'], ['CA', 'Canada (Québec)'], ['MA', 'Maroc'], ['TN', 'Tunisie']];
+    var PAYS = [['FR', 'France'], ['RE', 'La Réunion'], ['GP', 'Guadeloupe'], ['MQ', 'Martinique'], ['GF', 'Guyane'], ['YT', 'Mayotte'], ['PF', 'Polynésie française'], ['BE', 'Belgique'], ['LU', 'Luxembourg'], ['CH', 'Suisse'], ['IT', 'Italie'], ['HR', 'Croatie'], ['CA', 'Canada (Québec)'], ['BR', 'Brésil'], ['MA', 'Maroc'], ['TN', 'Tunisie']];
     var sec = document.createElement('section');
     sec.className = 'd24';
     sec.id = 'demo-logement';
@@ -174,7 +174,7 @@
       return v && !/^https?:\/\//i.test(v) ? 'https://' + v : v;
     }
     function estAirbnb(url) { try { var h = new URL(url).hostname.toLowerCase(); return /(^|\.)airbnb\.(com|fr|be|ch|ca|de|es|it|pt|nl|at|ie|lu|dk|se|no|fi|pl|gr|cz|co\.uk|com\.au|co\.nz|mx|com\.mx|com\.br)$/.test(h) || h === 'abnb.me'; } catch (x) { return false; } }
-    var PAYS_BOOKING = { fr: 'FR', re: 'RE', gp: 'GP', mq: 'MQ', gf: 'GF', yt: 'YT', be: 'BE', lu: 'LU', ch: 'CH', ca: 'CA', ma: 'MA', tn: 'TN' };
+    var PAYS_BOOKING = { fr: 'FR', re: 'RE', gp: 'GP', mq: 'MQ', gf: 'GF', yt: 'YT', pf: 'PF', be: 'BE', lu: 'LU', ch: 'CH', it: 'IT', hr: 'HR', ca: 'CA', br: 'BR', ma: 'MA', tn: 'TN' };
     // Booking / Abritel : on demande ce qu'on ne peut pas lire ; nom et pays pré-remplis depuis un lien Booking.
     function majSup() {
       var url = avecHttps(form.elements.lien.value);
