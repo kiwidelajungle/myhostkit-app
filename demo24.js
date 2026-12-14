@@ -68,6 +68,7 @@
       '.d24 .d24-apercu b{display:block;font-size:17px;color:var(--t1,#1A2233);font-weight:600;margin:0 0 4px}' +
       '.d24 .d24-apercu span{display:block;font-size:14px;color:var(--t2,#4A5263)}' +
       '.d24 .d24-apercu p{margin:8px 0 0;font-size:14.5px;color:#2F6B45}' +
+      '.d24 button.d24-lienmail{grid-column:auto;margin-top:14px}.d24 .d24-ouverture{padding:6px 0}.d24 .d24-ouv-t{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--t1,#1A2233)}.d24 .d24-ouv-s{margin:0;font-size:14.5px;color:var(--t2,#4A5263)}' +
       '@media(max-width:640px){.d24 .d24-apercu{grid-template-columns:1fr}.d24 .d24-apercu img{width:100%;height:180px}' +
       '}' +
       '@media(max-width:640px){.d24 form,.d24 .d24-sup,.d24 .d24-autre{grid-template-columns:1fr}.d24 button{justify-self:stretch}.d24 button.d24-plus,.d24 button.d24-retirer{justify-self:start}}';
@@ -218,18 +219,29 @@
       l.querySelector('input').focus();
     });
     // Lien collé sur l'accueil (?lien=) : champ pré-rempli, puis retiré de l'adresse.
+    // Lancé après l'essai d'invitation (plus bas) : un bouton de mail entre
+    // d'abord directement dans la démo ; sinon, parcours habituel.
+    var lienPre = '', depuisAccueil = false;
     try {
-      var q = new URLSearchParams(location.search), pre = (q.get('lien') || '').trim();
-      if (pre) {
-        q.delete('lien');
+      var q = new URLSearchParams(location.search);
+      lienPre = (q.get('lien') || '').trim();
+      // Formulaire de l'accueil (champ caché d=accueil) : un lien collé par un
+      // visiteur, jamais le bouton d'un mail déjà parti.
+      depuisAccueil = q.get('d') === 'accueil';
+      if (lienPre || q.has('d')) {
+        q.delete('lien'); q.delete('d');
         history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash);
-        if (!form.elements.lien.value) { form.elements.lien.value = pre.slice(0, 500); majSup(); }
-        setTimeout(function () {
-          try { form.scrollIntoView({ block: 'start' }); } catch (x) {}
-          apercu();
-        }, 0);
       }
     } catch (x) {}
+    function parcoursLien(lireTout) {
+      if (!lienPre) return;
+      if (!form.elements.lien.value) { form.elements.lien.value = lienPre.slice(0, 500); majSup(); }
+      if (!lireTout) return;
+      setTimeout(function () {
+        try { form.scrollIntoView({ block: 'start' }); } catch (x) {}
+        apercu();
+      }, 0);
+    }
     form.elements.lien.addEventListener('input', function () { boiteApercu.hidden = true; boiteApercu.innerHTML = ''; });
     // Après l'envoi du code, changer une donnée renvoie à l'étape 1.
     ['prenom', 'email', 'mdp', 'lien', 'ical', 'nom', 'ville', 'pays', 'airbnb'].forEach(function (n) {
@@ -513,6 +525,137 @@
         relacher();
         dire('ko', 'La connexion a été interrompue. Votre compte a peut-être été créé&nbsp;: ' + lienConnexion('essayez de vous connecter') + ' avec votre e-mail et le mot de passe choisi, sinon écrivez-nous à contact@myhostkit.com.', true);
       });
+    });
+
+    // ── Invitation (13/12/2026) : le bouton d'un mail fait entrer DIRECTEMENT
+    //    dans la démo, sans rien remplir. ?invitation=<jeton> (nouveaux mails),
+    //    ou, pour les mails déjà partis : ?lien=<annonce Airbnb> (lots du 13/12)
+    //    et ?utm_source=mail&utm_content=<slug> (mails villas).
+    //    La fonction demo-instantanee (étape « invitation ») crée le compte au
+    //    premier passage seulement et rend un accès à usage unique (cookie
+    //    mhk_demo_jeton : fonctionnel, posé sans attendre le bandeau cookies,
+    //    qui ne bloque rien). Pas d'invitation, expirée ou fermée : parcours
+    //    habituel (aperçu + formulaire), inchangé.
+    //    Clés anciennes (lien, utm) : jamais depuis le formulaire de l'accueil
+    //    (d=accueil) ni depuis une page de myhostkit.com, jamais sur un clic
+    //    d'annonce (gclid…), utm_content seulement avec utm_source=mail ; délai
+    //    de garde court ; la fonction n'y répond jamais « compte existant ».
+    //    Aucune conversion publicitaire n'est comptée ici (ce n'est pas un
+    //    visiteur venu d'une annonce).
+    var invJeton = '', invLien = '', invUtm = '';
+    try {
+      var qi = new URLSearchParams(location.search);
+      invJeton = (qi.get('invitation') || '').trim().slice(0, 100);
+      var interne = false;
+      try { interne = !!document.referrer && /(^|\.)myhostkit\.com$/.test(new URL(document.referrer).hostname); } catch (x) {}
+      var annonce = !!(qi.get('gclid') || qi.get('gbraid') || qi.get('wbraid') || qi.get('fbclid'));
+      if (!invJeton && !depuisAccueil && !interne && !annonce && /^\/demo-de-mon-logement(\.html)?\/?$/.test(location.pathname)) {
+        invLien = lienPre;
+        if ((qi.get('utm_source') || '').toLowerCase() === 'mail') invUtm = (qi.get('utm_content') || '').trim().slice(0, 120);
+      }
+      if (invJeton) {
+        // Le jeton ne reste ni dans l'adresse ni dans l'historique (il reste
+        // en mémoire pour « Recevoir mon lien de connexion par e-mail »).
+        qi.delete('invitation');
+        history.replaceState(null, '', location.pathname + (qi.toString() ? '?' + qi.toString() : '') + location.hash);
+      }
+    } catch (x) {}
+    var BTN_LIEN = 'Recevoir mon lien de connexion par e-mail';
+    // Lien de connexion à l'adresse de l'invitation (étape « preuve_demande ») :
+    // seulement avec le jeton du bouton, jamais une adresse tapée.
+    function boutonLien(parent) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'd24-lienmail'; b.textContent = BTN_LIEN;
+      var info = document.createElement('p'); info.className = 'd24-ouv-s'; info.setAttribute('role', 'status');
+      b.addEventListener('click', function () {
+        if (b.disabled) return;
+        b.disabled = true; b.textContent = 'Envoi en cours…';
+        appeler({ etape: 'preuve_demande', jeton: invJeton }, 20000).then(function (res) {
+          if (res.d && res.d.ok) { b.remove(); info.textContent = 'Si cette démo est à votre nom, un lien de connexion vient de partir à l’adresse de l’invitation. Ouvrez-le depuis votre boîte mail (pensez aux courriers indésirables).'; return; }
+          b.disabled = false; b.textContent = BTN_LIEN;
+          info.textContent = res.s === 429 ? 'Plusieurs liens sont déjà partis. Ouvrez le dernier reçu, ou réessayez dans une heure.' : 'L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-nous à contact@myhostkit.com.';
+        }).catch(function () { b.disabled = false; b.textContent = BTN_LIEN; info.textContent = 'L’envoi n’a pas abouti. Réessayez dans un instant.'; });
+      });
+      parent.appendChild(b); parent.appendChild(info);
+    }
+    function essayerInvitation() {
+      if (!invJeton && !invLien && !invUtm) return Promise.resolve(false);
+      var att = document.createElement('div');
+      att.className = 'd24-ouverture';
+      att.setAttribute('role', 'status');
+      att.innerHTML = '<p class="d24-ouv-t">Ouverture de votre démo…</p><p class="d24-ouv-s">On prépare votre accès, cela prend quelques secondes.</p>';
+      var titre = att.querySelector('.d24-ouv-t'), sous = att.querySelector('.d24-ouv-s');
+      // Jeton : écran d'attente tout de suite. Lien ou utm seuls : seulement
+      // si la réponse tarde, pour ne pas faire clignoter l'écran d'attente.
+      function montrer() { form.style.display = 'none'; if (!att.parentNode) sec.insertBefore(att, form); }
+      var minuteurAtt = invJeton ? (montrer(), null) : setTimeout(montrer, 500);
+      var o = origine();
+      var debut = Date.now();
+      function rendre() { if (minuteurAtt) clearTimeout(minuteurAtt); if (att.parentNode) att.parentNode.removeChild(att); form.style.display = ''; }
+      // Avec un jeton, une panne ou un plafond ne renvoie PAS sur le formulaire
+      // vide : message et bouton « Réessayer » (le visiteur n'a rien à coller).
+      function bloquer(t1, t2) {
+        if (minuteurAtt) clearTimeout(minuteurAtt);
+        montrer();
+        titre.textContent = t1; sous.textContent = t2;
+        var r = document.createElement('button');
+        r.type = 'button'; r.className = 'd24-lienmail'; r.textContent = 'Réessayer';
+        r.addEventListener('click', function () { location.reload(); });
+        att.appendChild(r);
+        return 'bloque';
+      }
+      function demander() {
+        return jetonNavigateur().then(function (emp) {
+          var corps = { etape: 'invitation', empreinte: emp, os: o.os, op: o.op, oc: o.oc };
+          if (invJeton) corps.jeton = invJeton;
+          else { if (invLien) corps.lien = avecHttps(invLien).slice(0, 600); if (invUtm) corps.utm = invUtm; }
+          // Sans jeton (le plus souvent : pas d'invitation), on n'attend pas
+          // longtemps avant le parcours habituel.
+          return appeler(corps, invJeton ? 60000 : 8000);
+        }).then(function (res) {
+          var d = res.d || {};
+          // Création en cours (autre onglet, lecture d'annonce longue) : on
+          // réessaie pendant une minute environ.
+          if (res.s === 409 && d.error === 'en_cours') {
+            if (Date.now() - debut < 60000) return new Promise(function (ok) { setTimeout(ok, 4000); }).then(demander);
+            if (invJeton) return bloquer('Votre démo se prépare encore…', 'Rechargez la page dans un instant.');
+            rendre(); return false;
+          }
+          if (d.ok && d.acces) {
+            location.replace(versApp({}, 'acces=' + d.acces));
+            return true;
+          }
+          if (invJeton && (res.s === 429 || res.s === 503 || res.s >= 500)) {
+            return bloquer(res.s === 429 ? 'Trop de tentatives.' : 'Ouverture momentanément impossible.',
+              res.s === 429 ? 'Réessayez dans quelques minutes.' : 'Réessayez dans un instant, ou écrivez-nous à contact@myhostkit.com.');
+          }
+          rendre();
+          if (d.error === 'deja_inscrit') {
+            // Adresse déjà inscrite par ailleurs (compte ordinaire) : connexion habituelle.
+            dire('ko', 'Un compte MyHostKit existe déjà avec l’adresse de cette invitation. ' + lienConnexion('Connectez-vous') + ' (ou utilisez «' + NB + 'mot de passe oublié' + NB + '»).', true);
+            return 'compte';
+          }
+          if (invJeton && d.connexion) {
+            // Démo déjà créée, bouton expiré ou fermé : lien de connexion par
+            // e-mail (le seul qui ouvre une démo pas encore confirmée).
+            dire('', (d.expiree ? 'Ce lien de démo a expiré, mais votre démo vous attend. ' : 'Cette démo est déjà à votre nom. ') + 'Recevez votre lien de connexion par e-mail, ou ' + lienConnexion('connectez-vous') + ' si vous avez choisi un mot de passe.', true);
+            var boite = document.createElement('div'); boite.style.gridColumn = '1/-1';
+            boutonLien(msg.parentNode.insertBefore(boite, msg.nextSibling));
+            return 'compte';
+          }
+          if (invJeton && (d.expiree || d.fermee)) dire('', 'Ce lien de démo a expiré. Collez le lien de votre annonce ci-dessous&nbsp;: votre logement s’ouvre dans MyHostKit en une minute.', true);
+          return false;
+        });
+      }
+      return demander().catch(function () {
+        if (invJeton) return bloquer('Ouverture momentanément impossible.', 'Vérifiez votre connexion, puis réessayez.');
+        rendre(); return false;
+      });
+    }
+    essayerInvitation().then(function (r) {
+      if (r === true || r === 'bloque') return;
+      // Compte déjà existant : lien pré-rempli, sans relancer la lecture.
+      parcoursLien(r !== 'compte');
     });
   } catch (e) {}
 })();
