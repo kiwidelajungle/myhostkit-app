@@ -90,6 +90,11 @@
       "source": "/Codage_Site_MyHostKit.html",
       "destination": "/marque-blanche",
       "permanent": true
+    },
+    {
+      "source": "/alternative-smoobu",
+      "destination": "/myhostkit-ou-smoobu",
+      "permanent": true
     }
   ]
 }

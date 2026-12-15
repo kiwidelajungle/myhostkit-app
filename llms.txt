@@ -61,7 +61,6 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 ## Comparaisons avec d'autres logiciels
 
 - [Alternative à Hostaway](https://www.myhostkit.com/alternative-hostaway)
-- [Alternative à Smoobu](https://www.myhostkit.com/alternative-smoobu)
 - [Alternative à Superhote](https://www.myhostkit.com/alternative-superhote)
 - [Alternative à Guesty](https://www.myhostkit.com/alternative-guesty)
 - [Alternative à Lodgify](https://www.myhostkit.com/alternative-lodgify)
