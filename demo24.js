@@ -92,7 +92,7 @@
     sec.id = 'demo-logement';
     sec.innerHTML =
       '<h2>Votre logement dans MyHostKit, tout de suite</h2>' +
-      '<p class="d24-sous">Collez le lien de votre annonce&nbsp;: en une minute, votre logement est dans MyHostKit, avec son nom et ses photos, et vous êtes dedans. Vous voyez l’espace hôte, le suivi du ménage et l’accueil des voyageurs avec <b>votre</b> logement. C’est votre essai gratuit de 14 jours, sans carte, sans engagement.</p>' +
+      '<p class="d24-sous">Collez le lien de votre annonce&nbsp;: en une minute, votre logement est dans MyHostKit (avec son nom et ses photos depuis Airbnb&nbsp;; depuis Booking ou Abritel, vous tapez son nom et sa ville), et vous êtes dedans. Vous voyez l’espace hôte, le suivi du ménage et l’accueil des voyageurs avec <b>votre</b> logement. C’est votre essai gratuit de 14 jours, sans carte, sans engagement.</p>' +
       // Le lien d'annonce d'abord : c'est ce que promettent l'accueil et les annonces.
       '<form novalidate class="d24-etape0">' +
       '<label class="d24-large">Lien de votre annonce (Airbnb, Booking ou Abritel)<input name="lien" type="url" inputmode="url" placeholder="https://www.airbnb.fr/rooms/…" maxlength="500" required></label>' +
@@ -178,11 +178,30 @@
       if (m) v = m[0].replace(/[).,;:!?]+$/, '');
       return v && !/^https?:\/\//i.test(v) ? 'https://' + v : v;
     }
+    // 16/12/2026 : un lien de l'espace hôte Airbnb qui porte le numéro de l'annonce
+    // (éditeur, calendrier, « manage-your-space »…) suffit : on en refait le lien
+    // public /rooms/<numéro>. Sans numéro (profil, tableau de bord) : refus, comme avant.
+    function depuisEspaceHote(url) {
+      var u;
+      try { u = new URL(url); } catch (x) { return url; }
+      if (!/(^|\.)airbnb\.(com|fr|be|ch|ca|de|es|it|pt|nl|at|ie|lu|dk|se|no|fi|pl|gr|cz|co\.uk|com\.au|co\.nz|mx|com\.mx|com\.br)$/.test(u.hostname.toLowerCase())) return url;
+      var ch = u.pathname, id = null, m;
+      m = ch.match(/^\/(?:hosting\/listings?(?:\/editor)?|hosting\/(?:multi)?calendar|manage-your-space|manage-listing|multicalendar|calendar\/single)\/(\d{3,})(?:[\/?#]|$)/i);
+      if (m) id = m[1];
+      if (!id && (m = ch.match(/^\/rooms\/(\d{3,})\/(?:edit|manage)/i))) id = m[1];
+      if (!id && /^\/(hosting|manage-your-space|manage-listing|multicalendar)(\/|$)/i.test(ch)) {
+        id = u.searchParams.get('listing_id') || u.searchParams.get('listingId') || u.searchParams.get('listing');
+        if (!/^\d{3,}$/.test(id || '')) id = null;
+      }
+      return id ? 'https://www.airbnb.fr/rooms/' + id : url;
+    }
+    // Lien d'annonce tel qu'on l'envoie : premier lien du texte collé, puis lien public.
+    function lienPublic(v) { return depuisEspaceHote(avecHttps(v)); }
     function estAirbnb(url) { try { var h = new URL(url).hostname.toLowerCase(); return /(^|\.)airbnb\.(com|fr|be|ch|ca|de|es|it|pt|nl|at|ie|lu|dk|se|no|fi|pl|gr|cz|co\.uk|com\.au|co\.nz|mx|com\.mx|com\.br)$/.test(h) || h === 'abnb.me'; } catch (x) { return false; } }
     var PAYS_BOOKING = { fr: 'FR', re: 'RE', gp: 'GP', mq: 'MQ', gf: 'GF', yt: 'YT', pf: 'PF', be: 'BE', lu: 'LU', ch: 'CH', it: 'IT', hr: 'HR', ca: 'CA', br: 'BR', ma: 'MA', tn: 'TN' };
     // Booking / Abritel : on demande ce qu'on ne peut pas lire ; nom et pays pré-remplis depuis un lien Booking.
     function majSup() {
-      var url = avecHttps(form.elements.lien.value);
+      var url = lienPublic(form.elements.lien.value);
       var autre = !!url && lienAnnonce(url) === 'ok' && !estAirbnb(url);
       sup.classList.toggle('vu', autre);
       if (!autre) return;
@@ -194,6 +213,19 @@
     }
     form.elements.lien.addEventListener('input', majSup);
     form.elements.lien.addEventListener('change', majSup);
+    // Texte de partage collé (« Regarde ce logement sur Airbnb !⏎https://… ») : le champ
+    // (type url) retire les retours à la ligne et coupe à 500 caractères ; on prend donc
+    // le texte brut au collage et on n'en garde que le premier lien.
+    form.addEventListener('paste', function (e) {
+      var c = e.target;
+      if (!c || !(c.name === 'lien' || c.name === 'airbnb' || (c.classList && c.classList.contains('d24-autre-lien')))) return;
+      var brut = (e.clipboardData && e.clipboardData.getData('text')) || '';
+      if (!/\s/.test(brut.trim())) return;   // un lien seul : collage normal
+      if (!/https?:\/\/\S|(airbnb|abnb|booking|abritel|vrbo|homeaway)\.[a-z.]{2,8}\//i.test(brut)) return;
+      e.preventDefault();
+      c.value = lienPublic(brut);
+      c.dispatchEvent(new Event('input', { bubbles: true }));
+    });
     // Autres logements : jusqu'à 4 de plus (5 en tout). Airbnb est lu comme le premier ;
     // Booking et Abritel sont créés avec un nom provisoire, à compléter dans l'app.
     var MAX_AUTRES = 4, boiteAutres = sec.querySelector('.d24-autres'), plus = sec.querySelector('.d24-plus');
@@ -299,8 +331,8 @@
     // Repli : démo préparée à la main sous 24 h (jamais le mot de passe).
     function repli(prenom, email, url, raison) {
       var f = form.elements;
-      var liens = [url, avecHttps(f.airbnb.value), avecHttps(f.ical.value)].concat(
-        lignesAutres().map(function (l) { return [avecHttps(l.querySelector('.d24-autre-lien').value), avecHttps(l.querySelector('.d24-autre-ical').value)].filter(Boolean).join(' · iCal : '); })
+      var liens = [url, lienPublic(f.airbnb.value), avecHttps(f.ical.value)].concat(
+        lignesAutres().map(function (l) { return [lienPublic(l.querySelector('.d24-autre-lien').value), avecHttps(l.querySelector('.d24-autre-ical').value)].filter(Boolean).join(' · iCal : '); })
       ).filter(Boolean).join('\n');
       btn.disabled = true; btn.textContent = 'Envoi en cours…';
       return fetch(ENDPOINT, {
@@ -379,7 +411,7 @@
     //    1re photo) avant de demander quoi que ce soit ; rien n'est créé. Puis
     //    la suite du formulaire s'ouvre (prénom, e-mail, mot de passe, code).
     function lienVerifie(champ) {
-      var url = avecHttps(champ.value), v = lienAnnonce(url);
+      var url = lienPublic(champ.value), v = lienAnnonce(url);
       if (v === 'ok' && url !== champ.value.trim()) champ.value = url;
       if (v === 'hote') { erreur(champ, 'Ce lien est celui de votre espace hôte. Ouvrez votre annonce comme un voyageur (bouton « Partager » ou page publique) et collez son adresse.'); return null; }
       if (v !== 'ok') { erreur(champ, 'Collez le lien de l’annonce publique sur Airbnb, Booking ou Abritel (la page que voient les voyageurs).'); return null; }
@@ -430,7 +462,7 @@
       if (form.classList.contains('d24-etape0')) return apercu();
       var f = form.elements;
       var prenom = f.prenom.value.trim(), email = f.email.value.trim(), mdp = f.mdp.value;
-      var url = avecHttps(f.lien.value), ical = avecHttps(f.ical.value), bis = avecHttps(f.airbnb.value);
+      var url = lienPublic(f.lien.value), ical = avecHttps(f.ical.value), bis = lienPublic(f.airbnb.value);
       if (prenom.length < 2) return erreur(f.prenom, 'Indiquez votre prénom.');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur(f.email, 'Indiquez une adresse e-mail valide.');
       if (mdp.length < 8) return erreur(f.mdp, 'Choisissez un mot de passe d’au moins 8 caractères : il vous servira à revenir dans votre compte.');
@@ -447,7 +479,7 @@
       var lignes = lignesAutres();
       for (var j = 0; j < lignes.length; j++) {
         var iL = lignes[j].querySelector('.d24-autre-lien'), iI = lignes[j].querySelector('.d24-autre-ical');
-        var uL = avecHttps(iL.value), uI = avecHttps(iI.value);
+        var uL = lienPublic(iL.value), uI = avecHttps(iI.value);
         if (!uL && !uI) continue; // ligne vide : ignorée
         var vL = lienAnnonce(uL);
         if (vL === 'hote') return erreur(iL, 'Logement ' + (j + 2) + ' : ce lien est celui de votre espace hôte. Collez l’adresse de l’annonce publique.');
