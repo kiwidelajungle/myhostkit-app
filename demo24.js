@@ -115,7 +115,8 @@
       '<label class="d24-large d24-code">Code reçu par e-mail<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><span class="d24-aide">On vient de vous l’envoyer. Il vérifie que l’adresse est bien la vôtre (pensez aux courriers indésirables).</span></label>' +
       '<div class="d24-pot" aria-hidden="true"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<button type="submit" class="d24-envoi">Voir mon logement</button>' +
-      '<p class="d24-sanslien">Pas de lien sous la main&nbsp;? <a href="https://app.myhostkit.com/">Commencer l’essai gratuit</a></p>' +
+      // Seconde porte : seulement sur la page démo (les articles ont déjà leurs boutons d'essai).
+      (/^\/demo-de-mon-logement/.test(location.pathname) ? '<p class="d24-sanslien">Pas de lien sous la main&nbsp;? <a href="https://app.myhostkit.com/">Commencer l’essai gratuit</a></p>' : '') +
       '<p class="d24-msg" role="status" aria-live="polite"></p>' +
       '<p class="d24-note">On lit seulement la page publique de votre annonce. Aucune connexion à votre compte Airbnb, Booking ou Abritel, rien n’est modifié chez eux. <a href="/privacy">Confidentialité</a>.</p>' +
       '</form>';
