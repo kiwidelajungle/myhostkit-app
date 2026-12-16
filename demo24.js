@@ -61,6 +61,8 @@
       '.d24 button.d24-retirer{padding:13px 0;font-size:14px}' +
       '.d24 form.d24-etape0 .d24-apres,.d24 form.d24-etape0 .d24-sup,.d24 form.d24-etape0 .d24-code{display:none!important}' +
       '.d24 input[name=lien]{scroll-margin-top:90px}' +
+      // Seconde porte (16/12/2026) : sans lien d'annonce, l'essai direct ; seulement à l'étape 0.
+      '.d24 .d24-sanslien{grid-column:1/-1;margin:-4px 0 0!important;font-size:14px!important;color:var(--t3,#5D6475)!important}.d24 .d24-sanslien a{color:#0B1220;font-weight:600}.d24 form:not(.d24-etape0) .d24-sanslien{display:none}' +
       '.d24 .d24-apercu{scroll-margin-top:90px;grid-column:1/-1;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:#FAF7F1;border:1px solid #E6DFD2;border-radius:14px;padding:12px}' +
       '.d24 .d24-apercu[hidden]{display:none}' +
       '.d24 .d24-apercu img{width:150px;height:110px;object-fit:cover;border-radius:10px;display:block;background:#EFE8DC}' +
@@ -113,6 +115,7 @@
       '<label class="d24-large d24-code">Code reçu par e-mail<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><span class="d24-aide">On vient de vous l’envoyer. Il vérifie que l’adresse est bien la vôtre (pensez aux courriers indésirables).</span></label>' +
       '<div class="d24-pot" aria-hidden="true"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<button type="submit" class="d24-envoi">Voir mon logement</button>' +
+      '<p class="d24-sanslien">Pas de lien sous la main&nbsp;? <a href="https://app.myhostkit.com/">Commencer l’essai gratuit</a></p>' +
       '<p class="d24-msg" role="status" aria-live="polite"></p>' +
       '<p class="d24-note">On lit seulement la page publique de votre annonce. Aucune connexion à votre compte Airbnb, Booking ou Abritel, rien n’est modifié chez eux. <a href="/privacy">Confidentialité</a>.</p>' +
       '</form>';
@@ -288,6 +291,9 @@
       return 'https://app.myhostkit.com/?' + q.join('&') + (fragment ? '#' + fragment : '');
     }
     function lienConnexion(texte) { return '<a href="' + esc(versApp({ connexion: '1' })) + '">' + texte + '</a>'; }
+    // consent.js a déjà posé l'origine sur les liens de la page avant que ce
+    // bloc n'existe : on la met ici (os=google-ads…), comme pour la connexion.
+    try { sec.querySelector('.d24-sanslien a').href = versApp({}); } catch (x) {}
 
     // Repli : démo préparée à la main sous 24 h (jamais le mot de passe).
     function repli(prenom, email, url, raison) {
