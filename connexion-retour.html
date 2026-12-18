@@ -65,9 +65,11 @@
       non_prepare: ['⚠️', 'Logement pas encore prêt',
         ["Ce logement n'est pas encore prêt à être relié. Votre conciergerie doit d'abord le préparer de son côté, puis vous renvoyer le lien."]],
       indisponible: ['⚠️', 'Connexion momentanément indisponible',
-        ["Réessayez dans quelques minutes avec le même lien : il reste valable."]],
+        ["Réessayez dans quelques minutes avec le même lien : il reste valable.",
+         "Si cela se répète, prévenez votre conciergerie."]],
       airbnb: ['⚠️', "Airbnb n'a pas répondu",
-        ["Réessayez dans quelques minutes avec le même lien : il reste valable."]]
+        ["Réessayez dans quelques minutes avec le même lien : il reste valable.",
+         "Si cela se répète, prévenez votre conciergerie."]]
     };
     var cle = q.get('e') || (q.get('r') === 'ko' ? 'ko' : (q.get('proprio') ? 'ok_proprio' : 'ok'));
     var p = PAGES[cle] || PAGES.indisponible;
