@@ -25,6 +25,7 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 
 ## Démarrer
 
+- Offre changement de logiciel : pour un hôte ou une conciergerie qui paie déjà un autre logiciel, MyHostKit est gratuit jusqu’à la fin du contrat en cours, 3 mois maximum, sur facture ou contrat. Conditions : https://www.myhostkit.com/changer-de-logiciel
 - Inscription en ligne, sans rendez-vous : essai de 14 jours sans carte bancaire sur https://app.myhostkit.com/
 - Installation faite pour vous sous 24 h : envoyer les liens de ses annonces à contact@myhostkit.com
 
