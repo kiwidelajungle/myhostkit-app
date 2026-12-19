@@ -581,7 +581,9 @@
     //    de garde court ; la fonction n'y répond jamais « compte existant ».
     //    Aucune conversion publicitaire n'est comptée ici (ce n'est pas un
     //    visiteur venu d'une annonce).
-    var invJeton = '', invLien = '', invUtm = '';
+    // &vue=voyageur (2e bouton des mails, 19/12/2026) : l'app ouvre d'abord
+    // l'espace voyageur de leur logement.
+    var invJeton = '', invLien = '', invUtm = '', invVue = '';
     try {
       var qi = new URLSearchParams(location.search);
       invJeton = (qi.get('invitation') || '').trim().slice(0, 100);
@@ -595,7 +597,8 @@
       if (invJeton) {
         // Le jeton ne reste ni dans l'adresse ni dans l'historique (il reste
         // en mémoire pour « Recevoir mon lien de connexion par e-mail »).
-        qi.delete('invitation');
+        if (qi.get('vue') === 'voyageur') invVue = '&vue=voyageur';
+        qi.delete('invitation'); qi.delete('vue');
         history.replaceState(null, '', location.pathname + (qi.toString() ? '?' + qi.toString() : '') + location.hash);
       }
     } catch (x) {}
@@ -661,7 +664,7 @@
             rendre(); return false;
           }
           if (d.ok && d.acces) {
-            location.replace(versApp({}, 'acces=' + d.acces));
+            location.replace(versApp({}, 'acces=' + d.acces + invVue));
             return true;
           }
           if (invJeton && (res.s === 429 || res.s === 503 || res.s >= 500)) {
