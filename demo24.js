@@ -642,7 +642,9 @@
         titre.textContent = t1; sous.textContent = t2;
         var r = document.createElement('button');
         r.type = 'button'; r.className = 'd24-lienmail'; r.textContent = 'Réessayer';
-        r.addEventListener('click', function () { location.reload(); });
+        // Le jeton a été retiré de l'adresse : on le remet (un simple
+        // rechargement renvoyait sur le formulaire vide, corrigé le 26/12/2026).
+        r.addEventListener('click', function () { location.replace(location.pathname + '?invitation=' + encodeURIComponent(invJeton) + invVue); });
         att.appendChild(r);
         return 'bloque';
       }
@@ -660,7 +662,7 @@
           // réessaie pendant une minute environ.
           if (res.s === 409 && d.error === 'en_cours') {
             if (Date.now() - debut < 60000) return new Promise(function (ok) { setTimeout(ok, 4000); }).then(demander);
-            if (invJeton) return bloquer('Votre démo se prépare encore…', 'Rechargez la page dans un instant.');
+            if (invJeton) return bloquer('Votre démo se prépare encore…', 'Réessayez dans un instant.');
             rendre(); return false;
           }
           if (d.ok && d.acces) {
@@ -668,21 +670,25 @@
             return true;
           }
           if (invJeton && (res.s === 429 || res.s === 503 || res.s >= 500)) {
-            return bloquer(res.s === 429 ? 'Trop de tentatives.' : 'Ouverture momentanément impossible.',
+            return bloquer('Ouverture momentanément impossible.',
               res.s === 429 ? 'Réessayez dans quelques minutes.' : 'Réessayez dans un instant, ou écrivez-nous à contact@myhostkit.com.');
+          }
+          if (invJeton && d.connexion) {
+            // Démo déjà créée, bouton expiré ou fermé : lien de connexion par
+            // e-mail (le seul qui ouvre une démo pas encore confirmée). Affiché
+            // à la place de l'attente, sans le formulaire « collez votre
+            // annonce » (26/12/2026).
+            if (minuteurAtt) clearTimeout(minuteurAtt);
+            montrer();
+            titre.textContent = d.expiree ? 'Ce lien de démo a expiré, mais votre démo vous attend.' : 'Cette démo est déjà à votre nom.';
+            sous.innerHTML = 'Recevez votre lien de connexion par e-mail, ou ' + lienConnexion('connectez-vous') + ' si vous avez choisi un mot de passe.';
+            boutonLien(att);
+            return 'bloque';
           }
           rendre();
           if (d.error === 'deja_inscrit') {
             // Adresse déjà inscrite par ailleurs (compte ordinaire) : connexion habituelle.
             dire('ko', 'Un compte MyHostKit existe déjà avec l’adresse de cette invitation. ' + lienConnexion('Connectez-vous') + ' (ou utilisez «' + NB + 'mot de passe oublié' + NB + '»).', true);
-            return 'compte';
-          }
-          if (invJeton && d.connexion) {
-            // Démo déjà créée, bouton expiré ou fermé : lien de connexion par
-            // e-mail (le seul qui ouvre une démo pas encore confirmée).
-            dire('', (d.expiree ? 'Ce lien de démo a expiré, mais votre démo vous attend. ' : 'Cette démo est déjà à votre nom. ') + 'Recevez votre lien de connexion par e-mail, ou ' + lienConnexion('connectez-vous') + ' si vous avez choisi un mot de passe.', true);
-            var boite = document.createElement('div'); boite.style.gridColumn = '1/-1';
-            boutonLien(msg.parentNode.insertBefore(boite, msg.nextSibling));
             return 'compte';
           }
           if (invJeton && (d.expiree || d.fermee)) dire('', 'Ce lien de démo a expiré. Collez le lien de votre annonce ci-dessous&nbsp;: votre logement s’ouvre dans MyHostKit en une minute.', true);
