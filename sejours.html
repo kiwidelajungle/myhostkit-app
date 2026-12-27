@@ -175,6 +175,9 @@
         var raison = p.reason === 'capacity' ? 'Trop petit pour ' + gv.value + ' voyageurs'
           : p.reason === 'min_stay' ? 'Séjour minimum de ' + (p.min_stay || 2) + ' nuits sur ces dates'
           : p.reason === 'closed' ? 'Fermé sur ces dates'
+          : p.reason === 'delai' ? (p.premiere_arrivee && /^\d{4}-\d{2}-\d{2}$/.test(p.premiere_arrivee)
+              ? 'Première arrivée possible le ' + p.premiere_arrivee.split('-').reverse().join('/')
+              : 'Arrivée trop proche pour ce logement')
           : 'Déjà réservé sur ces dates';
         e = el('div', 'etat non', raison);
       } else {

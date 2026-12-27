@@ -256,6 +256,8 @@
             .then(function(qd){
               if (ci.value !== qci || co.value !== qco) return; /* dates changées entre-temps */
               if (!qd || !qd.ok) return;
+              /* Arrivée trop proche : délai minimum posé par l'hôte. */
+              if (qd.delai_ok === false && qd.message) { warn.textContent = String(qd.message); warn.style.display = 'block'; est.textContent = ''; ferme[qci + '|' + qco] = true; return; }
               /* Période fermée par l'hôte dans son calendrier (sans réservation). */
               if (qd.closed === true) { warn.style.display = 'block'; est.textContent = ''; ferme[qci + '|' + qco] = true; return; }
               if (qd.min_stay_ok === false) {
@@ -299,6 +301,7 @@
           if (x.j && x.j.ok) { f.style.display = 'none'; success.style.display = 'block'; window.scrollTo(0, 0); return; }
           go.disabled = false; go.textContent = 'Envoyer ma demande';
           if (x.j && x.j.error === 'dates_unavailable') { warn.style.display = 'block'; }
+          else if (x.j && x.j.error === 'delai_reservation') { warn.textContent = x.j.message ? String(x.j.message) : 'Ce logement ne se réserve pas aussi près de l\'arrivée — choisissez une date plus lointaine.'; warn.style.display = 'block'; }
           else if (x.j && x.j.error === 'min_stay') { warn.textContent = 'Séjour minimum de ' + (x.j.min_stay || 2) + ' nuits sur ces dates.'; warn.style.display = 'block'; }
           else if (x.j && x.j.error === 'too_many_requests') { alert('Trop de demandes pour ce logement aujourd\'hui — réessayez demain.'); }
           else if (x.j && (x.j.error === 'past_dates' || x.j.error === 'invalid_dates')) { warn.textContent = 'Vérifiez vos dates : l\'arrivée doit être aujourd\'hui ou plus tard, le séjour entre 1 et 60 nuits.'; warn.style.display = 'block'; }
