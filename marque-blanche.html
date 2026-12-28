@@ -887,7 +887,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
           <button class="sw" type="button" style="background:#1F3A5F" data-c="#1F3A5F" data-ink="#1F3A5F" aria-pressed="false" aria-label="Bleu marine"></button>
           <button class="sw" type="button" style="background:#7A3B3B" data-c="#7A3B3B" data-ink="#7A3B3B" aria-pressed="false" aria-label="Bordeaux"></button>
         </div>
-        <div class="cfg-cta">
+        <div class="cfg-cta" style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="/ma-marque" class="btn btn-full js-voir" id="cfgVoir">Voir mon logiciel à mon nom</a>
           <button type="button" class="btn" id="cfgCta">Recevoir cette maquette à mon nom</button>
         </div>
       </div>
@@ -925,8 +926,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 46px}
       <div class="price-col"><span class="who">1 logement</span><div class="amt">19,90&nbsp;€</div><span class="per">par mois, tarif public direct</span><div class="bar"><i style="--w:10%"></i></div></div>
       <div class="price-col us"><span class="who">20 logements</span><div class="amt">198&nbsp;€</div><span class="offer-mini">14 jours d'essai gratuit</span><span class="per">par mois, tarif public direct (19,90&nbsp;€ le premier logement, dégressif ensuite). Le tarif partenaire&nbsp;: 40&nbsp;% de moins.</span><div class="bar"><i style="--w:100%"></i></div></div>
     </div>
-    <div class="offer-banner rv">🎁 <b>14 jours d'essai gratuit</b> à toute conciergerie : testez tout dans l'app, sans carte bancaire et sans engagement. <a href="/activer">Commencer&nbsp;→</a></div>
-    <p class="price-note rv">Tarif public direct : 19,90&nbsp;€ pour le premier logement puis 9,90&nbsp;€ et 8,90&nbsp;€ par logement selon la taille du parc, par mois, <b>14 jours d'essai gratuit</b> · gratuit pour les agents d'entretien, sans commission sur les ménages. En tant que partenaire, chaque logement vous revient 40&nbsp;% moins cher qu'au tarif public (11,90&nbsp;€, 5,90&nbsp;€ puis 5,30&nbsp;€), sans forfait pour le pack Marque, et vous revendez au prix que vous choisissez. <a class="lnk" href="/packs-marque-blanche">Voir les 3 packs&nbsp;→</a><br>Déjà utilisateur de l'app&nbsp;? <a class="lnk" href="/activer">Activez votre abonnement&nbsp;→</a></p>
+    <div class="offer-banner rv"><span>🎁 <b>14 jours d'essai gratuit</b> à toute conciergerie&nbsp;: testez tout dans l'app, sans carte bancaire et sans engagement. Partenaire&nbsp;: <b>1<sup>er</sup> mois offert</b> si vous activez avant le 31&nbsp;janvier&nbsp;2027, <a href="/ma-marque" class="js-voir">voir mon logiciel à mon nom&nbsp;→</a></span> <a href="/activer">Commencer&nbsp;→</a></div>
+    <p class="price-note rv">Tarif public direct&nbsp;: 19,90&nbsp;€ pour le premier logement puis 9,90&nbsp;€ et 8,90&nbsp;€ par logement selon la taille du parc, par mois, <b>14 jours d'essai gratuit</b> · gratuit pour les agents d'entretien, sans commission sur les ménages. En tant que partenaire, chaque logement vous revient 40&nbsp;% moins cher qu'au tarif public (11,90&nbsp;€, 5,90&nbsp;€ puis 5,30&nbsp;€), sans forfait pour le pack Marque, et vous revendez au prix que vous choisissez. Le tarif partenaire vaut pour les comptes de vos clients&nbsp;; votre propre parc reste au tarif public. <a class="lnk" href="/packs-marque-blanche">Voir les 3 packs&nbsp;→</a><br>Déjà utilisateur de l'app&nbsp;? <a class="lnk" href="/activer">Activez votre abonnement&nbsp;→</a></p>
     <div class="tbl-wrap rv">
       <table>
         <caption class="visually-hidden">Ce que comprend votre marque</caption>
@@ -1313,9 +1314,18 @@ document.documentElement.classList.add('js');
   var phBrand = document.getElementById('phBrand');
   var phoneScr = document.getElementById('phoneScr');
   var cfgColor = 'Or';
+  // Les liens vers /ma-marque emportent le nom et la couleur choisis ici.
+  function majVoir(){
+    var n = brandIn.value.trim(), sw = document.querySelector('.cfg-swatches .sw[aria-pressed=true]');
+    var qs = [];
+    if (n) qs.push('nom=' + encodeURIComponent(n));
+    if (sw && sw.dataset.c) qs.push('couleur=' + sw.dataset.c.slice(1));
+    document.querySelectorAll('a.js-voir').forEach(function(a){ a.href = '/ma-marque' + (qs.length ? '?' + qs.join('&') : ''); });
+  }
   if (brandIn) {
     brandIn.addEventListener('input', function(){
       phBrand.textContent = brandIn.value.trim() || 'Maison Rivière';
+      majVoir();
     });
     document.querySelectorAll('.sw').forEach(function(sw){
       sw.addEventListener('click', function(){
@@ -1324,6 +1334,7 @@ document.documentElement.classList.add('js');
         phoneScr.style.setProperty('--accv', sw.dataset.c);
         phoneScr.style.setProperty('--acc', sw.dataset.ink);
         cfgColor = sw.getAttribute('aria-label');
+        majVoir();
       });
     });
     document.getElementById('cfgCta').addEventListener('click', function(){
