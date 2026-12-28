@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double réservation Airbnb Booking : testez vos calendriers | MyHostKit</title>
+<meta name="description" content="Vos calendriers Airbnb, Booking et Abritel se chevauchent-ils ? Collez vos liens iCal : on compare les 12 prochains mois et on montre les dates à risque. Gratuit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.myhostkit.com/test-calendriers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyHostKit">
+<meta property="og:title" content="Double réservation Airbnb Booking : testez vos calendriers | MyHostKit">
+<meta property="og:description" content="Vos calendriers Airbnb, Booking et Abritel se chevauchent-ils ? Collez vos liens iCal : on compare les 12 prochains mois et on montre les dates à risque. Gratuit.">
+<meta property="og:url" content="https://www.myhostkit.com/test-calendriers">
+<meta property="og:image" content="https://www.myhostkit.com/og-3en1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"MyHostKit","alternateName":"My Host Kit","description":"Logiciel français de gestion de location saisonnière pour les hôtes, les gîtes, les conciergeries et les agences : synchronisation Airbnb, Booking et Abritel, planning des ménages avec rapport photo, bilans propriétaires, espace voyageur.","url":"https://www.myhostkit.com/","logo":"https://www.myhostkit.com/logo-512.png","email":"contact@myhostkit.com","sameAs":["https://www.linkedin.com/company/myhostkit-saas/","https://apps.apple.com/fr/app/concierge-ia-myhostkit/id6767543687","https://www.facebook.com/myhostkit","https://www.hospia.club/marques/logiciels-de-gestion/myhostkit/"],"address":{"@type":"PostalAddress","streetAddress":"60 rue François 1er","postalCode":"75008","addressLocality":"Paris","addressCountry":"FR"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:ital,opsz,wght@0,9..40,300..500;1,9..40,300..500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:ital,opsz,wght@0,9..40,300..500;1,9..40,300..500&family=IBM+Plex+Mono:wght@400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:ital,opsz,wght@0,9..40,300..500;1,9..40,300..500&family=IBM+Plex+Mono:wght@400&display=swap"></noscript>
+<style>
+/* ═══════════ MINUIT & CHAMPAGNE ═══════════ */
+:root{
+  --bg:#FAF7F1;--bg2:#FFFFFF;--bg3:#F3EEE4;
+  --t1:#1A2233;--t2:#4A5263;--t3:#5D6475;
+  --gold:#7A5C24;--gold40:rgba(122,92,36,.4);--gold15:rgba(122,92,36,.2);--gold08:rgba(199,164,104,.1);
+  --line:#E6DFD2;
+  --beige:#F0EAE0;--navy:#16253C;
+  --cream:#FAF7F1;--ink:#1C2B45;--ink-soft:rgba(28,43,69,.55);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:'Fraunces',Georgia,serif;--sans:'DM Sans','Helvetica Neue',sans-serif;--mono:'IBM Plex Mono',monospace;
+  --track-tight:.14em;--track-wide:.22em;
+  --r-device:26px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--bg);color:var(--t1);line-height:1.65;font-size:16.5px;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:#fff}
+body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.028;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(22px,5vw,48px)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--gold);color:#fff;padding:12px 20px;font-size:14px;text-decoration:none}
+.skip:focus{left:0}
+
+h1,h2,h3{font-family:var(--serif);font-weight:340;font-variation-settings:'opsz' 100;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h1 em,h2 em{font-style:italic;font-weight:320;color:var(--gold)}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:var(--track-wide);color:var(--gold);font-weight:400;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--gold40);flex-shrink:0}
+.chap{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:15px;letter-spacing:.02em}
+
+.btn{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:var(--sans);font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:var(--track-tight);padding:17px 36px;text-decoration:none;cursor:pointer;transition:background .35s ease,color .35s ease;text-align:center}
+.btn:hover{background:var(--gold);color:#fff}
+.btn-full{background:var(--gold);color:#fff}
+.btn-full:hover{background:#6F5524;border-color:#6F5524;color:#fff}
+.lnk{color:var(--t2);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--gold40);transition:color .3s;font-size:14.5px}
+.lnk:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ═══════════ NAV ═══════════ */
+.nav{position:fixed;top:0;inset-inline:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px clamp(22px,5vw,48px);transition:padding .35s ease,background .35s ease,border-color .35s ease;border-bottom:1px solid transparent}
+.nav.shrunk{padding-block:12px;background:rgba(250,247,241,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.logo{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--t1);text-decoration:none;letter-spacing:-.01em}
+.logo em{font-style:italic;color:var(--gold)}
+.nav-links{display:none;gap:34px;list-style:none}
+.nav-links a{white-space:nowrap;font-size:13.5px;color:var(--t3);text-decoration:none;letter-spacing:.02em;transition:color .3s}
+.nav-links a:hover{color:var(--t1)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-login{display:none;font-size:13.5px;letter-spacing:.01em;text-decoration:none;color:inherit;opacity:.72}
+.nav-login:hover{opacity:1}
+.nav .btn{padding:11px 22px;font-size:11.5px}
+.nav .btn.nav-cta{display:none}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:none;border:1px solid var(--line);cursor:pointer;padding:0 11px}
+.burger span{display:block;height:1px;background:var(--t1);transition:transform .3s var(--ease),opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:99;background:rgba(250,247,241,.98);display:none;flex-direction:column;justify-content:center;padding:90px clamp(22px,8vw,60px) 40px}
+.mnav.open{display:flex}
+.mnav a{font-family:var(--serif);font-size:clamp(26px,7vw,34px);font-weight:340;color:var(--t1);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav a:hover{color:var(--gold)}
+.mnav .btn{margin-top:34px;font-size:13px}
+@media(min-width:1240px){
+  .nav-links{display:flex}
+  .nav .btn.nav-cta{display:inline-block}
+  .nav-login{display:inline-block}
+  .burger,.mnav{display:none}
+}
+
+
+/* tableau */
+.tbl-wrap{overflow-x:auto;margin-top:clamp(40px,6vw,64px);border:1px solid var(--line)}
+/* ═══════════ FAQ ═══════════ */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font-size:16px;font-weight:400;color:var(--t1)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:22px;color:var(--gold);font-weight:300;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq .a{padding:0 0 26px;color:var(--t2);font-size:14.5px;max-width:62ch;line-height:1.75;text-wrap:pretty}
+
+
+/* ═══════════ FOOTER ═══════════ */
+footer{border-top:1px solid var(--line);padding:40px 0 46px}
+.foot{display:flex;flex-direction:column;gap:22px}
+.foot-info{font-size:12px;color:var(--t3);line-height:1.8}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{font-size:12.5px;color:var(--t3);text-decoration:none;transition:color .3s}
+.foot-links a:hover{color:var(--gold)}
+@media(min-width:768px){.foot{flex-direction:row;justify-content:space-between;align-items:center}}
+
+
+/* ═══ grille ═══ */
+.grille{width:100%;border-collapse:collapse;font-size:14.5px}
+.grille th,.grille td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);color:var(--t2)}
+.grille th{font-size:11px;text-transform:uppercase;letter-spacing:var(--track-wide);color:var(--t3);font-weight:400}
+.grille td.n{font-family:var(--serif);font-size:20px;color:var(--t1);white-space:nowrap}
+table.grille{min-width:0}
+.grille th{white-space:normal}
+.tbl-wrap .grille th{white-space:nowrap}
+
+/* ═══ pages guides ═══ */
+.art{padding:120px 0 80px}
+.art .wrap{max-width:860px}
+.art h1{font-size:clamp(32px,5vw,52px);max-width:22ch;margin:18px 0 22px}
+.art .lede{color:var(--t2);font-size:17px;line-height:1.7;max-width:60ch}
+.art h2{font-size:clamp(24px,3.4vw,32px);margin:56px 0 18px;max-width:26ch}
+.art h3{font-family:var(--sans);font-weight:500;font-size:17px;margin:30px 0 10px;color:var(--t1)}
+.art p{color:var(--t2);font-size:16px;line-height:1.75;margin:0 0 16px;max-width:66ch}
+.art ul,.art ol{color:var(--t2);font-size:16px;line-height:1.75;margin:0 0 18px 22px;max-width:64ch}
+.art li{margin-bottom:8px}
+.art a{color:var(--gold)}
+.art .grille{margin:18px 0 28px}
+.art .cta{border:1px solid var(--gold40);background:linear-gradient(120deg,rgba(199,164,104,.12),rgba(199,164,104,.03));padding:28px;margin:48px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.art .cta p{margin:0;max-width:44ch}
+.art .meta{font-size:12px;color:var(--t3);letter-spacing:.04em}
+.art .faq{margin-top:20px}
+.art .faq summary{font-size:16px}
+.art .faq .a{font-size:15px}
+.art .related{margin-top:60px;border-top:1px solid var(--line);padding-top:26px}
+.art .related a{display:block;color:var(--t2);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.art .related a:hover{color:var(--gold)}
+.art a.btn-full{color:#fff}
+.art .hero-cta{margin:28px 0 8px}
+.art .hero-cta p{margin:10px 0 0;font-size:13px;color:var(--t3)}
+@media(max-width:899px){.art .hero-cta .btn{display:block;width:100%}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Test des calendriers Airbnb, Booking et Abritel", "description": "Vos calendriers Airbnb, Booking et Abritel se chevauchent-ils ? Collez vos liens iCal : on compare les 12 prochains mois et on montre les dates à risque. Gratuit.", "url": "https://www.myhostkit.com/test-calendriers", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MyHostKit", "url": "https://www.myhostkit.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi une double réservation alors que mes calendriers sont synchronisés ?", "acceptedAnswer": {"@type": "Answer", "text": "Un lien iCal est relu par chaque plateforme à son rythme : de quelques dizaines de minutes à plusieurs heures. Entre deux lectures, la même nuit peut être réservée des deux côtés. Un lien désactivé ou un calendrier oublié a le même effet."}}, {"@type": "Question", "name": "Pourquoi « occupé ou bloqué » pour Booking.com ?", "acceptedAnswer": {"@type": "Answer", "text": "Booking.com marque chaque date de son calendrier iCal « CLOSED - Not available ». Une réservation et un simple blocage s'y ressemblent : on ne peut pas les distinguer."}}, {"@type": "Question", "name": "Mes liens sont-ils enregistrés ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Ils sont lus une fois pour comparer les dates ; seules les dates reviennent à cette page. Ils ne sont conservés que si vous répondez oui en cochant « Joindre mes liens » : ils sont alors gardés avec votre demande. Si vous répondez oui, le numéro public de votre annonce Airbnb est joint à votre demande."}}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<style>/* Test des calendriers (28/12/2026) : page claire, sans animation */
+html{scroll-behavior:auto}
+.btn,.lnk,.nav,.nav-links a,.burger span,.foot-links a,.faq summary::after{transition:none}
+.art .wrap{max-width:860px}
+.tc-carte{background:#fff;border:1px solid #DDD4C3;border-radius:16px;padding:clamp(20px,4vw,32px);margin:28px 0 12px}
+.tc-champ{margin:0 0 18px}
+.tc-champ label{display:block;font-size:14px;font-weight:600;color:#0B1220;margin:0 0 6px}
+.tc-champ input[type=url]{font:inherit;font-size:16px;width:100%;background:#FAF7F1;border:1px solid #CFC6B5;border-radius:10px;padding:13px 14px;color:#1A2233}
+.tc-champ input[type=url]:focus{outline:3px solid #C7A468;outline-offset:1px;border-color:#0B1220}
+.tc-champ input[aria-invalid=true]{border-color:#A3352B}
+.tc-champ input[type=file]{display:none;margin-top:8px;font-size:14px}
+.fichiers .tc-champ input[type=file]{display:block}
+.tc-champ details{margin-top:6px;font-size:14px;color:var(--t2)}
+.tc-champ summary{cursor:pointer;color:#7A5C24;text-decoration:underline;text-underline-offset:4px;width:max-content;max-width:100%}
+.tc-champ details p{margin:8px 0 0;font-size:14px;line-height:1.6;max-width:none}
+.tc-err{color:#A3352B;font-size:14px;margin:6px 0 0!important}
+.tc-msg{font-size:14.5px;margin:12px 0 0!important;color:var(--t2)}
+.tc-msg.err{color:#A3352B}
+.tc-actions{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:6px}
+.tc-actions .btn{min-width:200px}
+.tc-actions .btn[disabled]{opacity:.6;cursor:default}
+.tc-repli{background:#F3EEE4;border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 18px}
+.tc-repli p{margin:0;font-size:14px;max-width:none}
+.tc-note{font-size:13.5px;color:var(--t3);margin:6px 0 0}
+#tc-resultat{margin:34px 0 0;scroll-margin-top:84px}
+#tc-resultat h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:28px 0 10px}
+.tc-flux{list-style:none;margin:0 0 18px!important;padding:0;font-size:15px}
+.tc-flux li{margin:0 0 4px}
+.tc-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 10px}
+.tc-chiffres div{background:#fff;border:1px solid #DDD4C3;border-radius:12px;padding:16px;font-size:14.5px;line-height:1.4;color:var(--t2)}
+.tc-chiffres .n{display:block;font-family:var(--serif);font-size:36px;color:#0B1220;line-height:1.1;margin-bottom:4px}
+.tc-chiffres small{display:block;font-size:12.5px;color:var(--t3);margin-top:4px}
+.tc-petit{font-size:14px!important;color:var(--t3)!important}
+.tc-liste{list-style:none;margin:0 0 10px!important;padding:0;max-width:none!important}
+.tc-liste li{border-top:1px solid var(--line);padding:10px 0;font-size:15px;line-height:1.55;margin:0}
+.tc-liste li.certain{border-left:3px solid #A3352B;padding-left:12px}
+.tc-liste .tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:#A3352B;color:#fff;border-radius:999px;padding:1px 9px;vertical-align:1px}
+.tc-liste .tag.doux{background:#F1E6CF;color:#5A4318}
+.tc-lire{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.tc-lire summary{cursor:pointer;font-weight:600;color:#0B1220}
+.tc-lire p{font-size:14.5px;margin:10px 0 0}
+.tc-oui{border:2px solid #0B1220;border-radius:16px;background:#fff;padding:clamp(20px,4vw,32px);margin:40px 0 12px;scroll-margin-top:84px}
+.art .tc-oui h2{margin:0 0 10px}
+.tc-oui form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}
+.tc-oui label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0B1220}
+.tc-oui input[type=text],.tc-oui input[type=email],.tc-oui select{font:inherit;font-size:16px;font-weight:400;background:#FAF7F1;border:1px solid #CFC6B5;border-radius:10px;padding:12px 14px;color:#1A2233;width:100%}
+.tc-oui input:focus,.tc-oui select:focus{outline:3px solid #C7A468;outline-offset:1px;border-color:#0B1220}
+.tc-oui fieldset{grid-column:1/-1;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+.tc-oui legend{font-size:14px;font-weight:600;color:#0B1220;margin-bottom:6px;width:100%}
+.tc-oui .case{flex-direction:row;align-items:center;gap:8px;font-weight:400;font-size:15px;color:var(--t2)}
+.tc-oui .case input{width:18px;height:18px;flex-shrink:0;accent-color:#0B1220}
+.tc-oui .case.large{align-items:flex-start}
+.tc-oui .case.large input{margin-top:3px}
+.tc-oui .large{grid-column:1/-1}
+.tc-oui .btn{justify-self:start}
+.tc-oui .btn[disabled]{opacity:.6;cursor:default}
+.tc-merci{font-size:17px;color:#0B1220;margin:16px 0 0!important;font-weight:600}
+.tc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.art [hidden]{display:none!important}
+@media(max-width:700px){.tc-chiffres{grid-template-columns:1fr}.tc-oui form{grid-template-columns:1fr}.tc-actions .btn{width:100%}}
+</style>
+<link rel="stylesheet" href="/clair.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<nav class="nav shrunk" id="topnav" aria-label="Navigation principale">
+  <a href="/" class="logo">MyHost<em>Kit</em></a>
+  <ul class="nav-links">
+    <li><a href="/#app">L'application</a></li>
+    <li><a href="/channel-manager">Channel manager</a></li>
+    <li><a href="/tarifs">Tarifs</a></li>
+    <li><a href="/guides">Guides</a></li>
+    <li><a href="/telecharger">Logiciel PC</a></li>
+    <li><a href="/marque-blanche">Marque blanche</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="/partenaire" class="nav-login">Partenaires</a>
+    <a href="https://app.myhostkit.com/" class="btn nav-cta">Essai gratuit · 14 jours</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="/#app">L'application</a>
+  <a href="/channel-manager">Channel manager</a>
+  <a href="/tarifs">Tarifs</a>
+  <a href="/guides">Guides</a>
+  <a href="/telecharger">Logiciel PC</a>
+  <a href="/marque-blanche">Marque blanche</a>
+  <a href="https://app.myhostkit.com/" class="btn btn-full">Essai gratuit · 14 jours</a>
+</div>
+<main id="main">
+<article class="art"><div class="wrap">
+<p class="eyebrow">Outil gratuit · double réservation</p>
+<h1>Vos calendriers Airbnb, Booking et Abritel <em>se chevauchent-ils&nbsp;?</em></h1>
+<p class="lede">Collez 2 ou 3 liens de calendrier (iCal) du même logement. On compare les 12 prochains mois et on vous montre les dates à risque.</p>
+
+<div class="tc-carte">
+<form id="tc-form" method="post" novalidate>
+<div class="tc-repli" id="tc-repli" hidden><p>Ouvrez chaque lien dans votre navigateur&nbsp;: un fichier .ics se télécharge. Choisissez-le sous la bonne plateforme. Il est lu sur votre appareil, rien n'est envoyé.</p></div>
+<div class="tc-champ" data-plateforme="airbnb">
+<label for="tc-airbnb">Lien iCal Airbnb</label>
+<input type="url" id="tc-airbnb" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.airbnb.fr/calendar/ical/…" aria-describedby="tc-airbnb-err">
+<input type="file" accept=".ics,text/calendar" aria-label="Fichier .ics Airbnb">
+<p class="tc-err" id="tc-airbnb-err" hidden></p>
+<details><summary>Où trouver mon lien&nbsp;?</summary><p>Espace hôte&nbsp;: le logement → Calendrier → Disponibilité → Synchroniser les calendriers → Exporter le calendrier. Copiez le lien qui contient «&nbsp;/calendar/ical/&nbsp;».</p></details>
+</div>
+<div class="tc-champ" data-plateforme="booking">
+<label for="tc-booking">Lien iCal Booking.com</label>
+<input type="url" id="tc-booking" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://ical.booking.com/v1/export?t=…" aria-describedby="tc-booking-err">
+<input type="file" accept=".ics,text/calendar" aria-label="Fichier .ics Booking.com">
+<p class="tc-err" id="tc-booking-err" hidden></p>
+<details><summary>Où trouver mon lien&nbsp;?</summary><p>Extranet (admin.booking.com)&nbsp;: Tarifs et disponibilités → Synchroniser les calendriers → Exporter le calendrier → Copier le lien.</p></details>
+</div>
+<div class="tc-champ" data-plateforme="abritel">
+<label for="tc-abritel">Lien iCal Abritel / Vrbo</label>
+<input type="url" id="tc-abritel" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.abritel.fr/icalendar/…" aria-describedby="tc-abritel-err">
+<input type="file" accept=".ics,text/calendar" aria-label="Fichier .ics Abritel / Vrbo">
+<p class="tc-err" id="tc-abritel-err" hidden></p>
+<details><summary>Où trouver mon lien&nbsp;?</summary><p>Espace propriétaire&nbsp;: Calendrier du logement → Importer / Exporter → onglet Exporter → copiez l'adresse iCal (elle contient «&nbsp;/icalendar/&nbsp;»).</p></details>
+</div>
+<div class="tc-hp" aria-hidden="true"><label>Site <input type="text" id="tc-site" tabindex="-1" autocomplete="off"></label></div>
+<div class="tc-actions">
+<button type="submit" class="btn btn-full" id="tc-verifier">Vérifier</button>
+<a href="#tc-relier" class="lnk">Pas vos liens sous la main&nbsp;? On s'en occupe</a>
+</div>
+<p class="tc-msg" id="tc-msg" role="status" aria-live="polite"></p>
+<p class="tc-note">Gratuit, sans compte. Vos liens sont lus une fois et ne sont pas enregistrés.</p>
+</form>
+</div>
+
+<section id="tc-resultat" hidden aria-live="polite"></section>
+
+<section class="tc-oui" id="tc-relier" aria-labelledby="tc-relier-t">
+<h2 id="tc-relier-t">On relie vos annonces pour vous sous 24&nbsp;h ouvrées. Répondez oui&nbsp;:</h2>
+<p>On vous écrit sous 24&nbsp;h ouvrées et on relie Airbnb, Booking.com et Abritel à MyHostKit avec vous, par la connexion officielle (API) de chaque plateforme. Airbnb et Booking.com&nbsp;: vous autorisez l'accès dans leur propre fenêtre, sans mot de passe. Abritel&nbsp;: vous saisissez vous-même vos identifiants dans MyHostKit, puis un code reçu par SMS. Ne nous envoyez jamais un mot de passe par mail.</p>
+<p>MyHostKit réunit l'hôte, l'équipe de ménage et le voyageur dans un seul outil&nbsp;: un calendrier pour Airbnb, Booking.com et Abritel, le planning des ménages et l'espace du voyageur.</p>
+<form id="tc-oui" method="post" novalidate>
+<label>Prénom<input type="text" id="tc-prenom" autocomplete="given-name" maxlength="80"></label>
+<label>E-mail<input type="email" id="tc-email" autocomplete="email" maxlength="200"></label>
+<label class="large">Nombre de logements<select id="tc-nb"><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 10</option><option>11 à 30</option><option>Plus de 30</option></select></label>
+<fieldset><legend>Plateformes</legend>
+<label class="case"><input type="checkbox" value="airbnb"> Airbnb</label>
+<label class="case"><input type="checkbox" value="booking"> Booking.com</label>
+<label class="case"><input type="checkbox" value="abritel"> Abritel / Vrbo</label>
+</fieldset>
+<label class="case large" id="tc-joindre-l" hidden><input type="checkbox" id="tc-joindre"> Joindre mes liens de calendrier testés (utile pour reporter les dates déjà prises sur Booking.com et Abritel)</label>
+<div class="tc-hp" aria-hidden="true"><label>Site <input type="text" id="tc-site2" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" class="btn btn-full large" id="tc-oui-btn">Oui, reliez mes annonces</button>
+<p class="tc-msg large" id="tc-oui-msg" role="status" aria-live="polite"></p>
+</form>
+<p class="tc-merci" id="tc-merci" tabindex="-1" hidden>C'est noté. On vous écrit sous 24&nbsp;h ouvrées pour relier vos annonces avec vous.</p>
+<p class="tc-petit" style="margin-top:18px">Essai 14&nbsp;jours sans carte, puis par logement et par mois&nbsp;: 19,90&nbsp;€ le 1<sup>er</sup>, 9,90&nbsp;€ du 2<sup>e</sup> au 10<sup>e</sup>, 8,90&nbsp;€ dès le 11<sup>e</sup>. Les réservations déjà prises sur Airbnb sont reprises à la connexion&nbsp;; celles de Booking.com et d'Abritel, on les reporte avec vous.</p>
+<p style="margin:10px 0 0"><a class="lnk" href="https://app.myhostkit.com/">Créer mon compte, essai 14&nbsp;jours</a></p>
+</section>
+
+<h2>Questions fréquentes</h2>
+<div class="faq">
+<details><summary>Pourquoi une double réservation alors que mes calendriers sont synchronisés&nbsp;?</summary><div class="a">Un lien iCal est relu par chaque plateforme à son rythme&nbsp;: de quelques dizaines de minutes à plusieurs heures. Entre deux lectures, la même nuit peut être réservée des deux côtés. Un lien désactivé ou un calendrier oublié a le même effet.</div></details>
+<details><summary>Pourquoi «&nbsp;occupé ou bloqué&nbsp;» pour Booking.com&nbsp;?</summary><div class="a">Booking.com marque chaque date de son calendrier iCal «&nbsp;CLOSED - Not available&nbsp;». Une réservation et un simple blocage s'y ressemblent&nbsp;: on ne peut pas les distinguer.</div></details>
+<details><summary>Mes liens sont-ils enregistrés&nbsp;?</summary><div class="a">Non. Ils sont lus une fois pour comparer les dates&nbsp;; seules les dates reviennent à cette page. Ils ne sont conservés que si vous répondez oui en cochant «&nbsp;Joindre mes liens&nbsp;»&nbsp;: ils sont alors gardés avec votre demande. Si vous répondez oui, le numéro public de votre annonce Airbnb est joint à votre demande.</div></details>
+</div>
+
+<div class="related">
+<a href="/double-reservation-airbnb-booking">Double réservation Airbnb et Booking&nbsp;: pourquoi ça arrive et quoi faire →</a>
+<a href="/ical-ou-channel-manager">iCal ou connexion par API&nbsp;: la différence →</a>
+</div>
+</div></article>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="foot-info">
+      <span class="logo" style="font-size:15px">MyHost<em>Kit</em></span><br>
+      © 2026 MyHostKit — SIRET 100&nbsp;324&nbsp;060&nbsp;00019<br>60 rue François 1er, 75008 Paris · Conçu et développé en France
+    </div>
+    <div class="foot-links">
+      <a href="/logiciel-conciergerie">Logiciel de conciergerie</a>
+      <a href="/channel-manager">Channel manager</a>
+      <a href="/logiciel-location-saisonniere">Logiciel de location saisonnière</a>
+      <a href="/logiciel-location-saisonniere-agence">Agences immobilières</a>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/telecharger">Logiciel Mac et Windows</a>
+      <a href="/marque-blanche">Marque blanche</a>
+      <a href="https://www.myhostkit.com/cgv" target="_blank" rel="noopener">CGV</a>
+      <a href="https://www.myhostkit.com/privacy" target="_blank" rel="noopener">Confidentialité</a>
+      <a href="https://www.myhostkit.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
+  burger.addEventListener('click',function(){var o=burger.getAttribute('aria-expanded')==='true';burger.setAttribute('aria-expanded',String(!o));mnav.classList.toggle('open',!o);document.body.style.overflow=o?'':'hidden';});
+})();
+</script>
+<script src="/consent.js" defer></script>
+<script src="/test-calendriers.js" defer></script>
+</body>
+</html>

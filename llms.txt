@@ -50,11 +50,12 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 - [Logiciel de conciergerie en marque blanche](https://www.myhostkit.com/logiciel-conciergerie-marque-blanche) : ce que le mot recouvre, la marge, dix questions à poser avant de signer
 - [Marque blanche MyHostKit](https://www.myhostkit.com/marque-blanche) : l'offre pour formateurs, réseaux et conciergeries, maquette gratuite à sa marque
 - [Packs marque blanche](https://www.myhostkit.com/packs-marque-blanche) : les 3 packs (Marque sans forfait, Réseau 49 € par mois, Signature sur devis) ; le partenaire garde 40 % de ce que paient ses clients
-- [Logiciel pour gîte](https://www.myhostkit.com/logiciel-gite-airbnb-booking-abritel) : relier Airbnb, Booking et Abritel sans double réservation
+- [Logiciel pour gîte](https://www.myhostkit.com/logiciel-gite-airbnb-booking-abritel) : relier Airbnb, Booking et Abritel dans un seul planning
 - [Channel manager Abritel (Vrbo)](https://www.myhostkit.com/channel-manager-abritel-vrbo) : relier son annonce en direct
 - [Logiciel de ménage avec rapport photo](https://www.myhostkit.com/logiciel-menage-location-saisonniere-rapport-photo) : ce qu'il doit faire, outil à part ou tout-en-un, quand s'en passer
 - [Relier son annonce Airbnb à MyHostKit](https://www.myhostkit.com/connecter-airbnb-myhostkit) : aide pas à pas après l'inscription ; conditions, étapes, cas du co-hôte avec le lien au propriétaire, blocages fréquents, Booking.com et Abritel en bref
 - [Double réservation](https://www.myhostkit.com/double-reservation-airbnb-booking) : pourquoi ça arrive et comment l'éviter
+- [Test des calendriers](https://www.myhostkit.com/test-calendriers) : vos calendriers Airbnb, Booking et Abritel se chevauchent-ils ? Outil gratuit, liens iCal comparés sur 12 mois
 - [Site de réservation en direct](https://www.myhostkit.com/site-reservation-directe-location-saisonniere) : faut-il créer le sien
 - [Facturer ses propriétaires](https://www.myhostkit.com/facturer-ses-proprietaires-conciergerie) : relevés et commission d'une conciergerie
 - [Changements 2026 pour les hôtes](https://www.myhostkit.com/changements-airbnb-booking-abritel-hotes) : Airbnb, Booking, Abritel et la loi
@@ -72,6 +73,7 @@ Pays desservis : France (métropole et outre-mer : La Réunion, Guadeloupe, Mart
 - [Alternative à Avantio](https://www.myhostkit.com/alternative-avantio)
 - [Alternative à Smily (ex-BookingSync)](https://www.myhostkit.com/alternative-smily)
 - [Alternative à Kross Booking](https://www.myhostkit.com/alternative-kross-booking)
+- [Remplacer AGESLOC](https://www.myhostkit.com/remplacer-agesloc) : l'activité AGESLOC (logiciel Windows pour gîtes et chambres d'hôtes) se termine le 31 décembre 2026, selon l'annonce de l'éditeur du 10 février 2026 ; ce que MyHostKit reprend (planning, Airbnb, Booking.com et Abritel par API, ménage, livret voyageur, réservation directe), ce qu'il ne fait pas (contrat, facture au voyageur, taxe de séjour, comptabilité, boutique, location à l'heure), installation des logements sous 24 h ouvrées après accord, réservations à venir reportées depuis l'export
 
 ## Pages locales
 
