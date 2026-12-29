@@ -95,6 +95,16 @@
       "source": "/alternative-smoobu",
       "destination": "/myhostkit-ou-smoobu",
       "permanent": true
+    },
+    {
+      "source": "/christmas",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/christmas/:path*",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
